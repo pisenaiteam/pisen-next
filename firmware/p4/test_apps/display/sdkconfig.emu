@@ -1,0 +1,2 @@
+# 给仿真器编时叠在 sdkconfig.defaults 后面，见 tools/emu.sh。编出来的固件不许刷到板子上
+CONFIG_DISP_TEST_EMU=y

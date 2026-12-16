@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 背夹正面：一块屏，左边长条键，右边圆键。和 iOS、macOS 的图标同一个图形。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F4F4F6"
+        android:fillType="evenOdd"
+        android:pathData="M41,27h26a8,8 0 0 1 8,8v38a8,8 0 0 1 -8,8h-26a8,8 0 0 1 -8,-8v-38a8,8 0 0 1 8,-8z M42,32a4,4 0 0 0 -4,4v22a4,4 0 0 0 4,4h24a4,4 0 0 0 4,-4v-22a4,4 0 0 0 -4,-4z M43,67.5a4,4 0 0 0 0,8h9a4,4 0 0 0 0,-8z M65,67.5a4,4 0 1 0 0,8a4,4 0 1 0 0,-8z" />
+</vector>

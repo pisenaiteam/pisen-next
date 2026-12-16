@@ -1,0 +1,4 @@
+# 叠在主工程的 p4/sdkconfig.defaults 后面用，测的就是主工程那一套
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="../../../p4/partitions.csv"
+# 主工程也要有这一行：FreeType 走图形库的文件接口和内存函数，才打得开「F:」
+CONFIG_LV_FREETYPE_USE_LVGL_PORT=y

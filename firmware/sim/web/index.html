@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PISEN Next 模拟器</title>
+<!-- 最简单能用的面板：看画面、点屏、按三颗键、造几种常见情况。接口见 docs/09-模拟器.md -->
+<style>
+  body { margin: 0; padding: 24px; display: flex; gap: 32px; background: #16181c; color: #d8dbe0; font: 14px/1.6 -apple-system, "PingFang SC", sans-serif; }
+  #dev { flex: none; width: 384px; }
+  #scr { display: block; width: 384px; height: 512px; background: #000; border-radius: 23px; touch-action: none; cursor: pointer; user-select: none; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+  button { background: #2a2e35; color: inherit; border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer; }
+  button:active { background: #4a515c; }
+  #keys button { flex: 1; padding: 14px 0; }
+  main { flex: 1; min-width: 0; }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-all; font: 12px/1.5 ui-monospace, Menlo, monospace; color: #9aa2ae; }
+  #log { height: 320px; overflow: auto; background: #0f1114; border-radius: 8px; padding: 10px; }
+  #msg { color: #ffb454; min-height: 1.6em; }
+</style>
+<div id="dev">
+  <img id="scr" draggable="false" alt="背夹画面">
+  <div class="row" id="keys"><button data-k="left">左键</button><button data-k="right">右键</button><button data-k="ai">AI 键</button></div>
+</div>
+<main>
+  <div class="row" id="acts"></div>
+  <div id="msg"></div>
+  <pre id="st"></pre>
+  <pre id="log"></pre>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+async function post(path, body) {
+  const r = await fetch(path, { method: 'POST', body: JSON.stringify(body) }), j = await r.json();
+  $('msg').textContent = j.error || '';
+}
+const nap = ms => new Promise(f => setTimeout(f, ms));
+
+const ACTS = {
+  '快进 1 分钟': ['/time', { advance_ms: 60000 }], '快进 10 分钟': ['/time', { advance_ms: 600000 }],
+  '蓝牙断 5 秒': ['/link', { act: 'drop', ms: 5000 }], '来电': ['/ancs', { event: 'added', category: 'incoming_call', title: '王经理' }],
+  '电量 15%': ['/batt', { pct: 15, ext: false }], '插上电源': ['/batt', { ext: true }], '手机碰一下': ['/nfc', { tap: true }],
+  '录音盘坏了': ['/fault', { part: 'sd', mode: 'dead' }], '故障全清': ['/fault', { clear: true }],
+  '重启': ['/power', { act: 'restart' }], '断电': ['/power', { act: 'off' }], '开机': ['/power', { act: 'on' }],
+};
+for (const [t, a] of Object.entries(ACTS)) {
+  const b = document.createElement('button');
+  b.textContent = t;
+  b.onclick = () => post(...a);
+  $('acts').append(b);
+}
+
+for (const b of $('keys').children) {
+  let held = false;
+  b.onpointerdown = e => { b.setPointerCapture(e.pointerId); held = true; post('/key', { key: b.dataset.k, act: 'down' }); };
+  b.onpointerup = b.onpointercancel = () => { if (held) post('/key', { key: b.dataset.k, act: 'up' }); held = false; };
+}
+
+// 手指：按下到抬起记成一条路径，抬起以后一次送过去。画面是半尺寸显示的，坐标乘 2
+let path = null, t0 = 0;
+const at = e => { const r = $('scr').getBoundingClientRect(); return [Math.round((e.clientX - r.x) * 768 / r.width), Math.round((e.clientY - r.y) * 1024 / r.height), Math.round(e.timeStamp - t0)]; };
+$('scr').onpointerdown = e => { $('scr').setPointerCapture(e.pointerId); t0 = e.timeStamp; path = [at(e)]; };
+$('scr').onpointermove = e => { if (path && path.length < 200) path.push(at(e)); };
+$('scr').onpointerup = e => { if (path) { path.push(at(e)); post('/touch', { path }); } path = null; };
+
+(async () => {
+  for (let v = 0, old = ''; ;) try {
+    const r = await fetch('/screen.png?since=' + v);
+    if (!r.ok) throw 0;
+    v = r.headers.get('X-Version');
+    const u = URL.createObjectURL(await r.blob());
+    $('scr').src = u;
+    if (old) URL.revokeObjectURL(old);
+    old = u;
+  } catch { v = 0; await nap(1000); }
+})();
+(async () => {
+  for (let n = 0; ; await nap(700)) try {
+    const { model: m, sim: s } = await (await fetch('/state')).json();
+    $('st').textContent = s.power === 'off' ? '关着机' : [
+      `页面 ${m?.page}  弹层 ${m?.ov}  屏 ${s.screen.mode} ${s.screen.pct}%  电 ${s.batt.pct}%  时间 ${new Date(s.epoch_ms).toLocaleString()}`,
+      `手机 ${s.conns.map(c => c.conn + (c.enc ? ' 已加密' : ' 没加密')).join('、') || '没连'}  配对 ${s.bonds}  Wi-Fi ${s.wifi.st}  麦 ${s.mic_open.join(' ') || '关'}  喇叭 ${s.spk.st}`,
+      `灯 ${JSON.stringify(s.leds)}  故障 ${JSON.stringify(s.faults)}  违规 ${s.violations}  顶着的模块 ${s.stubs.join(' ') || '没有'}`].join('\n');
+    const l = await (await fetch('/log?since=' + n)).json();
+    if (l.next < n) { n = 0; continue; }
+    n = l.next;
+    for (const x of l.lines) $('log').append(`${(x.t / 1000).toFixed(3)} ${x.lv} ${x.tag}: ${x.msg}\n`);
+    if (l.lines.length) $('log').scrollTop = 1e9;
+  } catch { $('st').textContent = '连不上模拟器'; }
+})();
+</script>
+</html>

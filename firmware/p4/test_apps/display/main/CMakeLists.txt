@@ -1,0 +1,6 @@
+idf_component_register(SRCS "main.c" PRIV_REQUIRES plat_display plat_common bsp nvs_flash esp_driver_uart esp_driver_rmt esp_driver_gpio esp_lcd vfs esp_mm)
+target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-missing-field-initializers)
+if(CONFIG_DISP_TEST_EMU)
+    target_include_directories(${COMPONENT_LIB} PRIVATE ../../../components/plat_display)
+    target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=bsp_rail,--wrap=bsp_load,--wrap=bsp_caps_get,--wrap=bsp_on_quiet,--wrap=esp_lcd_panel_io_tx_param")
+endif()

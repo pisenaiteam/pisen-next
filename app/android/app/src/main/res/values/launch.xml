@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 和 lib/design/tokens.dart 的页面底色一致，启动时不闪。 -->
+    <color name="page">#F2F2F7</color>
+    <color name="icon_back">#111113</color>
+    <style name="Launch" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+    </style>
+</resources>

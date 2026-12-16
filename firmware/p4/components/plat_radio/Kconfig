@@ -1,0 +1,13 @@
+menu "PISEN 无线"
+
+    config PLAT_RADIO_NTP1
+        string "对时服务器 1"
+        default "ntp.aliyun.com"
+        help
+            没有手机时用。手机一天内对过时就不用它。
+
+    config PLAT_RADIO_NTP2
+        string "对时服务器 2"
+        default "cn.pool.ntp.org"
+
+endmenu

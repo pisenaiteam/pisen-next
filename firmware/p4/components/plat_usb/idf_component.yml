@@ -1,0 +1,4 @@
+dependencies:
+  espressif/esp_tinyusb:
+    version: "3.0.1"
+    require: private

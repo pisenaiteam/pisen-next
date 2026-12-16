@@ -1,0 +1,14 @@
+menu "PISEN Next"
+    config PN_ALLOW_LOCAL_ISSUER
+        bool "Lab only: accept a phone as binding issuer"
+        default n
+    config PN_CLOUD_PUB1
+        string "Cloud signing public key #1 (P-256 XY hex)"
+        default ""
+    config PN_CLOUD_PUB2
+        string "Cloud signing public key #2 (P-256 XY hex)"
+        default ""
+    config PN_OTA_PUB
+        string "Firmware verification key (P-256 XY hex)"
+        default ""
+endmenu

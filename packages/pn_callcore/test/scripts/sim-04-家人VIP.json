@@ -1,0 +1,36 @@
+{
+  "name": "妈妈（VIP）：先响满 25 秒；说出事了就请本人接，没来留紧急回电",
+  "gates": ["no_grab"],
+  "book": [
+    {"op": "person_put", "person": {"number": "13900000001", "name": "妈妈", "tier": "vip"}}
+  ],
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13900000001", "name": "妈妈", "contact": true, "owner": "busy", "owner_note": "在开会"},
+      {"want": {"tier": "vip", "handoff_in": 25000}},
+      {"at": 24900, "want": {"phase": "ringing", "phone": []}},
+      {"at": 26600, "want": {"phase": "ai", "phone": ["handoff"]}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "你爸刚才摔了一跤，你赶紧让他接电话。", "ai": {"say": "您别急，您稍等，我马上请他接。", "do": "transfer", "intent": "亲友", "conf": 0.95, "mood": "着急", "who": "妈妈", "what": "爸爸摔了一跤", "urgency": "高"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": "我马上请他接", "alert": "爸爸摔了一跤", "phone": []}},
+      {"ev": "wait", "ms": 15000},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["走不开", "再见"], "alert": false, "phone": ["hangup"]}}
+    ],
+    "extract": {"summary": ["爸爸摔了一跤，妈妈急着找你"], "todos": [{"type": "callback", "title": "给妈妈回电"}]},
+    "end": {"outcome": "AI 挂断", "name": "妈妈", "lines": "摔了一跤", "todos": ["urgent_callback! 尽快回电 妈妈"]}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13900000001", "name": "妈妈", "contact": true, "cfg": {"vip_sec": 0}},
+      {"ev": "wait", "ms": 40000},
+      {"want": {"phase": "ringing", "handoff_in": null, "phone": []}},
+      {"ev": "key", "cmd": "answer"},
+      {"ev": "wait", "ms": 1200},
+      {"want": {"phase": "owner", "by": "owner", "phone": ["answer"], "cmd": "answer:ok"}},
+      {"ev": "wait", "ms": 30000},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "本人接听", "reason": "remote", "todos": []}
+  }]
+}

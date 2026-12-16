@@ -1,0 +1,142 @@
+# P4 工程的默认配置。每一项写了为什么；没写的都用 IDF 6.1.0 的默认值。
+# 底稿是调研 07 §11.3 那份（所有组件一起链接通过的），蓝牙主机搬去 C6 以后去掉了 BT_*。
+# 引脚号必须和 tools/v3_pins.json 一样，tools/check_fw.py 会核。改了这里要先删构建目录里的 sdkconfig 才生效。
+
+# ==================== 芯片和板子 ====================
+CONFIG_IDF_TARGET="esp32p4"
+# IDF 默认要 v3.1 以上的芯片；板上批次没定，v3.0 也要能启动（调研 07 §1.1）。低于 v3.0 的不支持：深睡时没有单脚保持
+CONFIG_ESP32P4_REV_MIN_300=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_400=y
+# 闪存 XT25F128F：四线、先跑 40 MHz（调研 08 §3.10）。IDF 默认 80 MHz
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_40M=y
+# 封装里 16 MB PSRAM，16 线、200 MHz
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_HEX=y
+CONFIG_SPIRAM_SPEED_200M=y
+# 程序搬进 PSRAM 执行：写闪存时界面和声音不会停。代价是占约 3 MB PSRAM、开机多拷一遍
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+# 开机不扫一遍 PSRAM，省几百毫秒；读写测试放在自检里做
+CONFIG_SPIRAM_MEMTEST=n
+# 二级缓存和片内内存是同一块地方，开大一档就少 128 KB。调研 07 §11.3 建议 256 KB，但全部组件接起来以后，
+# 那一档连 C6 链路的收发缓冲都分不出来；128 KB 还剩约 110 KB（仿真器里量的，docs/交接/bsp.md 第 6 节）
+CONFIG_CACHE_L2_CACHE_128KB=y
+CONFIG_CACHE_L2_CACHE_LINE_128B=y
+# 不许改成外部 32 kHz 晶振：那两只脚是 GPIO0/1，接着左键和右键。日历时间靠 C6
+CONFIG_RTC_CLK_SRC_INT_RC=y
+
+# ==================== 控制台 ====================
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+# IDF 默认第二控制台是片内 USB 串口，会占住 GPIO24/25，这块板上是 SD 电源开关和 NFC 时钟
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# ==================== 启动和升级 ====================
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x10000
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+# 新固件没确认就又重启了，自动退回旧的
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+# 深睡醒来不再校验一遍 3 MB 的镜像，早约 0.15 s 亮屏（调研 09 §3.10）。开安全启动以后要去掉
+CONFIG_BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP=y
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+
+# ==================== 系统 ====================
+# 按键、声音、振动的节拍都按 1 ms 写的
+CONFIG_FREERTOS_HZ=1000
+# app_main 里要依次起全部组件和业务核心。光平台组件就用掉 1.9 KB，默认一共 4 KB。它返回以后这块就还回去
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+# 卡死了自己重启（docs/03 A03）。默认只打印。它看的是两个核的空闲任务：5 秒轮不到就算卡死。
+# 核心线程堵在某处、空闲任务照跑的那种它看不见，要核心自己登记 esp_task_wdt_add()
+CONFIG_ESP_TASK_WDT_PANIC=y
+# 熄屏后自动降频、空闲时停节拍
+CONFIG_PM_ENABLE=y
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+# 默认开。它会在睡前给「等高电平」的唤醒脚接上内部下拉，GPIO9 外面只有 100 kΩ 上拉，
+# 分压后到不了高电平：插着电睡下去，拔线就永远叫不醒（调研 09 §3.3）
+CONFIG_ESP_SLEEP_GPIO_ENABLE_INTERNAL_RESISTORS=n
+
+# ==================== 存储（plat_store 要的，少一项它就编不过） ====================
+# 录音的文件名超过 8.3 格式，还有中文
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
+CONFIG_FATFS_API_ENCODING_UTF_8=y
+# 默认 0：一个文件开着时被删掉或改名也不拦，会弄坏整个盘
+CONFIG_FATFS_FS_LOCK=8
+# 什么时候落盘由核心定
+CONFIG_FATFS_IMMEDIATE_FSYNC=n
+
+# ==================== 网络 ====================
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+# TLS 的收发缓冲放 PSRAM，片内内存最紧
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+# 没有手机时靠网络对时，plat_radio 配了两个服务器，默认只许一个
+CONFIG_LWIP_SNTP_MAX_SERVERS=2
+
+# ==================== C6 链路：esp_hosted 3.1.0 主机侧 ====================
+CONFIG_ESP_HOSTED=y
+# 默认开：app_main 之前就去碰 C6。开机判定没过之前不许开无线，由 plat_radio 自己起
+CONFIG_ESP_HOSTED_AUTO_CALL_INIT_BEFORE_APP_MAIN=n
+CONFIG_ESP_WIFI_REMOTE_LIBRARY_HOSTED=y
+CONFIG_ESP_HOSTED_CP_TARGET_ESP32C6=y
+# 不选任何开发板，引脚自己给
+CONFIG_ESP_HOSTED_P4_DEV_BOARD_NONE=y
+# 槽 0 是 SD NAND 的
+CONFIG_ESP_HOSTED_SDIO_SLOT_1=y
+CONFIG_ESP_HOSTED_HOST_SDIO_BUS_WIDTH_4=y
+CONFIG_ESP_HOSTED_HOST_SDIO_CLK_KHZ=40000
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_CLK=28
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_CMD=29
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D0=30
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D1=31
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D2=32
+CONFIG_ESP_HOSTED_HOST_SDIO_PIN_D3=33
+CONFIG_ESP_HOSTED_HOST_RESET_GPIO=15
+# 驱动自己不许随手复位 C6：手机的蓝牙连接在它那里。什么时候该复位由 plat_radio 定
+CONFIG_ESP_HOSTED_HOST_CP_RESET_STRATEGY_ONLY_IF_NECESSARY=y
+# 默认开：SDIO 一出错 P4 就重启，录音会丢。关掉，由链路模块自己恢复
+CONFIG_ESP_HOSTED_HOST_TRANSPORT_RESTART_ON_FAILURE=n
+CONFIG_ESP_HOSTED_HOST_FEAT_WIFI=y
+# 蓝牙主机在 C6 上跑（docs/01 第 1 节），不用把控制器接过来
+CONFIG_ESP_HOSTED_HOST_FEAT_BT=n
+# 自定义消息（pn_rl）走这条
+CONFIG_ESP_HOSTED_HOST_FEAT_PEER_DATA=y
+# 默认开：每条消息都再抄一份投进系统事件队列，会把它挤满
+CONFIG_ESP_HOSTED_HOST_FEAT_PEER_DATA_AUTO_INIT=n
+CONFIG_ESP_HOSTED_HOST_FEAT_NW_SPLIT=y
+CONFIG_ESP_HOSTED_HOST_FEAT_NW_SPLIT_NETIF_INTERNAL_STATIC=y
+CONFIG_ESP_HOSTED_HOST_FEAT_POWER_SAVE=y
+CONFIG_ESP_HOSTED_HOST_FEAT_POWER_SAVE_WAKEUP_GPIO=7
+CONFIG_ESP_HOSTED_HOST_FEAT_POWER_SAVE_WAKEUP_GPIO_LEVEL_HIGH=y
+# 默认开：平时就装上 GPIO7 的中断，而它的处理函数是 abort()，C6 一重启 P4 跟着崩。进深睡前才由 plat_radio 装
+CONFIG_ESP_HOSTED_HOST_FEAT_POWER_SAVE_AUTO_INIT=n
+
+# ==================== 图形库（plat_display、ui 要的） ====================
+CONFIG_LV_COLOR_DEPTH_16=y
+# 内存函数在 plat_display/disp_mem.c：全部放 PSRAM，片内内存留给无线和声音
+CONFIG_LV_USE_CUSTOM_MALLOC=y
+CONFIG_LV_USE_CLIB_STRING=y
+CONFIG_LV_USE_CLIB_SPRINTF=y
+CONFIG_LV_OS_FREERTOS=y
+CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=1
+CONFIG_LV_DEF_REFR_PERIOD=16
+CONFIG_LV_DPI_DEF=396
+# 图形加速由 esp_lvgl_adapter 接；开了图形库自带的，esp_lv_decoder 编不过（调研 07 §1.4）
+CONFIG_LV_USE_PPA=n
+CONFIG_LV_USE_FREETYPE=y
+CONFIG_LV_FREETYPE_USE_LVGL_PORT=y
+CONFIG_LV_FREETYPE_CACHE_FT_GLYPH_CNT=256
+CONFIG_ESP_LVGL_ADAPTER_ENABLE_FREETYPE=y
+# 开了 FreeType，绘图线程的栈不到 32 KB 会直接报错
+CONFIG_LV_DRAW_THREAD_STACK_SIZE=32768
+CONFIG_LV_USE_QRCODE=y
+CONFIG_LV_BUILD_EXAMPLES=n
+CONFIG_LV_BUILD_DEMOS=n
+
+# ==================== USB（plat_usb 要的；docs/01 D12：命令串口 + 日志串口 + 只读录音盘） ====================
+# 串口和录音盘由 plat_usb 的 Kconfig 自己打开，这里只定数目和缓冲
+CONFIG_TINYUSB_CDC_COUNT=2
+CONFIG_TINYUSB_CDC_RX_BUFSIZE=2048
+CONFIG_TINYUSB_CDC_TX_BUFSIZE=4096
+CONFIG_TINYUSB_CDC_EP_BUFSIZE=2048

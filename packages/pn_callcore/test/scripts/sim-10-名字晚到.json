@@ -1,0 +1,29 @@
+{
+  "name": "名字晚到（iPhone 的来电通知）：号码 1.8 秒才来，认出来是谁再重新算响多久",
+  "book": [
+    {"op": "person_put", "person": {"number": "13900000001", "name": "妈妈", "tier": "vip"}}
+  ],
+  "gates": ["no_grab"],
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "backend": "ancs", "ends": false},
+      {"want": {"phase": "ringing", "name": ""}},
+      {"at": 1800, "ev": "info", "name": "妈妈", "contact": true},
+      {"want": {"tier": "vip", "name": "妈妈", "handoff_in": 23200}},
+      {"ev": "wait", "ms": 10000},
+      {"ev": "key", "cmd": "answer"},
+      {"ev": "wait", "ms": 1500},
+      {"want": {"phase": "owner", "phone": ["answer"]}},
+      {"ev": "key", "cmd": "dismiss"}
+    ],
+    "end": {"outcome": "本人接听", "name": "妈妈", "todos": []}
+  }, {
+    "steps": [
+      {"ev": "incoming", "backend": "ancs", "ends": false},
+      {"at": 1800, "ev": "info", "name": "138 0000 5555"},
+      {"want": {"tier": "stranger", "name": "", "handoff_in": 4200}},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "未接通", "reason": "missed", "todos": ["callback! 回电 13800005555"]}
+  }]
+}

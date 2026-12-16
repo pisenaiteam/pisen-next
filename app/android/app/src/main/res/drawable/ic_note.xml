@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知栏小图标，系统只认形状，颜色由系统上。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="54"
+    android:viewportHeight="54">
+    <group android:translateX="-27" android:translateY="-27">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M41,27h26a8,8 0 0 1 8,8v38a8,8 0 0 1 -8,8h-26a8,8 0 0 1 -8,-8v-38a8,8 0 0 1 8,-8z M42,32a4,4 0 0 0 -4,4v22a4,4 0 0 0 4,4h24a4,4 0 0 0 4,-4v-22a4,4 0 0 0 -4,-4z M43,67.5a4,4 0 0 0 0,8h9a4,4 0 0 0 0,-8z M65,67.5a4,4 0 1 0 0,8a4,4 0 1 0 0,-8z" />
+    </group>
+</vector>

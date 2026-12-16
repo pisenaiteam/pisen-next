@@ -1,0 +1,103 @@
+# C6 工程的默认配置。每一项写了为什么；没写的都用 IDF 6.1.0 的默认值。
+# 底稿是调研里编过的探针（docs/调研/07 §1.1、§4，09 §3.8）。改了这里要先删构建目录里的 sdkconfig 才生效。
+
+# ==================== 芯片和板子 ====================
+CONFIG_IDF_TARGET="esp32c6"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+# IDF 默认拿片内 USB 串口当第二控制台，会占住 GPIO12/13，板上这两只脚是空的、要输出低
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# 全机的准时间靠这颗 32.768 kHz 晶振（调研 08 §3.19）；起不来 IDF 会自己退回内部的，启动时报给 P4
+CONFIG_RTC_CLK_SRC_EXT_CRYS=y
+
+# ==================== 启动和升级 ====================
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+# 新固件没和 P4 说上话就又重启了，自动退回旧的（main.c 收到第一条 HELLO 才算数）
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# ==================== 省电 ====================
+CONFIG_FREERTOS_HZ=1000
+CONFIG_PM_ENABLE=y
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+CONFIG_ESP_PHY_MAC_BB_PD=y
+CONFIG_BT_LE_SLEEP_ENABLE=y
+# 蓝牙的睡眠时钟也用 32.768 kHz 晶振：默认的主晶振轻睡要 3.3 mA，用它 34 µA（调研 09 §3.8）。
+# 晶振没起振时 IDF 会自己换回主晶振（components/bt/controller/esp32c6/bt.c）
+CONFIG_BT_LE_LP_CLK_SRC_DEFAULT=y
+# GPIO9 不是低功耗脚，轻睡时外设域不能断电，否则 P4 拉它叫不醒（调研 07 §4.3）
+CONFIG_PM_POWER_DOWN_PERIPHERAL_IN_LIGHT_SLEEP=n
+# 睡前不许给唤醒脚接内部上下拉：GPIO9、GPIO3 外面都有上拉电阻
+CONFIG_ESP_SLEEP_GPIO_ENABLE_INTERNAL_RESISTORS=n
+
+# ==================== P4 链路：esp_hosted 3.1.0 从机侧 ====================
+CONFIG_ESP_HOSTED=y
+CONFIG_ESP_HOSTED_CP=y
+CONFIG_ESP_HOSTED_CP_FOR_MCU=y
+CONFIG_ESP_HOSTED_CP_RPC_V2=y
+CONFIG_ESP_HOSTED_P4_DEV_BOARD_NONE=y
+CONFIG_EH_TRANSPORT_CP_SDIO_PSEND_PSAMPLE=y
+CONFIG_ESP_HOSTED_CP_FEAT_WIFI=y
+# 蓝牙主机跑在 C6，不把 HCI 搬给 P4（docs/01 第 4 节）
+CONFIG_ESP_HOSTED_CP_FEAT_BT=n
+# 自定义消息（pn_rl）走这条
+CONFIG_ESP_HOSTED_CP_FEAT_PEER_DATA=y
+# P4 深睡时的总线拆装和叫醒
+CONFIG_ESP_HOSTED_CP_FEAT_HOST_PS=y
+CONFIG_ESP_HOSTED_CP_FEAT_HOST_PS_DEEP_SLEEP=y
+CONFIG_ESP_HOSTED_CP_FEAT_HOST_PS_HOST_WAKEUP_GPIO=2
+CONFIG_ESP_HOSTED_CP_FEAT_HOST_PS_HOST_WAKEUP_GPIO_LEVEL_HIGH=y
+# 开了上面两项它就默认带一个串口命令行，用不到
+CONFIG_ESP_HOSTED_CP_FEAT_CLI=n
+
+# 网络分流：两颗芯片共用一个地址，C6 管 DHCP 和 ARP，P4 睡着时 Wi-Fi 也不掉（调研 07 §4.5）。
+# P4 那边是 CONFIG_ESP_HOSTED_HOST_FEAT_NW_SPLIT + INTERNAL_STATIC，**两边必须一起开或一起关**，只开一边 P4 拿不到地址
+CONFIG_ESP_HOSTED_CP_FEAT_NW_SPLIT=y
+CONFIG_ESP_HOSTED_CP_FEAT_NW_SPLIT_WIFI_AUTO_CONNECT_ON_STA_START=n
+# 没写明归谁的包给 P4。默认给 C6，而 C6 什么端口都没开，App 直连 P4 的端口会被它回绝
+CONFIG_ESP_HOSTED_DEFAULT_NETWORK_STACK_HOST=y
+CONFIG_ESP_HOSTED_HOST_TCP_DST_PORTS=""
+
+# ==================== Wi-Fi ====================
+CONFIG_ESP_WIFI_ENTERPRISE_SUPPORT=n
+
+# ==================== 蓝牙主机 ====================
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+# INFO 级别每发一条通知都要打一行
+CONFIG_BT_NIMBLE_LOG_LEVEL_WARNING=y
+# 一台绑定的手机，加一台正在换过来的（docs/02 1.1）；要和 PN_RL_CONN_MAX 一致
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=2
+# 我们从不主动去连别人，但读 iPhone 通知要用的 GATT 客户端在 Kconfig 里绑着「中心角色」，关不掉
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=y
+CONFIG_BT_NIMBLE_NVS_PERSIST=y
+CONFIG_BT_NIMBLE_MAX_BONDS=3
+# 每台手机最多订阅 6 个特征（4 个自己的 + 电量 + 服务变更）。默认 8 条，第二台手机一来就不够，
+# 满了协议栈会把最旧的那台整个删掉
+CONFIG_BT_NIMBLE_MAX_CCCDS=24
+# 只许安全连接（docs/02 5.5）
+CONFIG_BT_NIMBLE_SM_LEGACY=n
+# 配对清空后换一套身份密钥，免得旧手机还认得出它
+CONFIG_BT_NIMBLE_SMP_ID_RESET=y
+# 498 + 4 字节 L2CAP 头 = 502，正好装满两个链路层包；再大一点就要拆成三个
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=498
+# 断线后它会自己悄悄重连，连接表就对不上了
+CONFIG_BT_NIMBLE_ENABLE_CONN_REATTEMPT=n
+# 一帧通知约占两块（每块 320 字节），两条连接各有 6 帧在途，再留一些给配对和读请求。没有实测依据
+CONFIG_BT_NIMBLE_MSYS_2_BLOCK_COUNT=40
+# 业务都在这个任务里跑，还要写 NVS、打日志。默认 4096；仿真里全套用例最多用到 2.2 KB，上板后没变大就可以改回默认
+CONFIG_BT_NIMBLE_HOST_TASK_STACK_SIZE=6144
+# 标准服务只留电量
+CONFIG_BT_NIMBLE_SVC_BAS_BATTERY_LEVEL_NOTIFY=y
+CONFIG_BT_NIMBLE_PROX_SERVICE=n
+CONFIG_BT_NIMBLE_ANS_SERVICE=n
+CONFIG_BT_NIMBLE_CTS_SERVICE=n
+CONFIG_BT_NIMBLE_HTP_SERVICE=n
+CONFIG_BT_NIMBLE_IPSS_SERVICE=n
+CONFIG_BT_NIMBLE_TPS_SERVICE=n
+CONFIG_BT_NIMBLE_IAS_SERVICE=n
+CONFIG_BT_NIMBLE_LLS_SERVICE=n
+CONFIG_BT_NIMBLE_SPS_SERVICE=n
+CONFIG_BT_NIMBLE_HR_SERVICE=n
+CONFIG_BT_NIMBLE_DIS_SERVICE=n
+CONFIG_BT_NIMBLE_DTM_MODE_TEST=n

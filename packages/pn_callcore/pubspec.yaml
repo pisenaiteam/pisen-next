@@ -1,0 +1,19 @@
+name: pn_callcore
+description: PISEN Next 电话对话规则：C 代码 + FFI + Dart 封装。不含 Flutter，不联网，App 和云端共用。
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  # 前三个只给 hook/build.dart 用：在 App 和云端的构建过程里顺手把 C 编成动态库。
+  code_assets: ^1.1.0
+  hooks: ^2.0.0
+  native_toolchain_c: ^0.19.0
+  ffi: ^2.1.4
+
+dev_dependencies:
+  fake_async: ^1.3.3
+  lints: ^6.0.0
+  test: ^1.26.0

@@ -1,0 +1,70 @@
+{
+  "name": "旧 App 的三段演示：外卖照常备指令报地址、宽带推销、朋友约球本人打字",
+  "book": [
+    {"op": "settings_set", "settings": {"tell_address": true}},
+    {"op": "scene_remove", "id": "s1"},
+    {"op": "scene_remove", "id": "s2"},
+    {"op": "scene_put", "scene": {"name": "外卖放门口", "intent": "delivery", "keywords": ["外卖"], "instruction": "外卖放门口就行，不用敲门，地址是进门右转上 4 楼", "preference": "放门口就行，不用敲门", "address": "进门右转上 4 楼", "status": "confirmed"}},
+    {"op": "persona_put", "persona": {"name": "老张", "match": {"numbers": ["13800001234"]}, "relation": "friend", "base": "friend", "call_them": "张胖", "greeting": "喂，{caller}？"}}
+  ],
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13700005678"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "你好，美团外卖，我到楼下了", "ai": {"say": "好嘞，放门口就行，不用敲门，谢谢啊", "intent": "快递外卖", "conf": 0.95, "who": "美团外卖", "what": "外卖到楼下"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "几楼啊？", "ai": {"say": "进门右转上 4 楼，放门口就行。", "intent": "快递外卖", "conf": 0.95, "who": "美团外卖", "what": "外卖到楼下"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["放门口就行", "进门右转上 4 楼", "再见"], "phone": ["handoff", "hangup"]}}
+    ],
+    "end": {"outcome": "AI 挂断", "name": "美团外卖", "turns": 2}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "02166668888"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "您好，我是联通客服，给您推荐一个宽带续约优惠", "ai": {"say": "哦，具体是什么业务？", "intent": "推销", "conf": 0.95, "who": "联通客服", "what": "宽带续约"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "就是千兆宽带加一张副卡，原价一年八百", "ai": {"say": "那现在多少钱？", "intent": "推销", "conf": 0.95, "who": "联通客服", "what": "宽带续约"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "现在一年六百八，送一个路由器", "ai": {"say": "有什么条件吗，要签多久？", "intent": "推销", "conf": 0.95, "who": "联通客服", "what": "宽带续约"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "要签两年，中途不能退", "ai": {"say": "比我现在用的好在哪？", "intent": "推销", "conf": 0.95, "who": "联通客服", "what": "宽带续约"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "速度快一倍，还多一张副卡", "ai": {"say": "行，你留个联系方式吧。", "intent": "推销", "conf": 0.95, "who": "联通客服", "what": "宽带续约"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["什么业务", "多少钱", "要签多久", "好在哪", "联系方式"]}},
+      {"ev": "hear", "text": "您打 10010 转 3 就行", "ai": {"say": "好的，我考虑一下，有需要联系你，再见。", "do": "end", "intent": "推销", "conf": 0.95, "who": "联通客服", "what": "宽带续约"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["我考虑一下", "再见"], "phone": ["hangup"]}}
+    ],
+    "extract": {"summary": ["联通宽带续约推销"], "todos": [], "report": {"product": "千兆宽带续约 + 副卡", "price": "一年 680 元（原价 800）", "terms": "签两年，中途不能退；送路由器", "pros": "比现价便宜 120 元，速度快一倍", "cons": "两年绑定", "fit": 3, "verdict": "可考虑", "one_line": "联通宽带续约，一年 680 签两年，年底到期可以比价"}},
+    "end": {"outcome": "AI 挂断", "intent": "推销", "verdict": "可考虑", "todos": [], "turns": 6}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13800001234", "mode": "typed"},
+      {"ev": "wait", "ms": 13600},
+      {"want": {"say": "喂，张胖？"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "哈哈是我，晚上去打球不？", "suggest": ["行，几点", "今晚不行，改天", "在哪打？"]},
+      {"ev": "wait", "ms": 1000},
+      {"want": {"options": ["行，几点", "今晚不行，改天", "在哪打？"]}},
+      {"ev": "owner_say", "text": "行，几点"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "行，几点"}},
+      {"ev": "hear", "text": "七点，老地方体育馆", "suggest": ["好，七点见", "晚半小时行吗", "叫上老李"]},
+      {"ev": "wait", "ms": 1000},
+      {"want": {"options": ["好，七点见", "晚半小时行吗", "叫上老李"]}},
+      {"ev": "owner_say", "text": "好，七点见"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "好，七点见"}},
+      {"ev": "hear", "text": "得嘞，到时见", "ai": {"say": "回头见！", "intent": "亲友", "conf": 0.9, "who": "老张", "what": "晚上七点打球"}},
+      {"ev": "wait", "ms": 24000},
+      {"want": {"say": "回头见！"}},
+      {"ev": "remote_hangup"}
+    ],
+    "extract": {"summary": ["老张约晚上七点体育馆打球"], "todos": [{"type": "do", "title": "晚上七点体育馆打球", "due": "2026-12-16T19:00"}]},
+    "end": {"outcome": "对方挂断", "name": "老张", "todos": ["do 晚上七点体育馆打球 @12-16 19:00"]}
+  }]
+}

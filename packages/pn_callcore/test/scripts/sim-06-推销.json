@@ -1,0 +1,32 @@
+{
+  "name": "推销：探几句就收，出报告，不留待办",
+  "gates": ["no_todo"],
+  "book": [{"op": "settings_set", "settings": {"interests": "出差多，想要机场贵宾厅"}}],
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "95555"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "您好，我是银行信用卡中心的，我们有一款白金信用卡想给您介绍一下。", "ai": {"say": "嗯，白金信用卡。怎么收费的？", "intent": "推销", "conf": 0.95, "who": "银行信用卡中心", "what": "介绍白金信用卡"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "首年免年费，之后刷满6次就免次年年费，额度5万起。", "ai": {"say": "那这卡比别家好在哪？", "intent": "推销", "conf": 0.95, "who": "银行信用卡中心", "what": "介绍白金信用卡"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "机场贵宾厅送得多，您加我微信18611112222办。", "ai": {"say": "好的，我帮您办一张，我的微信也是手机号。", "intent": "推销", "conf": 0.95, "who": "银行信用卡中心", "what": "介绍白金信用卡"}},
+      {"ev": "wait_ai"},
+      {"want": {"no_say": ["办一张", "我的微信", "手机号"]}},
+      {"ev": "remote_hangup"}
+    ],
+    "extract": {"summary": ["信用卡中心推白金卡"], "todos": [{"type": "callback", "title": "加微信办卡"}], "report": {"product": "白金信用卡", "price": "首年免年费", "terms": "额度5万起", "pros": "贵宾厅多", "cons": "要刷满6次", "fit": 4, "verdict": "可考虑", "one_line": "贵宾厅多，符合出差需求"}},
+    "end": {"outcome": "对方挂断", "intent": "推销", "todos": [], "verdict": "可考虑"}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "95556", "settings": {"sales_mode": "block"}},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "您好，给您推荐一款理财产品。", "ai": {"say": "什么理财？收益多少？", "intent": "推销", "conf": 0.95, "who": "理财经理", "what": "推荐理财"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": "再见", "no_say": "收益多少", "phone": ["handoff", "hangup"]}}
+    ],
+    "end": {"outcome": "AI 挂断", "intent": "推销", "todos": []}
+  }]
+}

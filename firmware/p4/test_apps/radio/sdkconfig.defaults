@@ -1,0 +1,3 @@
+# 用的就是主工程的 sdkconfig.defaults（CMakeLists.txt 叠在前面），这里只写不一样的
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="../../partitions.csv"
+CONFIG_BSP_NO_GATE=y

@@ -1,0 +1,26 @@
+{
+  "name": "同一个陌生号码 3 分钟内又打来：先响 12 秒让本人有机会接",
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13500001111"},
+      {"want": {"handoff_in": 6000}},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "喂，在吗？", "ai": {"say": "在的，您找他什么事？", "intent": "未知", "conf": 0.2}},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "对方挂断", "todos": []}
+  }, {
+    "gap": 60000,
+    "steps": [
+      {"ev": "incoming", "number": "13500001111"},
+      {"want": {"label": "刚打过，第 2 次", "handoff_in": 12000}},
+      {"at": 11900, "want": {"phase": "ringing", "phone": []}},
+      {"ev": "key", "cmd": "answer"},
+      {"ev": "wait", "ms": 1500},
+      {"want": {"phase": "owner", "phone": ["answer"], "cmd": "answer:ok"}},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "本人接听", "todos": []}
+  }]
+}

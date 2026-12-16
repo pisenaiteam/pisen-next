@@ -1,0 +1,8 @@
+# C6 分区表：片内闪存 4 MB，双升级槽。
+# 没有 phy_init 分区：射频初始化数据编在固件里（CONFIG_ESP_PHY_INIT_DATA_IN_PARTITION 默认关）。
+# 出货以后就不能再改。P4 的 c6img 暂存区（2 MB）要装得下一个槽。
+# Name,   Type, SubType, Offset,   Size
+nvs,      data, nvs,     0x9000,   0x6000
+otadata,  data, ota,     0xF000,   0x2000
+ota_0,    app,  ota_0,   0x20000,  0x1E0000
+ota_1,    app,  ota_1,   0x200000, 0x1E0000

@@ -1,0 +1,85 @@
+{
+  "name": "打字改写 5 例：只顺语气；加了别的内容就念原话",
+  "book": [
+    {"op": "persona_put", "persona": {"name": "老张", "match": {"numbers": ["13800001234"]}, "relation": "friend", "base": "friend", "call_them": "张胖", "greeting": "喂，{caller}？"}}
+  ],
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13300000001", "settings": {"polish": true}, "mode": "typed"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "外卖到了，放哪？"},
+      {"ev": "owner_say", "text": "放门口不用敲门", "rewrite": "好的，放门口就行，不用敲门，谢谢。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "好的，放门口就行，不用敲门，谢谢。"}},
+      {"ev": "owner_say", "text": "放门口不用敲门", "rewrite": "好的，放4楼门口就行，不用敲门。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "放门口不用敲门"}},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "对方挂断"}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13300000002", "settings": {"polish": true}, "mode": "typed"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "周五下午能来公司开个会吗？"},
+      {"ev": "owner_say", "text": "周五不行", "rewrite": "周五不行哈。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "周五不行哈。"}},
+      {"ev": "owner_say", "text": "周五不行", "rewrite": "周五不行，下周可以。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "周五不行"}},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "对方挂断"}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13300000003", "settings": {"polish": true}, "mode": "typed"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "顺丰的，件放哪儿？"},
+      {"ev": "owner_say", "text": "放驿站", "rewrite": "放驿站就行，谢谢。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "放驿站就行，谢谢。"}},
+      {"ev": "owner_say", "text": "放驿站", "rewrite": "放门口就行，谢谢。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "放驿站"}},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "对方挂断"}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13800001234", "settings": {"polish": true}, "mode": "typed"},
+      {"ev": "wait", "ms": 13600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "晚上打球去不去啊？"},
+      {"ev": "owner_say", "text": "今晚不去了 改天", "rewrite": "张胖，今晚不去了，改天吧。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "今晚不去了 改天"}},
+      {"ev": "owner_say", "text": "今晚不去了 改天", "rewrite": "今晚不去了，改天吧。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "今晚不去了，改天吧。"}},
+      {"ev": "owner_say", "text": "今晚不去了 改天", "rewrite": "张胖，今晚去，改天再说。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "今晚不去了 改天"}},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "对方挂断", "name": "老张"}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13300000005", "settings": {"polish": true}, "mode": "typed"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "我们有款理财，年化百分之六，您了解一下？"},
+      {"ev": "owner_say", "text": "不需要 别再打了", "rewrite": "不需要，别再打了。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "不需要，别再打了。"}},
+      {"ev": "owner_say", "text": "不需要 别再打了"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "不需要 别再打了"}},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "对方挂断"}
+  }]
+}

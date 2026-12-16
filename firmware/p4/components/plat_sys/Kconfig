@@ -1,0 +1,22 @@
+menu "PISEN 整机和睡眠"
+
+    config PN_SLEEP_LIGHT
+        bool "熄屏待命时让 P4 轻睡（S2）"
+        default n
+        help
+            握手和唤醒都写好了，没上板验过。实机验过按键、C6、外电三路唤醒之后再开。
+
+    config PN_SLEEP_DEEP
+        bool "待命 30 分钟或电量不到 15% 时让 P4 深睡（S3）"
+        default n
+        help
+            同上。醒来等于重启一次，跳过开机长按判定。
+
+    config PN_DARK_MHZ
+        int "熄屏后空闲时的主频（MHz）"
+        range 40 400
+        default 40
+        help
+            只能填 40、100、200、400。怀疑降频引起问题时填 400，等于关掉。
+
+endmenu

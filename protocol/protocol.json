@@ -1,0 +1,394 @@
+{
+  "name": "pisen-next",
+  "version": 1,
+  "about": "App 与背夹之间的协议，唯一数据源。改完跑 protocol/gen.py，生成 C 头文件、Dart 代码和 docs/02a-消息清单.md。分帧、通道、会话和绑定的字节布局见 docs/02-协议.md。",
+  "grammar": [
+    "字段写法：名字[?]:类型[|说明]。名字后面带 ? = 可以没有。",
+    "标量：bool u8 u16 u32 i32 i64 f32。strN = 最多 N 字节的 UTF-8（不含结尾 0）。hexN = N 个字节写成小写十六进制。id = str32。",
+    "也可以写 enums 或 types 里的名字。类型[N] = 数组，最多 N 个。",
+    "时间一律是 Unix 秒（i64），字段名以 _ms 结尾的是毫秒。0 = 没有。",
+    "收到不认识的字段要忽略，不认识的枚举值按该枚举的第一个处理；缺必填字段回 bad_field:<名字>。"
+  ],
+  "limits": {
+    "ctl_max": 8192,
+    "id_max": 32,
+    "title_max": 120,
+    "body_max": 360,
+    "line_max": 240,
+    "events_max": 96,
+    "todos_max": 300,
+    "cards_max": 24,
+    "talk_max": 30,
+    "chips_max": 4,
+    "acts_max": 3,
+    "flights_max": 3,
+    "rec_max": 500,
+    "rec_seg_ms": 60000,
+    "rec_limit_ms": 14400000,
+    "voice_max_ms": 60000,
+    "opus_frame_ms": 60,
+    "xfer_window": 65536,
+    "rsp_timeout_ms": 3000,
+    "rsp_retry": 2,
+    "dedupe_ring": 32,
+    "bind_token_ttl_s": 300,
+    "pair_window_s": 180,
+    "swap_window_s": 60,
+    "wifi_max": 5,
+    "call_lines_max": 60
+  },
+  "enums": {
+    "platform": ["other", "ios", "android", "macos", "cloud", "factory"],
+    "event_kind": ["other", "online", "place", "travel"],
+    "resp": ["none", "accepted", "declined", "tentative"],
+    "todo_state": ["open", "done", "dismissed", "deleted"],
+    "repeat": ["none", "daily", "workday", "weekly", "monthly"],
+    "src_type": ["manual", "calendar", "minutes", "voice", "call", "dingtalk", "reminder", "message"],
+    "action_type": ["none", "join", "record", "ride", "navigate", "callback", "price", "open_phone", "badge", "open_rec", "open_todo", "todo_done", "todo_later", "wifi", "ota"],
+    "card_kind": ["info", "join", "ride", "price", "todo", "call", "resume", "ota", "storage"],
+    "card_state": ["pending", "shown", "done", "skipped", "expired", "withdrawn"],
+    "card_key": ["later", "yes", "no", "expire", "chip"],
+    "via": ["key", "touch", "voice", "auto"],
+    "act_st": ["accepted", "running", "handed_off", "submitted", "success", "unknown", "failed", "need_phone", "need_confirm"],
+    "run": ["none", "ding_join", "ding_accept", "ding_decline", "ride_estimate", "ride_order", "ride_cancel", "ride_open", "ride_check", "price_query", "price_pick", "nav", "callback", "open_phone", "resume_do", "resume_drop", "rec_retry"],
+    "ride_st": ["none", "estimate", "expired", "submit", "match", "called", "arrived", "trip", "pay", "cancelled", "unknown", "phone"],
+    "price_st": ["none", "querying", "ready", "partial", "empty", "handed", "expired"],
+    "talk_who": ["ai", "me", "sys"],
+    "ai_phase": ["thinking", "partial", "result", "fail", "need_confirm"],
+    "voice_kind": ["ask", "note", "edit", "memo", "listen", "call_note", "caption"],
+    "poke_why": ["cal_refresh", "ride_poll", "meeting_check", "upload", "time", "card"],
+    "rec_kind": ["meeting", "memo", "chat", "call"],
+    "rec_state": ["recording", "saved", "uploading", "transcribing", "summarizing", "ready", "failed", "trashed", "deleted"],
+    "rec_end": ["user", "storage_full", "low_batt", "thermal", "limit", "power_loss", "power_off", "unbind", "error"],
+    "rec_do": ["start", "stop", "mark", "cancel"],
+    "mark_kind": ["mark", "note", "gap", "pause", "resume", "call"],
+    "audio_where": ["clip", "both", "phone", "none"],
+    "fs_kind": ["rec", "memo", "call", "export", "log", "trash"],
+    "fs_state": ["ok", "off", "busy", "usb", "fault", "none"],
+    "xfer_src": ["rec", "memo", "call", "export", "log", "trash", "crash"],
+    "ota_target": ["p4", "c6", "res"],
+    "ota_st": ["idle", "receiving", "verifying", "ready", "applying", "trial", "done", "failed"],
+    "wifi_st": ["off", "idle", "connecting", "up", "failed"],
+    "call_backend": ["none", "ancs", "phone", "relay", "sim"],
+    "call_phase": ["idle", "ringing", "handoff", "ai", "owner", "ended"],
+    "call_by": ["none", "owner", "ai"],
+    "call_reason": ["none", "remote", "local", "rejected", "missed", "handed_over", "lost", "guess"],
+    "call_who": ["peer", "ai", "owner"],
+    "call_cmd": ["none", "answer", "reject", "handoff", "hangup", "takeover", "say", "mode", "listen", "silence", "note", "callback", "todo_accept", "dismiss", "speaker"],
+    "call_when": ["never", "busy", "always"],
+    "play_kind": ["reply", "call", "rec", "tone"],
+    "play_st": ["started", "done", "stopped", "failed"],
+    "diag_st": ["none", "pass", "fail", "absent", "skip", "human", "running"],
+    "diag_suite": ["quick", "full", "factory", "audio", "display", "radio", "storage", "chain", "aging"],
+    "layer": ["none", "hardware", "firmware", "link", "app", "network", "cloud", "config", "user"],
+    "bind_st": ["unbound", "pending", "bound", "unbinding"],
+    "ended_why": ["none", "unbind", "reset"],
+    "boot_why": ["power_on", "wake_deep", "soft", "panic", "wdt", "brownout", "ota"],
+    "lan_st": ["off", "ready"],
+    "usb_mode": ["normal", "drive"]
+  },
+  "types": {
+    "revs": {
+      "doc": "各类数据的版本号。App 据此决定补发哪些。",
+      "f": ["cal:u32", "todo:u32", "set:u32", "badge:u32", "call:u32"]
+    },
+    "src": {
+      "doc": "一条待办从哪来。",
+      "f": ["type:src_type", "ref?:str48|来源对象，写法 meeting:<id> call:<序号> memo:<id> cal:<id>", "at_ms?:u32|在录音里的位置", "who?:str48"]
+    },
+    "action": {
+      "doc": "一条日程、待办或 AI 结果能触发的动作。",
+      "f": ["type:action_type", "label?:str24|按钮上的字", "arg?:str64|open_phone 的取值见 docs/02-协议.md 第 13 节"]
+    },
+    "event": {
+      "doc": "日程。永远以日历为准，背夹只读。id 由 App 生成（外部编号的短哈希），外部编号只留在 App。",
+      "f": ["id:id", "title:str120", "start:i64", "end:i64", "all_day?:bool", "kind?:event_kind", "place?:str120", "people?:u16|参加人数", "who?:str48|发起人", "resp?:resp", "join?:bool|手机上有入会链接", "cancelled?:bool", "hint?:str160|助理替它做到哪一步了，优先显示", "act?:action", "ride?:bool|有地点、值得叫车", "met?:str48|收过名片的人"]
+    },
+    "todo": {
+      "doc": "待办。两边都能改，按字段组合并（docs/02-协议.md 第 11 节）。",
+      "f": ["id:id", "title:str120", "note?:str360", "due?:i64", "all_day?:bool", "remind_at?:i64", "snooze_until?:i64", "state:todo_state", "done_at?:i64", "created_at:i64", "updated_at:i64", "src?:src", "assignee?:str48", "action?:action", "pri?:u8|0 普通 1 重要", "repeat?:repeat", "reminded_at?:i64|已经提醒过的时刻", "rev?:u32", "g_text?:i64|标题和说明最后改动的时间", "g_time?:i64|时间类字段最后改动的时间", "g_state?:i64|完成状态最后改动的时间"]
+    },
+    "track": {
+      "doc": "「助理在跟进」的一件事，不能勾。",
+      "f": ["id:id", "title:str120", "hint:str160", "act?:action"]
+    },
+    "chip": {
+      "doc": "卡片上不说话也能改的条件。",
+      "f": ["key:str24|accept_only 只回复参加、later10 晚 10 分钟、lux 换专车、direct 只看直飞；背夹只原样带回，不看含义", "label:str48", "sel?:bool"]
+    },
+    "tl": {
+      "doc": "推送卡时间轴上的一格。",
+      "f": ["at:i64", "label:str24"]
+    },
+    "card": {
+      "doc": "推送卡。App 提前发来，背夹按 show_at 用自己的时钟弹出；手机不在身边也照常弹。",
+      "f": ["id:id", "kind:card_kind", "pri:u8|0 最急", "show_at:i64", "due_at?:i64", "expire_at:i64", "loud?:bool|勿扰、录音时也要提醒（叫车出发）", "pill:str96|主页和消息页的一句话", "title:str96", "body?:str360", "facts?:str96|主页气泡里的事实句", "say?:str160|主页气泡里的建议句；没有就用 title", "tl?:tl[3]|时间轴", "src?:str48|数据来源", "yes:str24|左键做什么", "no?:str24", "chips?:chip[4]", "yes_run?:run", "no_run?:run", "done_text?:str48|办完显示什么", "off_text?:str120|手机没连时，按左键后显示什么", "ref?:id|日程、待办或录音的编号。kind=info 且 ref 是录音编号时，按左键打开那条记录", "rev:u32"]
+    },
+    "btn": {
+      "doc": "结果卡上的按钮。",
+      "f": ["label:str24", "run?:run", "do?:action", "arg?:str64"]
+    },
+    "talk": {
+      "doc": "主页展开后那条对话里的一句。",
+      "f": ["id:id", "at:i64", "who:talk_who", "text:str360", "head?:str96", "link?:btn", "undone?:bool"]
+    },
+    "ride": {
+      "doc": "当前这一单。同一时间只有一单。",
+      "f": ["act_id:id", "event_id?:id", "st:ride_st", "pickup?:str96", "dest?:str96", "depart?:i64|建议出发时间", "route_s?:u32", "dist_m?:u32", "product?:str48", "price_text?:str24|写明是估价", "eta_min?:u16", "plate?:str24", "car?:str48", "driver?:str48", "cancel_fee?:str48", "poll_s?:u16|背夹隔多久催手机查一次", "at:i64|这份状态是什么时候查到的", "chips?:chip[4]", "direct?:bool|能在背夹上直接下单；没有或 false 时主钮写「去手机滴滴确认」", "note?:str96|要特别说一句的：「比刚才贵 ¥3」「司机取消了」", "err?:str96", "by_me?:bool|cancelled 时：是用户自己取消的（比如在手机上点的）。没有 = 司机或平台取消的，或者不知道"]
+    },
+    "flight": {
+      "doc": "一个机票方案。",
+      "f": ["id:id", "carrier:str48", "no:str16", "dep:i64", "arr:i64", "from?:str32", "to?:str32", "price_text:str24", "platform:str24", "rec?:bool|推荐", "direct?:bool", "late?:bool|赶不上", "why?:str48"]
+    },
+    "price": {
+      "doc": "比价结果。",
+      "f": ["act_id:id", "event_id?:id", "st:price_st", "title:str96", "at:i64", "items:flight[3]", "direct_only?:bool", "pick?:id", "note?:str96|哪一家没查到"]
+    },
+    "badge": {
+      "doc": "我的名片。电话和邮箱不进背夹，只放网页。",
+      "f": ["rev:u32", "ready:bool|没做名片时为 false", "name?:str48", "org?:str96", "title?:str64", "url?:str128", "nfc?:bool|要不要把链接写进 NFC 标签", "nfc_keep?:bool|收起名片后链接还留在标签里，别人随时碰得开；没有 = 收起就擦掉"]
+    },
+    "peer": {
+      "doc": "对方回递的名片。",
+      "f": ["id:id", "name:str48", "org?:str96", "title?:str64", "at:i64", "event_id?:id"]
+    },
+    "mark": {
+      "doc": "录音里的一个标记。",
+      "f": ["ms:u32", "kind:mark_kind", "text?:str240"]
+    },
+    "rec": {
+      "doc": "一条记录：听记、闪记、对话或通话。id 例 r261216-1430-7f3a；没对时用 r0-<开机序号>-<随机>。",
+      "f": ["id:id", "kind:rec_kind", "title:str120", "start:i64", "clock:bool|false = 录的时候没对过时", "dur_ms:u32", "state:rec_state", "end?:rec_end", "recovered?:bool", "segs?:u16", "bytes?:u32", "marks?:u16", "notes?:u16", "event_id?:id", "audio?:audio_where", "acked?:u16|手机已确认收到的段数", "line?:str240|第一句，列表里显示", "err?:str48", "rev?:u32"]
+    },
+    "segment": {
+      "doc": "录音的一段，每段都是能单独播放的 Ogg Opus。",
+      "f": ["n:u16|从 1 开始", "t0_ms:u32", "dur_ms:u32", "bytes:u32", "crc32:u32"]
+    },
+    "mtodo": {
+      "doc": "纪要里抽出来、还没进待办的一条。",
+      "f": ["idx:u8", "title:str120", "due?:i64", "who?:str48", "added?:bool"]
+    },
+    "utt": {
+      "doc": "全文里的一句。",
+      "f": ["i:u16", "t0_ms:u32", "spk:u8", "text:str360", "mark?:bool"]
+    },
+    "spk": {
+      "doc": "说话人编号对应的名字。",
+      "f": ["n:u8", "name:str48"]
+    },
+    "fs_item": {
+      "doc": "文件列表里的一行。",
+      "f": ["kind:fs_kind", "id:str48", "title:str120", "bytes:u32", "at:i64", "audio?:audio_where", "files?:u16", "expire?:i64|回收站里哪天清掉"]
+    },
+    "fs_info": {
+      "doc": "存储用量，单位 KB。",
+      "f": ["st:fs_state", "total:u32", "free:u32", "rec:u32", "text:u32", "trash:u32", "export:u32", "log:u32", "free_min:u32|还能录多少分钟", "unsynced:u16|几场还没传到手机", "cleanable:u32", "err?:str48"]
+    },
+    "net": {
+      "doc": "背夹自己的 Wi-Fi。",
+      "f": ["st:wifi_st", "ssid?:str32", "rssi?:i32", "ip?:str16", "err?:str48|没连上的原因：psk 密码不对，nofound 附近找不到，no_ip 没拿到地址，lost 用着断了，c6 无线没回应（和 events.json 的 codes.wifi 同名）；别的情况是一句给人看的话。connecting 时也可能带着：还在试"]
+    },
+    "ap": {
+      "doc": "扫到或存着的一个网络。不回密码。",
+      "f": ["ssid:str32", "rssi?:i32", "lock?:bool", "saved?:bool", "up?:bool"]
+    },
+    "fw": {
+      "doc": "三份固件的版本。",
+      "f": ["p4:str24", "c6:str24", "res:str24", "core:str24"]
+    },
+    "settings": {
+      "doc": "设置。只发变了的字段；两边都改时以 rev 大的为准。",
+      "f": ["rev?:u32", "bri?:u8|0-100", "vol?:u8|0-100", "call_vol?:u8|0-100", "dnd?:bool", "night?:bool|夜间安静", "night_from?:u16|分钟", "night_to?:u16", "aod?:bool", "auto_off?:bool", "off_home_s?:u16", "off_page_s?:u16", "reduce?:bool|减少动态效果", "haptic?:bool", "say_reply?:bool|朗读回复", "rec_sync?:bool|录完自动传到手机", "caption?:bool|录音时显示字幕", "cloud_ok?:bool|同意录音上云", "auto_clean?:bool", "push_join?:bool", "push_ride?:bool", "push_price?:bool", "push_todo?:bool", "join_before_min?:u8", "lang?:str8", "wifi_on?:bool|Wi-Fi 总开关"]
+    },
+    "call_cfg": {
+      "doc": "来电设置。",
+      "f": ["rev?:u32", "popup?:bool|来电弹屏", "vibrate?:bool", "answer_when?:call_when|什么时候让 AI 接", "answer_sec?:u8|几秒后交给 AI", "vip_sec?:u8", "handoff_ok?:bool|遇忙转移已经验证过", "disclose?:bool|开口先说明是 AI", "keep_audio?:bool", "missed_todo?:bool|未接来电自动记待办", "sms?:str96[3]|拒接时能选的短信", "relay_no?:str32|云端代接的号码；从它打来的是转回来的，不再转出去"]
+    },
+    "ctodo": {
+      "doc": "通话里抽出来的待办。",
+      "f": ["idx:u8", "title:str120", "detail?:str120", "due?:i64", "who?:str48", "number?:str32", "added?:bool", "auto?:bool"]
+    },
+    "diag_item": {
+      "doc": "一项自检的结果。id 见 protocol/selftest.json。",
+      "f": ["id:str32", "st:diag_st", "val?:f32", "lo?:f32", "hi?:f32", "unit?:str12", "ms?:u32", "layer?:layer", "why?:str160|坏了大概率是什么", "ask?:str120|要人看的时候问什么", "extra?:str240|原始测量值"]
+    },
+    "evt": {
+      "doc": "一条埋点。名字见 protocol/events.json。不许带标题、人名、号码、录音文字。",
+      "f": ["t:i64|Unix 毫秒，没对时为 0", "up:u32|开机后的毫秒", "n:str32", "layer?:layer", "ok?:bool", "a?:i32", "b?:i32", "c?:i32", "s?:str48"]
+    },
+    "ended": {
+      "doc": "上一次绑定是怎么结束的，以及证明。",
+      "f": ["why:ended_why", "bind_id:hex16", "ctr:u32", "mac:hex32"]
+    }
+  },
+  "ops": [
+    {"op": "hello", "g": "会话", "stage": "open", "req": ["n_app:hex16", "proto:u8", "app_ver:str16", "platform:platform", "phone_name?:str32"], "rsp": ["n_clip:hex16", "device_id:str16", "proto:u8", "fw:str24", "st:bind_st"], "doc": "连上后第一条。"},
+    {"op": "auth", "g": "会话", "stage": "open", "req": ["mac:hex32"], "rsp": ["mac:hex32", "boot_id:u32", "time_ok:bool", "caps:str16[24]", "revs:revs"], "doc": "互相证明持有同一把会话密钥。过了这一步，其他操作才放行。"},
+
+    {"op": "time_set", "g": "系统", "req": ["epoch_ms:i64", "tz_min:i32", "tz?:str40"], "rsp": [], "doc": "每次连上必发。"},
+    {"op": "state_get", "g": "系统", "req": [], "rsp": ["same:str8|返回内容同推送 state"], "doc": "要一次完整状态。", "rsp_as": "state"},
+    {"op": "settings_get", "g": "系统", "req": [], "rsp": ["set:settings", "call:call_cfg"], "doc": ""},
+    {"op": "settings_set", "g": "系统", "req": ["set?:settings", "call?:call_cfg"], "rsp": ["rev:u32"], "doc": "只发变了的字段。"},
+    {"op": "locate", "g": "系统", "req": ["on:bool"], "rsp": [], "doc": "找背夹：振动加亮灯，最多 30 秒。"},
+    {"op": "power", "g": "系统", "req": ["do:str8|reboot 或 off"], "rsp": [], "doc": "录音中会先保存。"},
+
+    {"op": "cal_sync", "g": "日程待办", "req": ["rev:u32", "full:bool", "first:bool", "more:bool", "from?:i64", "to?:i64", "events:event[12]", "del?:id[40]"], "rsp": ["rev:u32", "n:u16"], "doc": "分批发，first 是第一批，more=false 是最后一批；full 时最后一批到了才整体替换。"},
+    {"op": "track_put", "g": "日程待办", "req": ["items:track[6]"], "rsp": [], "doc": "整体替换。"},
+    {"op": "todo_sync", "g": "日程待办", "req": ["rev:u32", "full:bool", "first:bool", "more:bool", "items:todo[8]", "del?:id[40]"], "rsp": ["rev:u32", "n:u16"], "doc": "App 的主库发给背夹。"},
+    {"op": "todo_pull", "g": "日程待办", "req": ["cursor?:id", "limit:u8"], "rsp": ["items:todo[8]", "next?:id"], "doc": "App 读背夹的副本，用来对账。"},
+    {"op": "card_put", "g": "推送卡", "req": ["card:card"], "rsp": [], "doc": "同一个 id 再发就是更新；rev 小的忽略。"},
+    {"op": "card_del", "g": "推送卡", "req": ["id:id", "why?:str24"], "rsp": [], "doc": "会议改期、手机上已经办了。"},
+    {"op": "card_list", "g": "推送卡", "req": [], "rsp": ["ids:id[24]"], "doc": "对账用。"},
+    {"op": "talk_put", "g": "推送卡", "req": ["items:talk[8]"], "rsp": [], "doc": "往对话里加；同 id 是更新。"},
+
+    {"op": "act_put", "g": "办事", "req": ["act_id:id", "card_id?:id", "run:run", "st:act_st", "step?:u8", "steps?:str24[5]", "title?:str96", "text?:str240", "yes?:btn", "no?:btn", "err?:str48"], "rsp": [], "doc": "一个动作办到哪一步了。handed_off 只表示已在手机打开，不等于办成。"},
+    {"op": "ride_put", "g": "办事", "req": ["ride:ride"], "rsp": [], "doc": ""},
+    {"op": "price_put", "g": "办事", "req": ["price:price"], "rsp": [], "doc": ""},
+    {"op": "badge_set", "g": "名片", "req": ["badge:badge"], "rsp": [], "doc": ""},
+    {"op": "badge_evt", "g": "名片", "req": ["opened?:bool", "peer?:peer"], "rsp": [], "doc": "对方打开了名片页，或者回递了名片。"},
+
+    {"op": "ai_put", "g": "说话", "req": ["req_id:id", "phase:ai_phase", "say?:str360|识别出的原话", "kicker?:str48", "head?:str96", "body?:str360", "btns?:btn[3]", "link?:btn", "keep?:bool|不自动收起", "undo?:bool", "record?:rec_kind|要不要留进记录", "auto?:action|结果出来 1.6 秒后自动做，不用再按：亮出名片", "err?:str48"], "rsp": [], "doc": "一次说话的中间和最终结果。"},
+    {"op": "play_begin", "g": "说话", "req": ["play_id:u8", "kind:play_kind", "text?:str240"], "rsp": [], "doc": "接着从大数据通道发语音帧，会话号 = play_id。16 kHz 单声道 Opus。"},
+    {"op": "play_end", "g": "说话", "req": ["play_id:u8"], "rsp": [], "doc": "数据发完了；背夹放完缓冲后推 play_evt(done)。"},
+    {"op": "play_stop", "g": "说话", "req": [], "rsp": [], "doc": "立刻停。"},
+
+    {"op": "rec_ctl", "g": "听记", "req": ["do:rec_do", "title?:str120", "event_id?:id"], "rsp": ["id?:id", "state?:rec_state"], "doc": "App 远程开停、AI 听懂「开始录音」时用。"},
+    {"op": "rec_list", "g": "听记", "req": ["kind?:rec_kind", "cursor?:id", "limit:u8"], "rsp": ["items:rec[10]", "next?:id"], "doc": "按时间倒序。"},
+    {"op": "rec_get", "g": "听记", "req": ["id:id", "seg_from?:u16", "mark_from?:u16"], "rsp": ["rec:rec", "segs:segment[60]", "marks:mark[40]", "more:bool"], "doc": "一场录音的段和标记，多了就翻页。"},
+    {"op": "rec_ack", "g": "听记", "req": ["id:id", "seg:u16", "crc32:u32"], "rsp": ["acked:u16"], "doc": "手机已经收到并校验过这一段。只有全部确认过的录音才允许被自动清理。"},
+    {"op": "rec_rename", "g": "听记", "req": ["id:id", "title:str120"], "rsp": [], "doc": ""},
+    {"op": "rec_remove", "g": "听记", "req": ["id:id", "hard?:bool"], "rsp": [], "doc": "默认进回收站。"},
+    {"op": "rec_state_put", "g": "听记", "req": ["id:id", "state:rec_state", "pct?:u8", "err?:str48"], "rsp": [], "doc": "手机告诉背夹：在传、在转写、在总结、没整理成。"},
+    {"op": "minutes_put", "g": "听记", "req": ["id:id", "rev:u32", "title:str120", "lines:str240[3]", "todos:mtodo[5]", "pages:u16", "n_utt?:u16|全文一共几句", "spks?:spk[8]"], "rsp": [], "doc": "三句话和会后待办。"},
+    {"op": "text_put", "g": "听记", "req": ["id:id", "rev:u32", "page:u16", "pages:u16", "items:utt[12]"], "rsp": [], "doc": "全文的一页。"},
+    {"op": "caption_put", "g": "听记", "req": ["id:id", "text:str240", "final:bool"], "rsp": [], "doc": "录音中的实时字幕，只显示不保存。"},
+    {"op": "upload_ticket", "g": "听记", "req": ["id:id", "seg:u16", "url:str1024", "ctype?:str48|要带的 Content-Type；没有就不带", "expire:i64"], "rsp": [], "doc": "背夹用自己的 Wi-Fi 把一段直接 PUT 到这个地址，一段一个地址。地址只放内存，不进日志。"},
+    {"op": "mark_put", "g": "听记", "req": ["id:id", "ms:u32", "kind:mark_kind", "text:str240"], "rsp": [], "doc": "没连手机时说的备注，转成字以后写回背夹。按 ms 和 kind 找到那个标记；找不到就补一个。"},
+    {"op": "rec_watch", "g": "听记", "req": ["on:bool"], "rsp": [], "doc": "手机正开着录音页。开着时背夹每秒发 rec_level；断线自动当作关。"},
+
+    {"op": "fs_stat", "g": "文件", "req": [], "rsp": ["info:fs_info"], "doc": ""},
+    {"op": "fs_list", "g": "文件", "req": ["kind:fs_kind", "cursor?:str48", "limit:u8"], "rsp": ["items:fs_item[16]", "next?:str48"], "doc": ""},
+    {"op": "fs_remove", "g": "文件", "req": ["kind:fs_kind", "ids:str48[20]", "hard?:bool"], "rsp": ["n:u16", "freed_kb:u32"], "doc": "默认进回收站，7 天后清。"},
+    {"op": "fs_restore", "g": "文件", "req": ["ids:str48[20]"], "rsp": ["n:u16"], "doc": "从回收站拿回。"},
+    {"op": "fs_clean", "g": "文件", "req": ["dry:bool"], "rsp": ["n:u16", "freed_kb:u32"], "doc": "dry=true 只算会删什么。只删已确认在手机里的声音，文字留着。"},
+    {"op": "fs_check", "g": "文件", "req": ["repair?:bool"], "rsp": ["op_id:u32"], "doc": "慢操作，办完推 op_done。"},
+    {"op": "fs_format", "g": "文件", "req": [], "rsp": ["op_id:u32"], "doc": "要在背夹屏上按 ✓ 才执行。"},
+    {"op": "usb_drive", "g": "文件", "req": ["on:bool"], "rsp": ["op_id:u32"], "doc": "让电脑只读取走录音。要在背夹屏上按 ✓。"},
+    {"op": "file_open", "g": "文件", "req": ["src:xfer_src", "id:str48", "file:str32|只认名字，不认路径", "off?:u32"], "rsp": ["xfer:u8", "size:u32", "crc32?:u32"], "doc": "打开后背夹从大数据通道发文件帧。"},
+    {"op": "xfer_ack", "g": "文件", "req": ["xfer:u8", "off:u32", "crc32?:u32"], "rsp": [], "doc": "每收满一个窗口回一次；背夹据此往下发。"},
+    {"op": "xfer_abort", "g": "文件", "req": ["xfer:u8"], "rsp": [], "doc": ""},
+
+    {"op": "call_put", "g": "电话", "req": ["call_id:str32", "backend:call_backend", "phase:call_phase", "name?:str48", "number?:str32", "label?:str48|对来意的猜测", "brain?:call_by", "by?:call_by", "reason?:call_reason", "can:u16|能做什么，位的含义见 docs/02-协议.md 第 10 节", "handoff_ms?:u32", "started?:i64", "dur_ms?:u32", "repeat?:u8|几分钟内第几次打来", "demo?:bool|模拟来电，屏上固定写「演示」"], "rsp": [], "doc": "App 知道的通话状态：安卓电话、云端代接、模拟来电都用它。"},
+    {"op": "call_line", "g": "电话", "req": ["call_id:str32", "seq:u16", "who:call_who", "text:str240", "partial?:bool", "st?:str12"], "rsp": [], "doc": "一句字幕。同 seq 再发就是更新。"},
+    {"op": "call_options", "g": "电话", "req": ["call_id:str32", "turn:u16", "options:str96[3]", "deadline_ms:u32"], "rsp": [], "doc": "打字模式下的三条候选。deadline_ms 是剩余时间。"},
+    {"op": "call_alert", "g": "电话", "req": ["call_id:str32", "reason:str120", "deadline_ms:u32"], "rsp": [], "doc": "对方有急事，请你接。"},
+    {"op": "call_summary", "g": "电话", "req": ["call_id:str32", "rec_id:id", "name?:str48", "label?:str48", "outcome?:str48", "lines:str240[3]", "todos?:ctodo[3]", "dur_ms:u32"], "rsp": [], "doc": "通话后的摘要。背夹存进记录。"},
+    {"op": "call_cmd_done", "g": "电话", "req": ["call_id:str32", "cmd:call_cmd", "ok:bool", "err?:str48"], "rsp": [], "doc": "手机执行接听、拒接等命令的结果。"},
+
+    {"op": "wifi_scan", "g": "网络", "req": [], "rsp": ["op_id:u32"], "doc": "结果在推送 wifi_evt 里。"},
+    {"op": "wifi_list", "g": "网络", "req": [], "rsp": ["net:net", "saved:ap[5]"], "doc": ""},
+    {"op": "wifi_set", "g": "网络", "req": ["ssid:str32", "psk?:str64", "hidden?:bool"], "rsp": [], "doc": "存下并连接。密码不进日志、不回读。"},
+    {"op": "wifi_del", "g": "网络", "req": ["ssid:str32"], "rsp": [], "doc": ""},
+    {"op": "lan_open", "g": "网络", "req": ["ttl_s:u16"], "rsp": ["st:lan_st", "ip?:str16", "port?:u16", "sid?:hex16"], "doc": "在同一个 Wi-Fi 下开一条加密直连，传大文件用。"},
+
+    {"op": "ota_begin", "g": "升级", "req": ["target:ota_target", "ver:str24", "size:u32", "sha256:hex32", "kid:u8", "sig:hex64", "off?:u32"], "rsp": ["xfer:u8", "off:u32"], "doc": "录音中、电量不到 30% 又没接电源时拒绝。签名对 sha256、目标和版本。"},
+    {"op": "ota_end", "g": "升级", "req": ["target:ota_target"], "rsp": ["op_id:u32"], "doc": "校验整包，成功后推 ota_evt(ready)。"},
+    {"op": "ota_apply", "g": "升级", "req": [], "rsp": [], "doc": "重启换新。新固件自检通过才算数，否则退回。"},
+    {"op": "ota_abort", "g": "升级", "req": [], "rsp": [], "doc": ""},
+
+    {"op": "diag_start", "g": "自检", "stage": "bound_or_usb", "req": ["suite?:diag_suite", "ids?:str32[24]"], "rsp": ["run:u32", "n:u16"], "doc": "按整套或按项跑。结果逐项推。"},
+    {"op": "diag_stop", "g": "自检", "stage": "bound_or_usb", "req": [], "rsp": [], "doc": ""},
+    {"op": "diag_human", "g": "自检", "stage": "bound_or_usb", "req": ["id:str32", "ok:bool"], "rsp": [], "doc": "要人看的项，回答看到或没看到。"},
+    {"op": "diag_last", "g": "自检", "stage": "bound_or_usb", "req": ["from:u16"], "rsp": ["at:i64", "items:diag_item[12]", "more:bool"], "doc": "上一次的完整结果。"},
+    {"op": "evt_pull", "g": "自检", "stage": "bound_or_usb", "req": ["since:u32", "limit:u8"], "rsp": ["items:evt[30]", "next:u32", "lost:u32"], "doc": "拉埋点。"},
+    {"op": "crash_get", "g": "自检", "stage": "bound_or_usb", "req": [], "rsp": ["found:bool", "why?:str96", "task?:str24", "pc?:str16", "ver?:str24", "at?:i64", "size?:u32"], "doc": "最近一次死机的摘要；完整转储用 file_open(src=crash)。"},
+
+    {"op": "fac_info", "g": "产线", "stage": "usb", "req": [], "rsp": ["device_id:str16", "sn:str32", "hw:str16", "mac_c6:str20", "locked:bool", "fw:fw"], "doc": ""},
+    {"op": "fac_write", "g": "产线", "stage": "usb", "req": ["device_id:str16", "sn:str32", "hw:str16", "secret:hex32"], "rsp": ["info_mac:hex32"], "doc": "写设备 ID 和设备密钥，只能写一次。密钥不回读、不进日志。"},
+    {"op": "fac_lock", "g": "产线", "stage": "usb", "req": [], "rsp": [], "doc": "锁定后产线操作全部关闭。"},
+    {"op": "fac_key", "g": "产线", "stage": "usb", "req": ["key:str8|left right ai", "ms:u16"], "rsp": [], "doc": "模拟按键。锁定后不可用。"},
+    {"op": "fac_tap", "g": "产线", "stage": "usb", "req": ["x:u16", "y:u16", "x2?:u16", "y2?:u16", "ms?:u16"], "rsp": [], "doc": "模拟手指点一下或划一下，物理像素。屏和触摸没装也能操作界面、跑自动化测试。锁定后不可用。"},
+    {"op": "fac_shot", "g": "产线", "stage": "usb", "req": [], "rsp": ["xfer:u8", "w:u16", "h:u16", "size:u32"], "doc": "把当前画面按 RGB565 发出来。没有屏也能看界面。"}
+  ],
+  "pushes": [
+    {"type": "state", "g": "系统", "ack": false, "f": ["boot_id:u32", "boot_why:boot_why", "up_s:u32", "batt:u8", "batt_mv:u16", "ext_power:bool", "low:bool", "temp?:i32", "screen:bool", "net:net", "fs:fs_info", "fw:fw", "rec?:id|正在录的那场", "ancs:bool", "time_ok:bool", "revs:revs", "pending:u16|没确认送达的消息数"], "doc": "连上时、有变化时、每 10 分钟各发一次。"},
+    {"type": "settings_chg", "g": "系统", "ack": true, "f": ["set?:settings", "call?:call_cfg"], "doc": "在背夹上改了设置。"},
+    {"type": "time_req", "g": "系统", "ack": false, "f": ["why:str24"], "doc": "时间丢了。"},
+    {"type": "poke", "g": "系统", "ack": false, "f": ["why:poke_why", "act_id?:id"], "doc": "叫醒后台的 App 办一件事。"},
+    {"type": "op_done", "g": "系统", "ack": true, "f": ["op_id:u32", "op:str24", "ok:bool", "err?:str48", "text?:str120"], "doc": "慢操作的结果。"},
+    {"type": "reject_evt", "g": "绑定", "ack": false, "f": ["n:u16", "at:i64"], "doc": "有陌生手机想连。"},
+    {"type": "reset_notify", "g": "绑定", "ack": true, "f": ["ended:ended"], "doc": "恢复出厂前告诉手机。"},
+
+    {"type": "todo_op", "g": "日程待办", "ack": true, "keep": true, "f": ["op_id:id", "todo:todo", "what:str12|add done reopen later edit del reminded"], "doc": "在背夹上改了待办，带改完的整条。断线时存着，连上后补发。"},
+    {"type": "card_ack", "g": "推送卡", "ack": true, "keep": true, "f": ["id:id", "rev:u32", "key:card_key", "chip?:str24", "at:i64", "via:via"], "doc": "办、不办、先放着是三种不同的结果。"},
+    {"type": "act_do", "g": "办事", "ack": true, "f": ["act_id:id", "run:run", "card_id?:id", "ref?:id", "arg?:str64", "chips?:str24[4]", "confirmed:bool", "at:i64"], "doc": "用户要办一件事。act_id 去重：手机见过的直接回旧结果。断线时不发也不留，卡还在，连上后由用户再按一次。"},
+    {"type": "badge_show", "g": "名片", "ack": false, "f": ["on:bool", "tapped?:bool|有手机靠近了 NFC", "at:i64"], "doc": ""},
+
+    {"type": "ai_begin", "g": "说话", "ack": true, "f": ["req_id:id", "stream:u8", "kind:voice_kind", "page?:str16", "card_id?:id", "event_id?:id", "todo_id?:id", "act_id?:id|眼前是哪一单车、哪一次比价", "call_id?:str32", "rec_id?:id", "rec_ms?:u32", "at:i64"], "doc": "接着从大数据通道发语音帧，会话号 = stream。listen 和 caption 不受 60 秒上限。"},
+    {"type": "ai_end", "g": "说话", "ack": true, "f": ["req_id:id", "ms:u32", "cancelled:bool"], "doc": ""},
+    {"type": "ai_undo", "g": "说话", "ack": true, "f": ["req_id:id"], "doc": ""},
+    {"type": "play_evt", "g": "说话", "ack": false, "f": ["play_id:u8", "st:play_st", "lost?:u16"], "doc": ""},
+
+    {"type": "rec_evt", "g": "听记", "ack": true, "keep": true, "f": ["rec:rec"], "doc": "开始、结束、恢复、改名、删除后各发一次。"},
+    {"type": "rec_seg", "g": "听记", "ack": false, "f": ["id:id", "seg:segment"], "doc": "封好了一段，可以来拿。"},
+    {"type": "rec_mark", "g": "听记", "ack": false, "f": ["id:id", "mark:mark"], "doc": ""},
+    {"type": "rec_level", "g": "听记", "ack": false, "f": ["id:id", "ms:u32", "db:i32"], "doc": "每秒一次，只在 rec_watch(on=true) 以后发。"},
+    {"type": "text_need", "g": "听记", "ack": false, "f": ["id:id", "page:u16"], "doc": "背夹翻到了没有的一页。"},
+    {"type": "mtodo_add", "g": "听记", "ack": true, "keep": true, "f": ["id:id", "idx:u8[5]"], "doc": "把会后待办转进待办。"},
+    {"type": "upload_done", "g": "听记", "ack": true, "f": ["id:id", "seg:u16", "ok:bool", "code:i32"], "doc": "Wi-Fi 直传一段的结果。"},
+
+    {"type": "fs_evt", "g": "文件", "ack": false, "f": ["info:fs_info"], "doc": ""},
+    {"type": "xfer_ack", "g": "文件", "ack": false, "f": ["xfer:u8", "off:u32", "crc32?:u32"], "doc": "背夹收文件时（升级包）每收满半个窗口回一次，手机据此往下发。"},
+    {"type": "xfer_end", "g": "文件", "ack": false, "f": ["xfer:u8", "ok:bool", "size:u32", "crc32:u32", "err?:str48"], "doc": "这次传输发完或断了。"},
+
+    {"type": "call_evt", "g": "电话", "ack": true, "f": ["call_id:str32", "backend:call_backend", "phase:call_phase", "name?:str48", "app?:str48", "by?:call_by", "reason?:call_reason", "at:i64", "dur_ms?:u32"], "doc": "背夹自己知道的来电（iPhone 通知）。"},
+    {"type": "call_cmd", "g": "电话", "ack": true, "f": ["call_id:str32", "cmd:call_cmd", "arg?:str240", "idx?:u8[3]", "drop?:bool|拒接时让 AI 只说一句就挂"], "doc": "用户在背夹上按了什么。"},
+
+    {"type": "wifi_evt", "g": "网络", "ack": false, "f": ["net:net", "scan?:ap[16]"], "doc": ""},
+    {"type": "ota_evt", "g": "升级", "ack": false, "f": ["target:ota_target", "st:ota_st", "pct:u8", "ver?:str24", "err?:str48"], "doc": ""},
+
+    {"type": "diag_item", "g": "自检", "ack": false, "f": ["run:u32", "i:u16", "n:u16", "item:diag_item"], "doc": ""},
+    {"type": "diag_done", "g": "自检", "ack": true, "f": ["run:u32", "pass:u16", "fail:u16", "absent:u16", "skip:u16", "human:u16", "ms:u32"], "doc": ""},
+    {"type": "evt_batch", "g": "自检", "ack": true, "f": ["from:u32", "items:evt[30]"], "doc": "攒够 30 条或 10 分钟发一次。"}
+  ],
+  "errors": {
+    "bad_json": "不是合法的 JSON",
+    "bad_op": "没有这个操作",
+    "bad_field": "缺字段或字段不对，冒号后面是字段名",
+    "too_big": "太长",
+    "no_session": "还没通过会话校验",
+    "not_bound": "还没绑定",
+    "denied": "这条通道不允许",
+    "busy": "正在忙别的",
+    "not_found": "没有这条",
+    "no_space": "空间不够",
+    "no_media": "录音盘不可用",
+    "low_batt": "电量太低",
+    "recording": "正在录音",
+    "in_call": "正在通话",
+    "expired": "过期了",
+    "bad_sig": "签名不对",
+    "bad_hash": "校验不对",
+    "not_supported": "这台机器没有这个能力",
+    "need_screen": "要在背夹上确认",
+    "cancelled": "用户取消了",
+    "io": "读写失败",
+    "timeout": "超时",
+    "internal": "内部错误"
+  },
+  "caps": {
+    "sd": "录音盘能用",
+    "screen": "屏能用",
+    "touch": "触摸能用",
+    "nfc": "NFC 能用",
+    "mic": "麦克风能用",
+    "spk": "喇叭能用",
+    "wifi": "Wi-Fi 能用",
+    "ancs": "iPhone 通知能用",
+    "lan": "支持局域网直连",
+    "usb_drive": "支持电脑只读取录音",
+    "sleep_light": "轻睡已打开",
+    "sleep_deep": "深睡已打开",
+    "local_issuer": "允许手机自己当签发方"
+  }
+}

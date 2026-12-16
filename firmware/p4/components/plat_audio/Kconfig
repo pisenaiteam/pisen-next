@@ -1,0 +1,8 @@
+# 擦写 flash 时，只要还有 flash 页映射着（放字库的 assets 分区按设计是映射着读的，调研 07 §11.2），IDF 就会把缓存关掉，
+# 程序搬进 PSRAM 跑也一样（spi_flash_os_func_app.c 的 spi1_start）。一个扇区要几十毫秒。
+# I2S 中断不在内部内存里的话，这段时间的 DMA 完成中断会并成一次：录音悄悄少一截，时间轴跟着变短，
+# 而且没有任何回调告诉我们。所以必须打开，不给选。
+config PLAT_AUDIO_NEEDS
+    bool
+    default y
+    select I2S_ISR_IRAM_SAFE

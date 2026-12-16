@@ -1,0 +1,13 @@
+menu "无线测试工程"
+
+    config RADIO_TEST_SSID
+        string "连哪个 Wi-Fi（空 = 不测联网）"
+        default ""
+
+    config RADIO_TEST_PSK
+        string "它的密码"
+        default ""
+        help
+            只在自己机器的 menuconfig 里填，不要写进 sdkconfig.defaults。
+
+endmenu

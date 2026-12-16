@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PISEN Next · 背夹联调回放</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#191b18;--orange:#f45423;--paper:#f8f8f5;--muted:#606560;--rule:#d4d7d0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+main{width:min(1160px,92%);margin:auto}
+header,footer,nav,.control,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:86px;border-bottom:1px solid var(--ink)}
+b{font-weight:700}
+.logo{letter-spacing:-1.2px;font:900 25px/1 Arial,sans-serif;letter-spacing:-1px}
+.logo span{font-weight:400;letter-spacing:-1px}
+.logo:before{content:'';display:inline-block;width:13px;height:19px;background:var(--orange);transform:skew(-16deg);margin:0 11px 0 3px}
+small,.index,.step,code{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.5px}
+small,.muted{color:var(--muted)}
+nav{justify-content:flex-start;gap:30px;margin:20px 0}
+button{border:0;cursor:pointer;color:inherit;background:none;font:inherit;padding:0}
+button:focus-visible{outline:3px solid #1261a0;outline-offset:4px}
+nav button{font-weight:600;border-bottom:3px solid transparent;padding:9px 0 7px 0;color:#63665e}
+nav button[aria-pressed=true]{border-color:var(--orange);color:var(--ink)}
+nav button:hover{color:var(--ink)}
+.index{margin-right:8px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(30px,6vw,96px);align-items:center}
+.stage{position:relative;isolation:isolate;display:grid;min-height:540px;place-items:center;background:radial-gradient(#c4c7be 0.75px,transparent 1px) 0 0/16px 16px,#edeee9;overflow:hidden;padding:52px 18px}
+.stage small{position:absolute;left:19px;top:16px}
+.stage:before{content:'';position:absolute;z-index:-1;width:76%;aspect-ratio:1;box-shadow:0 0 0 1px #c6c8be,0 0 0 42px #ffffff42;border-radius:50%}
+.device{width:min(77%,345px);height:auto;padding:12px;background:#090909;border:2px solid #676966;box-shadow:0 22px 40px -12px #15191066,0 2px 0 2px #181919,inset 0 0 0 2px #262726;border-radius:32px;position:relative}
+.device:before,.device:after{content:'';position:absolute;top:27%;height:11%;width:5px;background:#5c5e5c;border-radius:4px}
+.device:before{left:-6px}.device:after{right:-6px;background:var(--orange)}
+.device img{width:100%;display:block;aspect-ratio:3/4;border-radius:18px;background:#000}
+#frame{display:block;width:100%;border-radius:18px}
+#screenTag{position:absolute;bottom:12px;right:18px;color:#575d58;font-size:12px}
+.story{padding:15px 0 22px}
+.step{color:#a64013;font-weight:600}
+h1{font-size:clamp(31px,3.45vw,48px);letter-spacing:-1px;margin:12px 0 10px;line-height:1.24}
+p{margin:0}
+#desc{font-size:17px;min-height:92px;max-width:28em;color:#484d47}
+#meter{display:flex;gap:5px;margin:15px 0 26px}
+#meter button{flex:1;border-top:4px solid var(--rule);padding:8px 0;text-align:left;font-size:13px;color:#5b6058}
+#meter .active{border-color:var(--orange);color:var(--ink);font-weight:700}
+#meter .past{border-color:#252a28}
+.row{border-top:1px solid var(--rule);align-items:baseline;padding:11px 0;font-size:14px}
+.row span{color:var(--muted);flex-shrink:0}
+.row b,.row code{text-align:right;overflow-wrap:anywhere}
+.control{margin-top:20px}
+#next{flex:1;font-weight:600;text-align:left;background:var(--ink);color:white;border-radius:7px;padding:15px 20px}
+#next:hover{background:#333932}
+#next:after{content:'→';float:right;color:#ff734b}
+#prev,#reset{font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#prev:disabled{opacity:.4;cursor:default}
+footer{margin-top:26px;border-top:1px solid var(--rule);padding:16px 0 24px;font-size:13px;color:var(--muted);align-items:flex-start}
+footer span{max-width:65ch}
+@media(max-width:750px){
+header{height:66px}.logo{font-size:21px}header small{font-size:10px}
+.grid{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+nav{gap:12px;justify-content:space-between;margin:12px 0;font-size:14px}
+.stage{min-height:0;padding:25px 0 30px}.device{width:min(62%,27vh);border-radius:22px;padding:7px}
+.stage small{left:8px;top:5px;font-size:9px}#screenTag{bottom:4px;font-size:10px}
+h1{font-size:27px;margin:5px 0}#desc{font-size:15px;min-height:0}#meter{margin:13px 0 5px}.control{margin-top:8px}
+footer{margin-top:4px;flex-direction:column}.index{margin-right:3px}.row{padding:6px 0}
+}
+</style></head>
+<body><main>
+<header><div class="logo">PISEN <span>Next</span></div><small>V3 &nbsp; / &nbsp; 固件模拟器实录</small></header>
+<nav aria-label="演示场景"></nav>
+<section class="grid">
+<div class="stage"><small>LVGL &nbsp; 768 × 1024</small>
+<div class="device"><button id="frame" title="下一步"><img id="screen" alt=""></button></div>
+<code id="screenTag"></code></div>
+<div class="story" aria-live="polite"><div class="step" id="count"></div><h1 id="title"></h1><p id="desc"></p>
+<div id="meter" aria-label="步骤"></div>
+<div class="row"><span>实际操作</span><b id="op"></b></div><div class="row"><span>验证依据</span><code id="proof"></code></div>
+<div class="control"><button id="prev">上一步</button><button id="next"></button><button id="reset">重播</button></div>
+</div></section>
+<footer><span>离线回放 · 点击设备画面或使用方向键切换。画面来自 LVGL 帧缓冲，使用测试任务、合成音和模拟来电。没有拨号、上传或控制实物。</span><span>工程验证版 &nbsp; 2026.12.16</span></footer>
+</main>
+<script>
+const shots=__SHOTS__;
+const runs=[
+['待办同步',[
+['home','主页','一件待办，两端同步','测试手机发出一条装配核对任务。进入底部的「我的」，查看背夹实际收到的内容。','发送任务，再点勾形图标','todo_sync · t1','查看待办'],
+['agenda','查看','背夹收到任务','背夹列出「核对样机装配清单」和到期时间。点击标题，可以选择完成、推迟或删除。','打开任务','AGENDA · 1 件待办','打开任务'],
+['actions','操作','从背夹标记完成','点击「完成」。这一步由固件处理，手机端随后重新查询任务。','点按「完成」','ACT · 完成','标记完成'],
+['done','读回','手机读到了完成状态','核对任务编号和完成状态。背夹也显示了完成反馈，还可以在撤销期内恢复任务。','回读同一条任务','todo_pull · t1 → done','接着看会议听记']]],
+['会议听记',[
+['records','列表','把会议留在背夹里','从记录页选择「开始会议听记」。演示输入为 440 Hz 测试音，未录制真实谈话。','打开记录页','RECORDS','开始会议听记'],
+['meet','准备','先看剩余录音时间','固件根据模拟存储空间估算剩余时间。实机使用时，请先征得在场人员同意。','点按「开始录音」','MEET · 模拟存储','开始录音'],
+['rec','录音','标出需要回听的时刻','开始后，设备显示当前时长和重点数量。点一下「标记此处」，给会议加一条索引。','点按「标记此处」','REC · 0 处重点','标记此处'],
+['marked','标记','重点已记下','计数变成 1。继续录制一段后结束录音，让设备写入音频和标记。','点按「结束录音」','REC · 1 处重点','结束录音'],
+['minutes','保存','从文件列表确认保存','手机查询到非空音频和 1 个标记。独立的端到端测试还验证了移入回收站、恢复及两端列表。未接入真实语音转写。','查询录音文件','rec_list · saved / marks 1','接着看模拟来电']]],
+['电话助理',[
+['call','通话','快递员打来电话','APP 发起模拟来电，快递员的台词出现在背夹上。这里使用文字模式。点击挂断，查看手机端回传。','从背夹挂断演示通话','CALL · SIM / AI','挂断'],
+['ended','结束','通话已在两端结束','APP 的通话状态变为 ended，背夹显示「完成」。真实运营商转接、语音合成和电话音频仍需单独验收。','手机确认通话结束','ended · 完成','从头体验']]]
+];
+const el=id=>document.getElementById(id);
+let scene=0,i=0;
+function paint(){
+ const [label,steps]=runs[scene], [file,short,title,desc,op,proof,next]=steps[i];
+ el('screen').src=shots[file];el('screen').alt=label+' · '+short+'时的模拟背夹屏幕';el('frame').setAttribute('aria-label',next);
+ el('screenTag').textContent='FRAME / '+file.toUpperCase();
+ el('count').textContent='0'+(scene+1)+' / '+label+'     ·     '+(i+1)+' / '+steps.length;
+ for(const [id,t] of Object.entries({title,desc,op,proof,next}))el(id).textContent=t;
+ el('prev').disabled=!scene&&!i;
+ document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',k===scene));
+ el('meter').replaceChildren(...steps.map((s,k)=>{const b=document.createElement('button');b.textContent=s[1];b.className=k===i?'active':k<i?'past':'';b.onclick=()=>{i=k;paint()};return b}));
+}
+runs.forEach(([name],k)=>{const b=document.createElement('button');b.innerHTML='<span class="index">0'+(k+1)+'</span>'+name;b.onclick=()=>{scene=k;i=0;paint()};document.querySelector('nav').append(b)});
+el('next').onclick=el('frame').onclick=()=>{if(++i===runs[scene][1].length){scene=(scene+1)%runs.length;i=0}paint()};
+el('prev').onclick=()=>{if(i>0)i--;else if(scene>0)i=runs[--scene][1].length-1;paint()};
+el('reset').onclick=()=>{i=0;paint()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')el('next').click();if(e.key==='ArrowLeft')el('prev').click()});
+paint()
+</script></body></html>

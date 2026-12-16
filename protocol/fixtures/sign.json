@@ -1,0 +1,317 @@
+{
+ "about": "bytes 是要签的内容；sig = ECDSA-P256(SHA-256(bytes))，r‖s 64 字节大端；pub = X‖Y 64 字节大端。签名的随机数按 RFC 6979 推出，所以同样的输入永远得到同样的 sig；固件只需要验签。",
+ "warn": "仅测试：里面的密钥都是由固定文字推出来的，谁都能算，不许用在真机上。",
+ "keys": [
+  {
+   "kid": 1,
+   "priv": "18366a0c972fe6eb09f0a5e0413e18c2204f0d4476d59df41567645e56f6d467",
+   "pub": "b55b71285b51d5540560f178d3aa2810d69e6695b382c1b2a53987701eb5897c308571c481210c315cba91306a81e23eac4b862b4d288af7d19365fc149f39ab"
+  },
+  {
+   "kid": 2,
+   "priv": "0e4ce45aa7fcf8acfdf08279273be9032c6dfa6a32201f4bceb76ab02906f0ea",
+   "pub": "e4569e107d07305c7ac758e5c6eba9080ab2045721b6f6e74c713335c5460ba4805e081a9f4f167c34438673933741edf86bef59da357cd497ea92792040c029"
+  },
+  {
+   "kid": 3,
+   "priv": "edba1e4f3111a246fdedfa3b7b5901490dc3e4f7f9be15c02c70bdb9bd053687",
+   "pub": "32843f383ac23bffc6315cd433c5046f72102f1c40ba03744e54e470bd385f4cf8bcdc51d60e875019f73b3c35b40d62e7d19d20ed23f065b035b98ad14c5ce7"
+  },
+  {
+   "kid": 255,
+   "priv": "ba850fb6365fa7f35b1a5c1cdf2dee2ae0982914e5b4d3f65fbd5db8b79f3935",
+   "pub": "61577ce5851b6e4f0ccbbe79c2aeadf0398b068189e715438967c178f394b099613ddf95a7044a28aa1bdb84b591d9ca39dc182d3880c4af3d80d93c23f88859"
+  }
+ ],
+ "cases": [
+  {
+   "name": "绑定令牌，云端第一把",
+   "typ": 1,
+   "kid": 1,
+   "fields": {
+    "device_id": "PSN-4E1A-07C2",
+    "bind_id": "e761abf2ec94366ce8122234bfc4d6e8",
+    "account_tag": "7492ad8011c7f3e6",
+    "chal": "7659c9cb868f20f4d5ae04c0b0bedd4f",
+    "iat": 1797379200,
+    "exp": 1797379500,
+    "acct_mask": "138****6688"
+   },
+   "bytes": "504e3101010d50534e2d344531412d30374332e761abf2ec94366ce8122234bfc4d6e87492ad8011c7f3e67659c9cb868f20f4d5ae04c0b0bedd4f80d4216bacd5216b0b3133382a2a2a2a36363838",
+   "sha256": "1a1feb0b3d75f7553ba4f83de8d4168e5f7e7622f68cd32ae5a8f943a7a5fcba",
+   "sig": "171c8b988685dc241ee37f8753e28b62025540852c481a7450b347a381a2a86893c784c15c94186b9627a3c8da6696dcbffbc7d0920c5e2768eb8495f59611e6",
+   "flip_bytes": [
+    0,
+    3,
+    4,
+    8,
+    39,
+    78
+   ],
+   "flip_sig": [
+    0,
+    31,
+    32,
+    63
+   ]
+  },
+  {
+   "name": "绑定令牌，本机签发，中文账号名",
+   "typ": 1,
+   "kid": 255,
+   "fields": {
+    "device_id": "PSN-4E1A-07C2",
+    "bind_id": "e761abf2ec94366ce8122234bfc4d6e8",
+    "account_tag": "7492ad8011c7f3e6",
+    "chal": "7659c9cb868f20f4d5ae04c0b0bedd4f",
+    "iat": 1797379200,
+    "exp": 1797379500,
+    "acct_mask": "这台手机"
+   },
+   "bytes": "504e3101ff0d50534e2d344531412d30374332e761abf2ec94366ce8122234bfc4d6e87492ad8011c7f3e67659c9cb868f20f4d5ae04c0b0bedd4f80d4216bacd5216b0ce8bf99e58fb0e6898be69cba",
+   "sha256": "02259fe497a6281ad03528c4914c707086fc6f848dddbbcddb03deea6dec0ac1",
+   "sig": "e196d520722afb955b86952de944e269c27cf997fa882d5f829ce823cb2a4c51d21055053a487d3d73ce4260a3a44de7e0a9ec7dc60151da5903adfe72deb36b",
+   "flip_bytes": [
+    0,
+    3,
+    4,
+    8,
+    40,
+    79
+   ],
+   "flip_sig": [
+    0,
+    31,
+    32,
+    63
+   ]
+  },
+  {
+   "name": "绑定令牌，账号名为空",
+   "typ": 1,
+   "kid": 2,
+   "fields": {
+    "device_id": "PSN-4E1A-07C2",
+    "bind_id": "e761abf2ec94366ce8122234bfc4d6e8",
+    "account_tag": "7492ad8011c7f3e6",
+    "chal": "7659c9cb868f20f4d5ae04c0b0bedd4f",
+    "iat": 1797379200,
+    "exp": 1797379500,
+    "acct_mask": ""
+   },
+   "bytes": "504e3101020d50534e2d344531412d30374332e761abf2ec94366ce8122234bfc4d6e87492ad8011c7f3e67659c9cb868f20f4d5ae04c0b0bedd4f80d4216bacd5216b00",
+   "sha256": "a220088f950af1e3994dd7554711f318e92d426dccc628100c729c5bb8b0c6a8",
+   "sig": "40f5940cc24925aa852a77c5d5e7be16774ad93301a6e9ae9bc69593c4e4bf8b9fa32dc1e262df50d856ea1c95ce7d5cb917b13006fdb30f90bb1d0988f800e0",
+   "flip_bytes": [
+    0,
+    3,
+    4,
+    8,
+    34,
+    67
+   ],
+   "flip_sig": [
+    0,
+    31,
+    32,
+    63
+   ]
+  },
+  {
+   "name": "解绑",
+   "typ": 2,
+   "kid": 1,
+   "fields": {
+    "device_id": "PSN-4E1A-07C2",
+    "bind_id": "e761abf2ec94366ce8122234bfc4d6e8",
+    "cmd_id": "c4f9d7adc408150890fe5ba91304fed3",
+    "iat": 1797379200
+   },
+   "bytes": "504e3102010d50534e2d344531412d30374332e761abf2ec94366ce8122234bfc4d6e8c4f9d7adc408150890fe5ba91304fed380d4216b",
+   "sha256": "fff882a38a2e4d97d5adea1e154c7f4d6e437eb5a23e823fb5644aef1e788a4b",
+   "sig": "b3b36076359d75130cf2ebf917bdf052ca54e3a34d3cd963fea704da89605d4e5e0eb71e99332ea6e08a53a91b288d726388bef40627ce6f59b6d9a13ffe53b6",
+   "flip_bytes": [
+    0,
+    3,
+    4,
+    8,
+    27,
+    54
+   ],
+   "flip_sig": [
+    0,
+    31,
+    32,
+    63
+   ]
+  },
+  {
+   "name": "换手机",
+   "typ": 3,
+   "kid": 1,
+   "fields": {
+    "device_id": "PSN-4E1A-07C2",
+    "bind_id": "e761abf2ec94366ce8122234bfc4d6e8",
+    "chal": "7659c9cb868f20f4d5ae04c0b0bedd4f",
+    "new_bind_id": "50e13855193625c147d8edbd9dce57b6",
+    "iat": 1797379200
+   },
+   "bytes": "504e3103010d50534e2d344531412d30374332e761abf2ec94366ce8122234bfc4d6e87659c9cb868f20f4d5ae04c0b0bedd4f50e13855193625c147d8edbd9dce57b680d4216b",
+   "sha256": "86fe63d8f0976dcdde8edfe8b249cfc533a608b75e1d2e1499937f2ac0676a10",
+   "sig": "e6c2af9a0d0ce6a21626ad018e46c27c780a7aba5f2116c7d51a981a38f8c19d7a7bb43d5424efadf9eb1e929f99babd32ee2ab8b1f1f3124e9ccb063f51ad81",
+   "flip_bytes": [
+    0,
+    3,
+    4,
+    8,
+    35,
+    70
+   ],
+   "flip_sig": [
+    0,
+    31,
+    32,
+    63
+   ]
+  },
+  {
+   "name": "换会话密钥",
+   "typ": 4,
+   "kid": 255,
+   "fields": {
+    "device_id": "PSN-4E1A-07C2",
+    "bind_id": "e761abf2ec94366ce8122234bfc4d6e8",
+    "chal": "7659c9cb868f20f4d5ae04c0b0bedd4f",
+    "new_bind_id": "50e13855193625c147d8edbd9dce57b6",
+    "iat": 1797379200
+   },
+   "bytes": "504e3104ff0d50534e2d344531412d30374332e761abf2ec94366ce8122234bfc4d6e87659c9cb868f20f4d5ae04c0b0bedd4f50e13855193625c147d8edbd9dce57b680d4216b",
+   "sha256": "ab15bd76b503167796c5574b6c0814ee74bb1ccee365f504150009dbf1384c8f",
+   "sig": "c06436de90f236dc225593d248874bc995f0c176cc6bd6e5aa2dcec044b7be4f8b4f038ff3b9139b3dbf2a1b0bc65ec644e24caf8fbc1ac931be4c8c4c5a6dca",
+   "flip_bytes": [
+    0,
+    3,
+    4,
+    8,
+    35,
+    70
+   ],
+   "flip_sig": [
+    0,
+    31,
+    32,
+    63
+   ]
+  },
+  {
+   "name": "升级包 p4",
+   "typ": 5,
+   "kid": 3,
+   "fields": {
+    "target": 1,
+    "ver": "0.1.0",
+    "size": 3456789,
+    "sha256": "34dd0f03e07f02c192a8bab8dbc531a42019ef035323097013ad04ca68c21e6c"
+   },
+   "bytes": "504e3105030105302e312e3015bf340034dd0f03e07f02c192a8bab8dbc531a42019ef035323097013ad04ca68c21e6c",
+   "sha256": "2e07b2c9de23b863fec73140db0a1f0b585ed1b26d397ac35ae86ea968e1cfca",
+   "sig": "8b1c0ee9c613406a1f077376e89e10e760eea4772a3bae21993748bd65ec68cb3940422f93ad8dabf5d3ff36026c547536a2fb78b79db0f08e1e87e3020ab2da",
+   "flip_bytes": [
+    0,
+    3,
+    4,
+    8,
+    24,
+    47
+   ],
+   "flip_sig": [
+    0,
+    31,
+    32,
+    63
+   ]
+  },
+  {
+   "name": "升级包 c6",
+   "typ": 5,
+   "kid": 3,
+   "fields": {
+    "target": 2,
+    "ver": "0.1.0-rc.2",
+    "size": 1550000,
+    "sha256": "34dd0f03e07f02c192a8bab8dbc531a42019ef035323097013ad04ca68c21e6c"
+   },
+   "bytes": "504e310503020a302e312e302d72632e32b0a6170034dd0f03e07f02c192a8bab8dbc531a42019ef035323097013ad04ca68c21e6c",
+   "sha256": "f897fe9db9258db2240ca93bf1157ea7da62a6ab271e804ea47d29bb133291f9",
+   "sig": "2c613a1d841f665494dad3dc18c0f112ac9be339245da0dab316e6394f79de2c1523f4038e42dfe64ec1143646bec09184dbd05b525fe155cc8dfc68ca747496",
+   "flip_bytes": [
+    0,
+    3,
+    4,
+    8,
+    26,
+    52
+   ],
+   "flip_sig": [
+    0,
+    31,
+    32,
+    63
+   ]
+  },
+  {
+   "name": "升级包 res",
+   "typ": 5,
+   "kid": 3,
+   "fields": {
+    "target": 3,
+    "ver": "2026.12.16",
+    "size": 4294967295,
+    "sha256": "34dd0f03e07f02c192a8bab8dbc531a42019ef035323097013ad04ca68c21e6c"
+   },
+   "bytes": "504e310503030a323032362e31322e3136ffffffff34dd0f03e07f02c192a8bab8dbc531a42019ef035323097013ad04ca68c21e6c",
+   "sha256": "4b267263b35dae1b25805ae84266fdcc11bdaca17ec7218ba7bda2feeb4ae1c8",
+   "sig": "68de79dfffcb2ad29b0a1127fff4ba61eb417752000f8b6a46a46172280aa8976edfac88fea137535023f00fa2fc259485ce0e4d05dc013c4455fe04c4ed939d",
+   "flip_bytes": [
+    0,
+    3,
+    4,
+    8,
+    26,
+    52
+   ],
+   "flip_sig": [
+    0,
+    31,
+    32,
+    63
+   ]
+  }
+ ],
+ "malformed": [
+  {
+   "why": "少最后一个字节",
+   "bytes": "504e3101010d50534e2d344531412d30374332e761abf2ec94366ce8122234bfc4d6e87492ad8011c7f3e67659c9cb868f20f4d5ae04c0b0bedd4f80d4216bacd5216b0b3133382a2a2a2a363638"
+  },
+  {
+   "why": "多一个字节",
+   "bytes": "504e3101010d50534e2d344531412d30374332e761abf2ec94366ce8122234bfc4d6e87492ad8011c7f3e67659c9cb868f20f4d5ae04c0b0bedd4f80d4216bacd5216b0b3133382a2a2a2a3636383800"
+  },
+  {
+   "why": "开头不是 PN1",
+   "bytes": "504e3001010d50534e2d344531412d30374332e761abf2ec94366ce8122234bfc4d6e87492ad8011c7f3e67659c9cb868f20f4d5ae04c0b0bedd4f80d4216bacd5216b0b3133382a2a2a2a36363838"
+  },
+  {
+   "why": "typ 不认识",
+   "bytes": "504e3109010d50534e2d344531412d30374332e761abf2ec94366ce8122234bfc4d6e87492ad8011c7f3e67659c9cb868f20f4d5ae04c0b0bedd4f80d4216bacd5216b0b3133382a2a2a2a36363838"
+  },
+  {
+   "why": "设备 ID 的长度写大了",
+   "bytes": "504e310101c850534e2d344531412d30374332e761abf2ec94366ce8122234bfc4d6e87492ad8011c7f3e67659c9cb868f20f4d5ae04c0b0bedd4f80d4216bacd5216b0b3133382a2a2a2a36363838"
+  },
+  {
+   "why": "空的",
+   "bytes": ""
+  }
+ ]
+}

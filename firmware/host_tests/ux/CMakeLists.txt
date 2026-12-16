@@ -1,0 +1,6 @@
+pn_core_test(ux_fx SRCS test_fx.c MODS ux)
+pn_core_test(ux_keys SRCS test_keys.c MODS ux)
+pn_core_test(ux_confirm SRCS test_confirm.c MODS ux)
+pn_core_test(ux_nav SRCS test_nav.c MODS ux)
+pn_core_test(ux_onboard SRCS test_onboard.c MODS ux)
+pn_core_test(ux_screen SRCS test_screen.c MODS ux)

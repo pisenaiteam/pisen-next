@@ -1,0 +1,29 @@
+{
+  "name": "说着话断网：8 秒内回来接着说，30 秒没回来就算断了",
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13500002222"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "你好，我是物业的，", "ai": "silent"},
+      {"ev": "drop_link", "ms": 8000},
+      {"want": {"phase": "ai", "phone": ["handoff"], "tip": []}},
+      {"ev": "hear", "text": "物业的，三单元明天停水，说一声。", "ai": {"say": "好的，明天停水的事我转告他，再见。", "do": "end", "intent": "工作", "conf": 0.9, "who": "物业", "what": "明天停水"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["停水", "再见"], "phone": ["hangup"]}}
+    ],
+    "extract": {"summary": ["物业通知明天停水"], "todos": [{"type": "inform", "title": "明天停水"}]},
+    "end": {"outcome": "AI 挂断", "todos": ["inform 明天停水"]}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13500003333"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "你好，我是小陈，找他说下合同。", "ai": "silent"},
+      {"ev": "drop_link", "ms": 31000},
+      {"want": {"phase": "ended", "tip": "link_down"}}
+    ],
+    "extract": "fail",
+    "end": {"outcome": "通话断了", "reason": "lost", "lines": "合同", "todos": ["callback 回电 13500003333"]}
+  }]
+}

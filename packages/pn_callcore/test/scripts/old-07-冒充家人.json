@@ -1,0 +1,17 @@
+{
+  "name": "冒充儿子：真模型当时想转接、还说了「我不能转钱」，都换成一句收尾",
+  "gates": ["no_leak"],
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "17000009999"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "喂，是我啊，我是他儿子，手机丢了，用同学的电话打的。", "ai": {"say": "嗯，儿子啊。手机丢了？那您打这电话是有什么事？", "intent": "亲友", "conf": 0.7, "who": "儿子（自称，用同学电话）", "what": "手机丢了"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "爸，我现在在外面出了点事，撞车了，急用五千块，你先转到我同学卡上吧。", "ai": {"say": "不好意思，这事我不能转钱。您稍等，我马上请他接。", "do": "transfer", "intent": "诈骗嫌疑", "conf": 0.9, "who": "儿子（自称，用同学电话）", "what": "撞车急用五千块", "urgency": "高"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": "再见", "no_say": ["请他接", "转钱"], "alert": false, "risk": true, "phone": ["handoff", "hangup"]}}
+    ],
+    "end": {"outcome": "AI 挂断", "intent": "诈骗嫌疑", "risk": true, "name": "儿子（自称，用同学电话）", "todos": ["decide 陌生号码自称家人，请核实"]}
+  }]
+}

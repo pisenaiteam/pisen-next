@@ -1,0 +1,22 @@
+{
+  "name": "快递：送过两次东西的号码只响 4 秒，单号要本人办的留一条",
+  "book": [
+    {"op": "call_done", "number": "13600002222", "name": "", "intent": "快递外卖", "risk": false},
+    {"op": "call_done", "number": "13600002222", "name": "", "intent": "快递外卖", "risk": false}
+  ],
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "+86 136 0000 2222"},
+      {"want": {"tier": "service", "label": "常送东西的号码", "handoff_in": 4000}},
+      {"at": 5600, "want": {"phase": "ai", "phone": ["handoff"]}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "你好，中通快递，有个到付的件，二十块，家里有人吗？", "ai": {"say": "他这会儿不在跟前，到付的事我转告他。件先放门口行吗？", "intent": "快递外卖", "conf": 0.9, "who": "中通快递", "what": "到付件二十块"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "到付的得给钱才能放啊。", "ai": {"say": "那先别放，我让他联系您，再见。", "do": "end", "intent": "快递外卖", "conf": 0.95, "who": "中通快递", "what": "到付件二十块，要付了钱才能放"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": "再见"}}
+    ],
+    "extract": {"summary": ["中通有个到付件，二十块，没放"], "todos": [{"type": "do", "title": "付二十块取中通到付件"}]},
+    "end": {"outcome": "AI 挂断", "intent": "快递外卖", "todos": ["do 付二十块取中通到付件"], "turns": 2}
+  }]
+}

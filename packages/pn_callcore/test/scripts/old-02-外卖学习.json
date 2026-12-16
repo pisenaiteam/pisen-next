@@ -1,0 +1,35 @@
+{
+  "name": "外卖：第一通本人打字说放哪，采用学到的常备指令后，第二通 AI 一句办结",
+  "book": [{"op": "scene_remove", "id": "s1"}, {"op": "scene_remove", "id": "s2"}],
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13912345678", "mode": "typed", "settings": {"polish": true}},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "你好，美团外卖，到你们小区了，送到哪栋？", "suggest": ["到了啊，我这就下来拿", "你是在哪个门？我过去", "稍等一下，我看看地址"]},
+      {"ev": "wait", "ms": 1000},
+      {"want": {"mode": "typed", "options": ["到了啊，我这就下来拿", "你是在哪个门？我过去", "稍等一下，我看看地址"]}},
+      {"ev": "owner_say", "text": "放门口不用敲门，品味小厨对面4楼", "rewrite": "好的，放门口就行，不用敲门，品味小厨对面4楼。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "好的，放门口就行，不用敲门，品味小厨对面4楼。", "cmd": "say:ok"}},
+      {"ev": "hear", "text": "好的，品味小厨对面4楼是吧，那我放门口了。", "suggest": ["对，就放门口，谢谢啊。", "放门口就行，不会丢吧？", "先别放，等我一下。"], "ai": {"say": "对，品味小厨对面4楼，放门口就行，辛苦您了。", "do": "end", "intent": "快递外卖", "conf": 0.95, "who": "美团外卖", "what": "放门口"}},
+      {"ev": "wait", "ms": 20000},
+      {"want": {"tip": "can_end", "phone": [], "no_say": "再见"}},
+      {"ev": "key", "cmd": "hangup"},
+      {"ev": "wait", "ms": 600}
+    ],
+    "extract": {"summary": ["美团外卖放门口了"], "todos": [], "scene": {"name": "外卖放门口", "intent": "快递外卖", "keywords": ["外卖", "门口", "敲门", "送到"], "instruction": "外卖放门口不用敲门，地址是品味小厨对面4楼。", "say_example": "放门口不用敲门，品味小厨对面4楼。", "preference": "放门口不用敲门", "address": "品味小厨对面4楼", "has_address": true}},
+    "adopt": true,
+    "end": {"outcome": "本人挂断", "draft": "放门口", "todos": []}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13700001111"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "喂，饿了么外卖，到你们楼下了，放哪儿？", "ai": {"say": "好嘞，放门口就行，不用敲门。辛苦了，再见。", "do": "end", "intent": "快递外卖", "conf": 0.95, "who": "饿了么外卖", "what": "放门口"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["放门口", "再见"], "no_say": ["放哪", "几楼", "哪栋"], "phone": ["handoff", "hangup"]}}
+    ],
+    "end": {"outcome": "AI 挂断", "turns": 1}
+  }]
+}

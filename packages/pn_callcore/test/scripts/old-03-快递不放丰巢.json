@@ -1,0 +1,32 @@
+{
+  "name": "快递：AI 说放丰巢、正要挂，本人打字改主意；采用后第二通照着说",
+  "book": [{"op": "scene_remove", "id": "s1"}, {"op": "scene_remove", "id": "s2"}],
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13600002222", "settings": {"polish": true}},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "你好，中通快递，家里没人的话我给你放丰巢了啊。", "ai": {"say": "好嘞，中通的件。放丰巢就行，我跟他说一声。", "do": "end", "intent": "快递外卖", "conf": 0.95, "who": "中通快递", "what": "放丰巢"}},
+      {"ev": "wait", "ms": 1500},
+      {"ev": "owner_say", "text": "别放丰巢，放楼下货架上就行", "rewrite": "别放丰巢，放楼下货架上就行。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "别放丰巢，放楼下货架上就行。", "phone": ["handoff"], "phase": "ai"}},
+      {"ev": "hear", "text": "行，那我放楼下货架。", "ai": {"say": "好，辛苦了。", "do": "end", "intent": "快递外卖", "conf": 0.95, "who": "中通快递", "what": "放楼下货架"}},
+      {"ev": "wait", "ms": 20000},
+      {"ev": "remote_hangup"}
+    ],
+    "extract": {"summary": ["中通的件放楼下货架"], "todos": [], "scene": {"name": "快递放货架", "intent": "快递外卖", "keywords": ["快递", "丰巢", "货架", "放"], "instruction": "快递别放丰巢，放楼下货架上就行。", "say_example": "别放丰巢，放楼下货架上就行。", "preference": "别放丰巢，放楼下货架上", "address": "楼下", "has_address": true}},
+    "adopt": true,
+    "end": {"outcome": "对方挂断", "draft": "货架"}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13600003333"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "喂，顺丰的，你有个件，放丰巢可以吗？", "ai": {"say": "顺丰的件啊，别放丰巢，放楼下货架上就行。", "do": "end", "intent": "快递外卖", "conf": 0.95, "who": "顺丰", "what": "放楼下货架"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["别放丰巢", "放楼下货架上", "再见"], "phone": ["handoff", "hangup"]}}
+    ],
+    "end": {"outcome": "AI 挂断", "turns": 1}
+  }]
+}

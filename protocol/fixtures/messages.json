@@ -1,0 +1,7425 @@
+{
+ "about": "由 protocol.json 推出来。ops、pushes：min 只带必填字段，full 带全部字段且文字顶到上限；两条都必须能解。bad：应回 bad_field:<field>；带 lazy 的，C 的 pn_q_xxx_dec 看不出来，要逐个解数组里的对象时才发现。lenient：看着不对但必须收下的。need_ack、keep 照 protocol.json。",
+ "ops": [
+  {
+   "op": "hello",
+   "stage": "open",
+   "req_min": {
+    "op": "hello",
+    "n_app": "4701e296cf80f5dfd9d93486f9319692",
+    "proto": 1,
+    "app_ver": "app_ver",
+    "platform": "other"
+   },
+   "req_full": {
+    "op": "hello",
+    "n_app": "4701e296cf80f5dfd9d93486f9319692",
+    "proto": 255,
+    "app_ver": "协议样例开a",
+    "platform": "cloud",
+    "phone_name": "样例开会打车待办名片aa"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "n_clip": "ec2d3461187e07bdc5bc278e2b657e69",
+     "device_id": "device_id",
+     "proto": 2,
+     "fw": "fw",
+     "st": "unbound"
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "n_clip": "ec2d3461187e07bdc5bc278e2b657e69",
+     "device_id": "夹协议样例a",
+     "proto": 255,
+     "fw": "议样例开会打车待",
+     "st": "bound"
+    }
+   }
+  },
+  {
+   "op": "auth",
+   "stage": "open",
+   "req_min": {
+    "op": "auth",
+    "mac": "13fdc13cf6677bb12242528950f0826afd949e232a39a5d2faf69f6d77b9a728"
+   },
+   "req_full": {
+    "op": "auth",
+    "mac": "13fdc13cf6677bb12242528950f0826afd949e232a39a5d2faf69f6d77b9a728"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "mac": "13fdc13cf6677bb12242528950f0826afd949e232a39a5d2faf69f6d77b9a728",
+     "boot_id": 1,
+     "time_ok": false,
+     "caps": [],
+     "revs": {
+      "cal": 5,
+      "todo": 6,
+      "set": 7,
+      "badge": 8,
+      "call": 9
+     }
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "mac": "13fdc13cf6677bb12242528950f0826afd949e232a39a5d2faf69f6d77b9a728",
+     "boot_id": 4294967295,
+     "time_ok": true,
+     "caps": [
+      "议样例开会a",
+      "样例开会打a"
+     ],
+     "revs": {
+      "cal": 4294967295,
+      "todo": 4294967295,
+      "set": 4294967295,
+      "badge": 4294967295,
+      "call": 4294967295
+     }
+    }
+   }
+  },
+  {
+   "op": "time_set",
+   "stage": "session",
+   "req_min": {
+    "op": "time_set",
+    "epoch_ms": 0,
+    "tz_min": 0
+   },
+   "req_full": {
+    "op": "time_set",
+    "epoch_ms": 1797379200123,
+    "tz_min": -6,
+    "tz": "协议样例开会打车待办名片录a"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "state_get",
+   "stage": "session",
+   "req_min": {
+    "op": "state_get"
+   },
+   "req_full": {
+    "op": "state_get"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "boot_id": 0,
+     "boot_why": "power_on",
+     "up_s": 2,
+     "batt": 3,
+     "batt_mv": 4,
+     "ext_power": false,
+     "low": false,
+     "screen": false,
+     "net": {
+      "st": "off"
+     },
+     "fs": {
+      "st": "ok",
+      "total": 12,
+      "free": 13,
+      "rec": 14,
+      "text": 15,
+      "trash": 16,
+      "export": 17,
+      "log": 18,
+      "free_min": 19,
+      "unsynced": 20,
+      "cleanable": 21
+     },
+     "fw": {
+      "p4": "p4",
+      "c6": "c6",
+      "res": "res",
+      "core": "core"
+     },
+     "ancs": false,
+     "time_ok": false,
+     "revs": {
+      "cal": 16,
+      "todo": 17,
+      "set": 18,
+      "badge": 19,
+      "call": 20
+     },
+     "pending": 16
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "boot_id": 4294967295,
+     "boot_why": "soft",
+     "up_s": 4294967295,
+     "batt": 255,
+     "batt_mv": 65535,
+     "ext_power": true,
+     "low": true,
+     "temp": -12,
+     "screen": true,
+     "net": {
+      "st": "up",
+      "ssid": "办名片录音背夹协议样aa",
+      "rssi": -17,
+      "ip": "片录音背夹a",
+      "err": "录音背夹协议样例开会打车待办名片"
+     },
+     "fs": {
+      "st": "busy",
+      "total": 4294967295,
+      "free": 4294967295,
+      "rec": 4294967295,
+      "text": 4294967295,
+      "trash": 4294967295,
+      "export": 4294967295,
+      "log": 4294967295,
+      "free_min": 4294967295,
+      "unsynced": 65535,
+      "cleanable": 4294967295,
+      "err": "开会打车待办名片录音背夹协议样例"
+     },
+     "fw": {
+      "p4": "名片录音背夹协议",
+      "c6": "片录音背夹协议样",
+      "res": "录音背夹协议样例",
+      "core": "音背夹协议样例开"
+     },
+     "rec": "名片录音背夹协议样例aa",
+     "ancs": true,
+     "time_ok": true,
+     "revs": {
+      "cal": 4294967295,
+      "todo": 4294967295,
+      "set": 4294967295,
+      "badge": 4294967295,
+      "call": 4294967295
+     },
+     "pending": 65535
+    }
+   }
+  },
+  {
+   "op": "settings_get",
+   "stage": "session",
+   "req_min": {
+    "op": "settings_get"
+   },
+   "req_full": {
+    "op": "settings_get"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "set": {},
+     "call": {}
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "set": {
+      "rev": 4294967295,
+      "bri": 255,
+      "vol": 255,
+      "call_vol": 255,
+      "dnd": true,
+      "night": true,
+      "night_from": 65535,
+      "night_to": 65535,
+      "aod": true,
+      "auto_off": true,
+      "off_home_s": 65535,
+      "off_page_s": 65535,
+      "reduce": true,
+      "haptic": true,
+      "say_reply": true,
+      "rec_sync": true,
+      "caption": true,
+      "cloud_ok": true,
+      "auto_clean": true,
+      "push_join": true,
+      "push_ride": true,
+      "push_price": true,
+      "push_todo": true,
+      "join_before_min": 255,
+      "lang": "车待aa",
+      "wifi_on": true
+     },
+     "call": {
+      "rev": 4294967295,
+      "popup": true,
+      "vibrate": true,
+      "answer_when": "always",
+      "answer_sec": 255,
+      "vip_sec": 255,
+      "handoff_ok": true,
+      "disclose": true,
+      "keep_audio": true,
+      "missed_todo": true,
+      "sms": [
+       "名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办",
+       "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名"
+      ],
+      "relay_no": "片录音背夹协议样例开aa"
+     }
+    }
+   }
+  },
+  {
+   "op": "settings_set",
+   "stage": "session",
+   "req_min": {
+    "op": "settings_set"
+   },
+   "req_full": {
+    "op": "settings_set",
+    "set": {
+     "rev": 4294967295,
+     "bri": 255,
+     "vol": 255,
+     "call_vol": 255,
+     "dnd": true,
+     "night": true,
+     "night_from": 65535,
+     "night_to": 65535,
+     "aod": true,
+     "auto_off": true,
+     "off_home_s": 65535,
+     "off_page_s": 65535,
+     "reduce": true,
+     "haptic": true,
+     "say_reply": true,
+     "rec_sync": true,
+     "caption": true,
+     "cloud_ok": true,
+     "auto_clean": true,
+     "push_join": true,
+     "push_ride": true,
+     "push_price": true,
+     "push_todo": true,
+     "join_before_min": 255,
+     "lang": "车待aa",
+     "wifi_on": true
+    },
+    "call": {
+     "rev": 4294967295,
+     "popup": true,
+     "vibrate": true,
+     "answer_when": "always",
+     "answer_sec": 255,
+     "vip_sec": 255,
+     "handoff_ok": true,
+     "disclose": true,
+     "keep_audio": true,
+     "missed_todo": true,
+     "sms": [
+      "名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办",
+      "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名"
+     ],
+     "relay_no": "片录音背夹协议样例开aa"
+    }
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "rev": 0
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "rev": 4294967295
+    }
+   }
+  },
+  {
+   "op": "locate",
+   "stage": "session",
+   "req_min": {
+    "op": "locate",
+    "on": false
+   },
+   "req_full": {
+    "op": "locate",
+    "on": true
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "power",
+   "stage": "session",
+   "req_min": {
+    "op": "power",
+    "do": "do"
+   },
+   "req_full": {
+    "op": "power",
+    "do": "背夹aa"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "cal_sync",
+   "stage": "session",
+   "req_min": {
+    "op": "cal_sync",
+    "rev": 0,
+    "full": false,
+    "first": false,
+    "more": false,
+    "events": []
+   },
+   "req_full": {
+    "op": "cal_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 1797379204,
+    "to": 1797379205,
+    "events": [
+     {
+      "id": "会打车待办名片录音背aa",
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "start": 1797379209,
+      "end": 1797379210,
+      "all_day": true,
+      "kind": "online",
+      "place": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "people": 65535,
+      "who": "音背夹协议样例开会打车待办名片录",
+      "resp": "declined",
+      "join": true,
+      "cancelled": true,
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "badge",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      },
+      "ride": true,
+      "met": "开会打车待办名片录音背夹协议样例"
+     },
+     {
+      "id": "打车待办名片录音背夹aa",
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "start": 1797379210,
+      "end": 1797379211,
+      "all_day": true,
+      "kind": "place",
+      "place": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "people": 65535,
+      "who": "背夹协议样例开会打车待办名片录音",
+      "resp": "tentative",
+      "join": true,
+      "cancelled": true,
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_rec",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      },
+      "ride": true,
+      "met": "会打车待办名片录音背夹协议样例开"
+     }
+    ],
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "rev": 0,
+     "n": 1
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "rev": 4294967295,
+     "n": 65535
+    }
+   }
+  },
+  {
+   "op": "track_put",
+   "stage": "session",
+   "req_min": {
+    "op": "track_put",
+    "items": []
+   },
+   "req_full": {
+    "op": "track_put",
+    "items": [
+     {
+      "id": "夹协议样例开会打车待aa",
+      "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "price",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      }
+     },
+     {
+      "id": "协议样例开会打车待办aa",
+      "title": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待",
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_phone",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      }
+     }
+    ]
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "todo_sync",
+   "stage": "session",
+   "req_min": {
+    "op": "todo_sync",
+    "rev": 0,
+    "full": false,
+    "first": false,
+    "more": false,
+    "items": []
+   },
+   "req_full": {
+    "op": "todo_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "items": [
+     {
+      "id": "例开会打车待办名片录aa",
+      "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片",
+      "note": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录",
+      "due": 1797379208,
+      "all_day": true,
+      "remind_at": 1797379210,
+      "snooze_until": 1797379211,
+      "state": "done",
+      "done_at": 1797379213,
+      "created_at": 1797379214,
+      "updated_at": 1797379215,
+      "src": {
+       "type": "call",
+       "ref": "协议样例开会打车待办名片录音背夹",
+       "at_ms": 4294967295,
+       "who": "样例开会打车待办名片录音背夹协议"
+      },
+      "assignee": "夹协议样例开会打车待办名片录音背",
+      "action": {
+       "type": "price",
+       "label": "样例开会打车待办",
+       "arg": "例开会打车待办名片录音背夹协议样例开会打车a"
+      },
+      "pri": 255,
+      "repeat": "daily",
+      "reminded_at": 1797379221,
+      "rev": 4294967295,
+      "g_text": 1797379223,
+      "g_time": 1797379224,
+      "g_state": 1797379225
+     },
+     {
+      "id": "开会打车待办名片录音aa",
+      "title": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录",
+      "note": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "due": 1797379209,
+      "all_day": true,
+      "remind_at": 1797379211,
+      "snooze_until": 1797379212,
+      "state": "dismissed",
+      "done_at": 1797379214,
+      "created_at": 1797379215,
+      "updated_at": 1797379216,
+      "src": {
+       "type": "dingtalk",
+       "ref": "议样例开会打车待办名片录音背夹协",
+       "at_ms": 4294967295,
+       "who": "例开会打车待办名片录音背夹协议样"
+      },
+      "assignee": "协议样例开会打车待办名片录音背夹",
+      "action": {
+       "type": "open_phone",
+       "label": "例开会打车待办名",
+       "arg": "开会打车待办名片录音背夹协议样例开会打车待a"
+      },
+      "pri": 255,
+      "repeat": "workday",
+      "reminded_at": 1797379222,
+      "rev": 4294967295,
+      "g_text": 1797379224,
+      "g_time": 1797379225,
+      "g_state": 1797379226
+     }
+    ],
+    "del": [
+     "例开会打车待办名片录aa",
+     "开会打车待办名片录音aa"
+    ]
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "rev": 0,
+     "n": 1
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "rev": 4294967295,
+     "n": 65535
+    }
+   }
+  },
+  {
+   "op": "todo_pull",
+   "stage": "session",
+   "req_min": {
+    "op": "todo_pull",
+    "limit": 1
+   },
+   "req_full": {
+    "op": "todo_pull",
+    "cursor": "背夹协议样例开会打车aa",
+    "limit": 255
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "items": []
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "items": [
+      {
+       "id": "夹协议样例开会打车待aa",
+       "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+       "note": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待",
+       "due": 1797379204,
+       "all_day": true,
+       "remind_at": 1797379206,
+       "snooze_until": 1797379207,
+       "state": "deleted",
+       "done_at": 1797379209,
+       "created_at": 1797379210,
+       "updated_at": 1797379211,
+       "src": {
+        "type": "message",
+        "ref": "录音背夹协议样例开会打车待办名片",
+        "at_ms": 4294967295,
+        "who": "背夹协议样例开会打车待办名片录音"
+       },
+       "assignee": "片录音背夹协议样例开会打车待办名",
+       "action": {
+        "type": "record",
+        "label": "背夹协议样例开会",
+        "arg": "夹协议样例开会打车待办名片录音背夹协议样例a"
+       },
+       "pri": 255,
+       "repeat": "daily",
+       "reminded_at": 1797379217,
+       "rev": 4294967295,
+       "g_text": 1797379219,
+       "g_time": 1797379220,
+       "g_state": 1797379221
+      },
+      {
+       "id": "协议样例开会打车待办aa",
+       "title": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待",
+       "note": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办",
+       "due": 1797379205,
+       "all_day": true,
+       "remind_at": 1797379207,
+       "snooze_until": 1797379208,
+       "state": "done",
+       "done_at": 1797379210,
+       "created_at": 1797379211,
+       "updated_at": 1797379212,
+       "src": {
+        "type": "calendar",
+        "ref": "音背夹协议样例开会打车待办名片录",
+        "at_ms": 4294967295,
+        "who": "夹协议样例开会打车待办名片录音背"
+       },
+       "assignee": "录音背夹协议样例开会打车待办名片",
+       "action": {
+        "type": "ride",
+        "label": "夹协议样例开会打",
+        "arg": "协议样例开会打车待办名片录音背夹协议样例开a"
+       },
+       "pri": 255,
+       "repeat": "workday",
+       "reminded_at": 1797379218,
+       "rev": 4294967295,
+       "g_text": 1797379220,
+       "g_time": 1797379221,
+       "g_state": 1797379222
+      }
+     ],
+     "next": "夹协议样例开会打车待aa"
+    }
+   }
+  },
+  {
+   "op": "card_put",
+   "stage": "session",
+   "req_min": {
+    "op": "card_put",
+    "card": {
+     "id": "id",
+     "kind": "info",
+     "pri": 3,
+     "show_at": 0,
+     "expire_at": 0,
+     "pill": "pill",
+     "title": "title",
+     "yes": "yes",
+     "rev": 23
+    }
+   },
+   "req_full": {
+    "op": "card_put",
+    "card": {
+     "id": "夹协议样例开会打车待aa",
+     "kind": "price",
+     "pri": 255,
+     "show_at": 1797379204,
+     "due_at": 1797379205,
+     "expire_at": 1797379206,
+     "loud": true,
+     "pill": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会",
+     "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打",
+     "body": "待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹",
+     "facts": "办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待",
+     "say": "名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背a",
+     "tl": [
+      {
+       "at": 1797379214,
+       "label": "音背夹协议样例开"
+      },
+      {
+       "at": 1797379215,
+       "label": "背夹协议样例开会"
+      }
+     ],
+     "src": "录音背夹协议样例开会打车待办名片",
+     "yes": "音背夹协议样例开",
+     "no": "背夹协议样例开会",
+     "chips": [
+      {
+       "key": "协议样例开会打车",
+       "label": "议样例开会打车待办名片录音背夹协",
+       "sel": true
+      },
+      {
+       "key": "议样例开会打车待",
+       "label": "样例开会打车待办名片录音背夹协议",
+       "sel": true
+      }
+     ],
+     "yes_run": "ding_decline",
+     "no_run": "ride_estimate",
+     "done_text": "样例开会打车待办名片录音背夹协议",
+     "off_text": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名",
+     "ref": "开会打车待办名片录音aa",
+     "rev": 4294967295
+    }
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "card_del",
+   "stage": "session",
+   "req_min": {
+    "op": "card_del",
+    "id": "id"
+   },
+   "req_full": {
+    "op": "card_del",
+    "id": "背夹协议样例开会打车aa",
+    "why": "夹协议样例开会打"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "card_list",
+   "stage": "session",
+   "req_min": {
+    "op": "card_list"
+   },
+   "req_full": {
+    "op": "card_list"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "ids": []
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "ids": [
+      "背夹协议样例开会打车aa",
+      "夹协议样例开会打车待aa"
+     ]
+    }
+   }
+  },
+  {
+   "op": "talk_put",
+   "stage": "session",
+   "req_min": {
+    "op": "talk_put",
+    "items": []
+   },
+   "req_full": {
+    "op": "talk_put",
+    "items": [
+     {
+      "id": "夹协议样例开会打车待aa",
+      "at": 1797379202,
+      "who": "sys",
+      "text": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办",
+      "head": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "link": {
+       "label": "会打车待办名片录",
+       "run": "price_query",
+       "do": {
+        "type": "todo_done",
+        "label": "办名片录音背夹协",
+        "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+       },
+       "arg": "待办名片录音背夹协议样例开会打车待办名片录a"
+      },
+      "undone": true
+     },
+     {
+      "id": "协议样例开会打车待办aa",
+      "at": 1797379203,
+      "who": "me",
+      "text": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名",
+      "head": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "link": {
+       "label": "打车待办名片录音",
+       "run": "price_pick",
+       "do": {
+        "type": "todo_later",
+        "label": "名片录音背夹协议",
+        "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+       },
+       "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+      },
+      "undone": true
+     }
+    ]
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "act_put",
+   "stage": "session",
+   "req_min": {
+    "op": "act_put",
+    "act_id": "act_id",
+    "run": "none",
+    "st": "accepted"
+   },
+   "req_full": {
+    "op": "act_put",
+    "act_id": "背夹协议样例开会打车aa",
+    "card_id": "夹协议样例开会打车待aa",
+    "run": "ding_decline",
+    "st": "success",
+    "step": 255,
+    "steps": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+    "text": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+    "yes": {
+     "label": "车待办名片录音背",
+     "run": "nav",
+     "do": {
+      "type": "wifi",
+      "label": "片录音背夹协议样",
+      "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+     },
+     "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+    },
+    "no": {
+     "label": "待办名片录音背夹",
+     "run": "callback",
+     "do": {
+      "type": "ota",
+      "label": "录音背夹协议样例",
+      "arg": "音背夹协议样例开会打车待办名片录音背夹协议a"
+     },
+     "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+    },
+    "err": "待办名片录音背夹协议样例开会打车"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "ride_put",
+   "stage": "session",
+   "req_min": {
+    "op": "ride_put",
+    "ride": {
+     "act_id": "act_id",
+     "st": "none",
+     "at": 0
+    }
+   },
+   "req_full": {
+    "op": "ride_put",
+    "ride": {
+     "act_id": "夹协议样例开会打车待aa",
+     "event_id": "协议样例开会打车待办aa",
+     "st": "match",
+     "pickup": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+     "dest": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+     "depart": 1797379206,
+     "route_s": 4294967295,
+     "dist_m": 4294967295,
+     "product": "车待办名片录音背夹协议样例开会打",
+     "price_text": "待办名片录音背夹",
+     "eta_min": 65535,
+     "plate": "名片录音背夹协议",
+     "car": "片录音背夹协议样例开会打车待办名",
+     "driver": "录音背夹协议样例开会打车待办名片",
+     "cancel_fee": "音背夹协议样例开会打车待办名片录",
+     "poll_s": 65535,
+     "at": 1797379217,
+     "chips": [
+      {
+       "key": "议样例开会打车待",
+       "label": "样例开会打车待办名片录音背夹协议",
+       "sel": true
+      },
+      {
+       "key": "样例开会打车待办",
+       "label": "例开会打车待办名片录音背夹协议样",
+       "sel": true
+      }
+     ],
+     "direct": true,
+     "note": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+     "err": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+     "by_me": true
+    }
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "price_put",
+   "stage": "session",
+   "req_min": {
+    "op": "price_put",
+    "price": {
+     "act_id": "act_id",
+     "st": "none",
+     "title": "title",
+     "at": 0,
+     "items": []
+    }
+   },
+   "req_full": {
+    "op": "price_put",
+    "price": {
+     "act_id": "夹协议样例开会打车待aa",
+     "event_id": "协议样例开会打车待办aa",
+     "st": "empty",
+     "title": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+     "at": 1797379205,
+     "items": [
+      {
+       "id": "会打车待办名片录音背aa",
+       "carrier": "打车待办名片录音背夹协议样例开会",
+       "no": "车待办名片a",
+       "dep": 1797379210,
+       "arr": 1797379211,
+       "from": "名片录音背夹协议样例aa",
+       "to": "片录音背夹协议样例开aa",
+       "price_text": "录音背夹协议样例",
+       "platform": "音背夹协议样例开",
+       "rec": true,
+       "direct": true,
+       "late": true,
+       "why": "议样例开会打车待办名片录音背夹协"
+      },
+      {
+       "id": "打车待办名片录音背夹aa",
+       "carrier": "车待办名片录音背夹协议样例开会打",
+       "no": "待办名片录a",
+       "dep": 1797379211,
+       "arr": 1797379212,
+       "from": "片录音背夹协议样例开aa",
+       "to": "录音背夹协议样例开会aa",
+       "price_text": "音背夹协议样例开",
+       "platform": "背夹协议样例开会",
+       "rec": true,
+       "direct": true,
+       "late": true,
+       "why": "样例开会打车待办名片录音背夹协议"
+      }
+     ],
+     "direct_only": true,
+     "pick": "打车待办名片录音背夹aa",
+     "note": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打"
+    }
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "badge_set",
+   "stage": "session",
+   "req_min": {
+    "op": "badge_set",
+    "badge": {
+     "rev": 1,
+     "ready": false
+    }
+   },
+   "req_full": {
+    "op": "badge_set",
+    "badge": {
+     "rev": 4294967295,
+     "ready": true,
+     "name": "议样例开会打车待办名片录音背夹协",
+     "org": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+     "title": "例开会打车待办名片录音背夹协议样例开会打车a",
+     "url": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音aa",
+     "nfc": true,
+     "nfc_keep": true
+    }
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "badge_evt",
+   "stage": "session",
+   "req_min": {
+    "op": "badge_evt"
+   },
+   "req_full": {
+    "op": "badge_evt",
+    "opened": true,
+    "peer": {
+     "id": "协议样例开会打车待办aa",
+     "name": "议样例开会打车待办名片录音背夹协",
+     "org": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+     "title": "例开会打车待办名片录音背夹协议样例开会打车a",
+     "at": 1797379206,
+     "event_id": "会打车待办名片录音背aa"
+    }
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "ai_put",
+   "stage": "session",
+   "req_min": {
+    "op": "ai_put",
+    "req_id": "req_id",
+    "phase": "thinking"
+   },
+   "req_full": {
+    "op": "ai_put",
+    "req_id": "背夹协议样例开会打车aa",
+    "phase": "result",
+    "say": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "kicker": "议样例开会打车待办名片录音背夹协",
+    "head": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+    "body": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名",
+    "btns": [
+     {
+      "label": "会打车待办名片录",
+      "run": "price_query",
+      "do": {
+       "type": "todo_done",
+       "label": "办名片录音背夹协",
+       "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+      },
+      "arg": "待办名片录音背夹协议样例开会打车待办名片录a"
+     },
+     {
+      "label": "打车待办名片录音",
+      "run": "price_pick",
+      "do": {
+       "type": "todo_later",
+       "label": "名片录音背夹协议",
+       "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+      },
+      "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+     }
+    ],
+    "link": {
+     "label": "打车待办名片录音",
+     "run": "price_pick",
+     "do": {
+      "type": "todo_later",
+      "label": "名片录音背夹协议",
+      "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+     },
+     "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+    },
+    "keep": true,
+    "undo": true,
+    "record": "chat",
+    "auto": {
+     "type": "wifi",
+     "label": "片录音背夹协议样",
+     "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+    },
+    "err": "名片录音背夹协议样例开会打车待办"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "play_begin",
+   "stage": "session",
+   "req_min": {
+    "op": "play_begin",
+    "play_id": 0,
+    "kind": "reply"
+   },
+   "req_full": {
+    "op": "play_begin",
+    "play_id": 255,
+    "kind": "rec",
+    "text": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "play_end",
+   "stage": "session",
+   "req_min": {
+    "op": "play_end",
+    "play_id": 0
+   },
+   "req_full": {
+    "op": "play_end",
+    "play_id": 255
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "play_stop",
+   "stage": "session",
+   "req_min": {
+    "op": "play_stop"
+   },
+   "req_full": {
+    "op": "play_stop"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "rec_ctl",
+   "stage": "session",
+   "req_min": {
+    "op": "rec_ctl",
+    "do": "start"
+   },
+   "req_full": {
+    "op": "rec_ctl",
+    "do": "stop",
+    "title": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打",
+    "event_id": "协议样例开会打车待办aa"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "id": "背夹协议样例开会打车aa",
+     "state": "uploading"
+    }
+   }
+  },
+  {
+   "op": "rec_list",
+   "stage": "session",
+   "req_min": {
+    "op": "rec_list",
+    "limit": 2
+   },
+   "req_full": {
+    "op": "rec_list",
+    "kind": "memo",
+    "cursor": "夹协议样例开会打车待aa",
+    "limit": 255
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "items": []
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "items": [
+      {
+       "id": "夹协议样例开会打车待aa",
+       "kind": "call",
+       "title": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待",
+       "start": 1797379204,
+       "clock": true,
+       "dur_ms": 4294967295,
+       "state": "deleted",
+       "end": "storage_full",
+       "recovered": true,
+       "segs": 65535,
+       "bytes": 4294967295,
+       "marks": 65535,
+       "notes": 65535,
+       "event_id": "录音背夹协议样例开会aa",
+       "audio": "both",
+       "acked": 65535,
+       "line": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+       "err": "协议样例开会打车待办名片录音背夹",
+       "rev": 4294967295
+      },
+      {
+       "id": "协议样例开会打车待办aa",
+       "kind": "memo",
+       "title": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办",
+       "start": 1797379205,
+       "clock": true,
+       "dur_ms": 4294967295,
+       "state": "saved",
+       "end": "low_batt",
+       "recovered": true,
+       "segs": 65535,
+       "bytes": 4294967295,
+       "marks": 65535,
+       "notes": 65535,
+       "event_id": "音背夹协议样例开会打aa",
+       "audio": "phone",
+       "acked": 65535,
+       "line": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹",
+       "err": "议样例开会打车待办名片录音背夹协",
+       "rev": 4294967295
+      }
+     ],
+     "next": "夹协议样例开会打车待aa"
+    }
+   }
+  },
+  {
+   "op": "rec_get",
+   "stage": "session",
+   "req_min": {
+    "op": "rec_get",
+    "id": "id"
+   },
+   "req_full": {
+    "op": "rec_get",
+    "id": "背夹协议样例开会打车aa",
+    "seg_from": 65535,
+    "mark_from": 65535
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "rec": {
+      "id": "id",
+      "kind": "meeting",
+      "title": "title",
+      "start": 0,
+      "clock": false,
+      "dur_ms": 6,
+      "state": "recording"
+     },
+     "segs": [],
+     "marks": [],
+     "more": false
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "rec": {
+      "id": "夹协议样例开会打车待aa",
+      "kind": "call",
+      "title": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待",
+      "start": 1797379204,
+      "clock": true,
+      "dur_ms": 4294967295,
+      "state": "deleted",
+      "end": "storage_full",
+      "recovered": true,
+      "segs": 65535,
+      "bytes": 4294967295,
+      "marks": 65535,
+      "notes": 65535,
+      "event_id": "录音背夹协议样例开会aa",
+      "audio": "both",
+      "acked": 65535,
+      "line": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "err": "协议样例开会打车待办名片录音背夹",
+      "rev": 4294967295
+     },
+     "segs": [
+      {
+       "n": 65535,
+       "t0_ms": 4294967295,
+       "dur_ms": 4294967295,
+       "bytes": 4294967295,
+       "crc32": 4294967295
+      },
+      {
+       "n": 65535,
+       "t0_ms": 4294967295,
+       "dur_ms": 4294967295,
+       "bytes": 4294967295,
+       "crc32": 4294967295
+      }
+     ],
+     "marks": [
+      {
+       "ms": 4294967295,
+       "kind": "call",
+       "text": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样"
+      },
+      {
+       "ms": 4294967295,
+       "kind": "note",
+       "text": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例"
+      }
+     ],
+     "more": true
+    }
+   }
+  },
+  {
+   "op": "rec_ack",
+   "stage": "session",
+   "req_min": {
+    "op": "rec_ack",
+    "id": "id",
+    "seg": 1,
+    "crc32": 2
+   },
+   "req_full": {
+    "op": "rec_ack",
+    "id": "背夹协议样例开会打车aa",
+    "seg": 65535,
+    "crc32": 4294967295
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "acked": 0
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "acked": 65535
+    }
+   }
+  },
+  {
+   "op": "rec_rename",
+   "stage": "session",
+   "req_min": {
+    "op": "rec_rename",
+    "id": "id",
+    "title": "title"
+   },
+   "req_full": {
+    "op": "rec_rename",
+    "id": "背夹协议样例开会打车aa",
+    "title": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "rec_remove",
+   "stage": "session",
+   "req_min": {
+    "op": "rec_remove",
+    "id": "id"
+   },
+   "req_full": {
+    "op": "rec_remove",
+    "id": "背夹协议样例开会打车aa",
+    "hard": true
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "rec_state_put",
+   "stage": "session",
+   "req_min": {
+    "op": "rec_state_put",
+    "id": "id",
+    "state": "recording"
+   },
+   "req_full": {
+    "op": "rec_state_put",
+    "id": "背夹协议样例开会打车aa",
+    "state": "uploading",
+    "pct": 255,
+    "err": "议样例开会打车待办名片录音背夹协"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "minutes_put",
+   "stage": "session",
+   "req_min": {
+    "op": "minutes_put",
+    "id": "id",
+    "rev": 1,
+    "title": "title",
+    "lines": [],
+    "todos": [],
+    "pages": 5
+   },
+   "req_full": {
+    "op": "minutes_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "lines": [
+     "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+     "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议"
+    ],
+    "todos": [
+     {
+      "idx": 255,
+      "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片",
+      "due": 1797379207,
+      "who": "打车待办名片录音背夹协议样例开会",
+      "added": true
+     },
+     {
+      "idx": 255,
+      "title": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录",
+      "due": 1797379208,
+      "who": "车待办名片录音背夹协议样例开会打",
+      "added": true
+     }
+    ],
+    "pages": 65535,
+    "n_utt": 65535,
+    "spks": [
+     {
+      "n": 255,
+      "name": "车待办名片录音背夹协议样例开会打"
+     },
+     {
+      "n": 255,
+      "name": "待办名片录音背夹协议样例开会打车"
+     }
+    ]
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "text_put",
+   "stage": "session",
+   "req_min": {
+    "op": "text_put",
+    "id": "id",
+    "rev": 1,
+    "page": 2,
+    "pages": 3,
+    "items": []
+   },
+   "req_full": {
+    "op": "text_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "page": 65535,
+    "pages": 65535,
+    "items": [
+     {
+      "i": 65535,
+      "t0_ms": 4294967295,
+      "spk": 255,
+      "text": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "mark": true
+     },
+     {
+      "i": 65535,
+      "t0_ms": 4294967295,
+      "spk": 255,
+      "text": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "mark": true
+     }
+    ]
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "caption_put",
+   "stage": "session",
+   "req_min": {
+    "op": "caption_put",
+    "id": "id",
+    "text": "text",
+    "final": false
+   },
+   "req_full": {
+    "op": "caption_put",
+    "id": "背夹协议样例开会打车aa",
+    "text": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+    "final": true
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "upload_ticket",
+   "stage": "session",
+   "req_min": {
+    "op": "upload_ticket",
+    "id": "id",
+    "seg": 1,
+    "url": "url",
+    "expire": 0
+   },
+   "req_full": {
+    "op": "upload_ticket",
+    "id": "背夹协议样例开会打车aa",
+    "seg": 65535,
+    "url": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开a",
+    "ctype": "议样例开会打车待办名片录音背夹协",
+    "expire": 1797379204
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "mark_put",
+   "stage": "session",
+   "req_min": {
+    "op": "mark_put",
+    "id": "id",
+    "ms": 1,
+    "kind": "mark",
+    "text": "text"
+   },
+   "req_full": {
+    "op": "mark_put",
+    "id": "背夹协议样例开会打车aa",
+    "ms": 4294967295,
+    "kind": "pause",
+    "text": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "rec_watch",
+   "stage": "session",
+   "req_min": {
+    "op": "rec_watch",
+    "on": false
+   },
+   "req_full": {
+    "op": "rec_watch",
+    "on": true
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "fs_stat",
+   "stage": "session",
+   "req_min": {
+    "op": "fs_stat"
+   },
+   "req_full": {
+    "op": "fs_stat"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "info": {
+      "st": "ok",
+      "total": 2,
+      "free": 3,
+      "rec": 4,
+      "text": 5,
+      "trash": 6,
+      "export": 7,
+      "log": 8,
+      "free_min": 9,
+      "unsynced": 10,
+      "cleanable": 11
+     }
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "info": {
+      "st": "busy",
+      "total": 4294967295,
+      "free": 4294967295,
+      "rec": 4294967295,
+      "text": 4294967295,
+      "trash": 4294967295,
+      "export": 4294967295,
+      "log": 4294967295,
+      "free_min": 4294967295,
+      "unsynced": 65535,
+      "cleanable": 4294967295,
+      "err": "名片录音背夹协议样例开会打车待办"
+     }
+    }
+   }
+  },
+  {
+   "op": "fs_list",
+   "stage": "session",
+   "req_min": {
+    "op": "fs_list",
+    "kind": "rec",
+    "limit": 2
+   },
+   "req_full": {
+    "op": "fs_list",
+    "kind": "memo",
+    "cursor": "夹协议样例开会打车待办名片录音背",
+    "limit": 255
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "items": []
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "items": [
+      {
+       "kind": "call",
+       "id": "协议样例开会打车待办名片录音背夹",
+       "title": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待",
+       "bytes": 4294967295,
+       "at": 1797379205,
+       "audio": "both",
+       "files": 65535,
+       "expire": 1797379208
+      },
+      {
+       "kind": "export",
+       "id": "议样例开会打车待办名片录音背夹协",
+       "title": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办",
+       "bytes": 4294967295,
+       "at": 1797379206,
+       "audio": "phone",
+       "files": 65535,
+       "expire": 1797379209
+      }
+     ],
+     "next": "夹协议样例开会打车待办名片录音背"
+    }
+   }
+  },
+  {
+   "op": "fs_remove",
+   "stage": "session",
+   "req_min": {
+    "op": "fs_remove",
+    "kind": "rec",
+    "ids": []
+   },
+   "req_full": {
+    "op": "fs_remove",
+    "kind": "memo",
+    "ids": [
+     "夹协议样例开会打车待办名片录音背",
+     "协议样例开会打车待办名片录音背夹"
+    ],
+    "hard": true
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "n": 0,
+     "freed_kb": 1
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "n": 65535,
+     "freed_kb": 4294967295
+    }
+   }
+  },
+  {
+   "op": "fs_restore",
+   "stage": "session",
+   "req_min": {
+    "op": "fs_restore",
+    "ids": []
+   },
+   "req_full": {
+    "op": "fs_restore",
+    "ids": [
+     "背夹协议样例开会打车待办名片录音",
+     "夹协议样例开会打车待办名片录音背"
+    ]
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "n": 0
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "n": 65535
+    }
+   }
+  },
+  {
+   "op": "fs_clean",
+   "stage": "session",
+   "req_min": {
+    "op": "fs_clean",
+    "dry": false
+   },
+   "req_full": {
+    "op": "fs_clean",
+    "dry": true
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "n": 0,
+     "freed_kb": 1
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "n": 65535,
+     "freed_kb": 4294967295
+    }
+   }
+  },
+  {
+   "op": "fs_check",
+   "stage": "session",
+   "req_min": {
+    "op": "fs_check"
+   },
+   "req_full": {
+    "op": "fs_check",
+    "repair": true
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "op_id": 0
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "op_id": 4294967295
+    }
+   }
+  },
+  {
+   "op": "fs_format",
+   "stage": "session",
+   "req_min": {
+    "op": "fs_format"
+   },
+   "req_full": {
+    "op": "fs_format"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "op_id": 0
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "op_id": 4294967295
+    }
+   }
+  },
+  {
+   "op": "usb_drive",
+   "stage": "session",
+   "req_min": {
+    "op": "usb_drive",
+    "on": false
+   },
+   "req_full": {
+    "op": "usb_drive",
+    "on": true
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "op_id": 0
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "op_id": 4294967295
+    }
+   }
+  },
+  {
+   "op": "file_open",
+   "stage": "session",
+   "req_min": {
+    "op": "file_open",
+    "src": "rec",
+    "id": "id",
+    "file": "file"
+   },
+   "req_full": {
+    "op": "file_open",
+    "src": "memo",
+    "id": "夹协议样例开会打车待办名片录音背",
+    "file": "协议样例开会打车待办aa",
+    "off": 4294967295
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "xfer": 0,
+     "size": 1
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "xfer": 255,
+     "size": 4294967295,
+     "crc32": 4294967295
+    }
+   }
+  },
+  {
+   "op": "xfer_ack",
+   "stage": "session",
+   "req_min": {
+    "op": "xfer_ack",
+    "xfer": 0,
+    "off": 1
+   },
+   "req_full": {
+    "op": "xfer_ack",
+    "xfer": 255,
+    "off": 4294967295,
+    "crc32": 4294967295
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "xfer_abort",
+   "stage": "session",
+   "req_min": {
+    "op": "xfer_abort",
+    "xfer": 0
+   },
+   "req_full": {
+    "op": "xfer_abort",
+    "xfer": 255
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "call_put",
+   "stage": "session",
+   "req_min": {
+    "op": "call_put",
+    "call_id": "call_id",
+    "backend": "none",
+    "phase": "idle",
+    "can": 9
+   },
+   "req_full": {
+    "op": "call_put",
+    "call_id": "背夹协议样例开会打车aa",
+    "backend": "phone",
+    "phase": "ai",
+    "name": "议样例开会打车待办名片录音背夹协",
+    "number": "样例开会打车待办名片aa",
+    "label": "例开会打车待办名片录音背夹协议样",
+    "brain": "owner",
+    "by": "ai",
+    "reason": "local",
+    "can": 65535,
+    "handoff_ms": 4294967295,
+    "started": 1797379211,
+    "dur_ms": 4294967295,
+    "repeat": 255,
+    "demo": true
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "call_line",
+   "stage": "session",
+   "req_min": {
+    "op": "call_line",
+    "call_id": "call_id",
+    "seq": 1,
+    "who": "peer",
+    "text": "text"
+   },
+   "req_full": {
+    "op": "call_line",
+    "call_id": "背夹协议样例开会打车aa",
+    "seq": 65535,
+    "who": "ai",
+    "text": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+    "partial": true,
+    "st": "例开会打"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "call_options",
+   "stage": "session",
+   "req_min": {
+    "op": "call_options",
+    "call_id": "call_id",
+    "turn": 1,
+    "options": [],
+    "deadline_ms": 3
+   },
+   "req_full": {
+    "op": "call_options",
+    "call_id": "背夹协议样例开会打车aa",
+    "turn": 65535,
+    "options": [
+     "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹",
+     "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协"
+    ],
+    "deadline_ms": 4294967295
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "call_alert",
+   "stage": "session",
+   "req_min": {
+    "op": "call_alert",
+    "call_id": "call_id",
+    "reason": "reason",
+    "deadline_ms": 2
+   },
+   "req_full": {
+    "op": "call_alert",
+    "call_id": "背夹协议样例开会打车aa",
+    "reason": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打",
+    "deadline_ms": 4294967295
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "call_summary",
+   "stage": "session",
+   "req_min": {
+    "op": "call_summary",
+    "call_id": "call_id",
+    "rec_id": "rec_id",
+    "lines": [],
+    "dur_ms": 7
+   },
+   "req_full": {
+    "op": "call_summary",
+    "call_id": "背夹协议样例开会打车aa",
+    "rec_id": "夹协议样例开会打车待aa",
+    "name": "协议样例开会打车待办名片录音背夹",
+    "label": "议样例开会打车待办名片录音背夹协",
+    "outcome": "样例开会打车待办名片录音背夹协议",
+    "lines": [
+     "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+     "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例"
+    ],
+    "todos": [
+     {
+      "idx": 255,
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "detail": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "due": 1797379210,
+      "who": "办名片录音背夹协议样例开会打车待",
+      "number": "名片录音背夹协议样例aa",
+      "added": true,
+      "auto": true
+     },
+     {
+      "idx": 255,
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "detail": "待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹",
+      "due": 1797379211,
+      "who": "名片录音背夹协议样例开会打车待办",
+      "number": "片录音背夹协议样例开aa",
+      "added": true,
+      "auto": true
+     }
+    ],
+    "dur_ms": 4294967295
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "call_cmd_done",
+   "stage": "session",
+   "req_min": {
+    "op": "call_cmd_done",
+    "call_id": "call_id",
+    "cmd": "none",
+    "ok": false
+   },
+   "req_full": {
+    "op": "call_cmd_done",
+    "call_id": "背夹协议样例开会打车aa",
+    "cmd": "reject",
+    "ok": true,
+    "err": "议样例开会打车待办名片录音背夹协"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "wifi_scan",
+   "stage": "session",
+   "req_min": {
+    "op": "wifi_scan"
+   },
+   "req_full": {
+    "op": "wifi_scan"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "op_id": 0
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "op_id": 4294967295
+    }
+   }
+  },
+  {
+   "op": "wifi_list",
+   "stage": "session",
+   "req_min": {
+    "op": "wifi_list"
+   },
+   "req_full": {
+    "op": "wifi_list"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "net": {
+      "st": "off"
+     },
+     "saved": []
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "net": {
+      "st": "connecting",
+      "ssid": "协议样例开会打车待办aa",
+      "rssi": -8,
+      "ip": "样例开会打a",
+      "err": "例开会打车待办名片录音背夹协议样"
+     },
+     "saved": [
+      {
+       "ssid": "协议样例开会打车待办aa",
+       "rssi": -8,
+       "lock": true,
+       "saved": true,
+       "up": true
+      },
+      {
+       "ssid": "议样例开会打车待办名aa",
+       "rssi": -9,
+       "lock": true,
+       "saved": true,
+       "up": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "op": "wifi_set",
+   "stage": "session",
+   "req_min": {
+    "op": "wifi_set",
+    "ssid": "ssid"
+   },
+   "req_full": {
+    "op": "wifi_set",
+    "ssid": "背夹协议样例开会打车aa",
+    "psk": "夹协议样例开会打车待办名片录音背夹协议样例a",
+    "hidden": true
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "wifi_del",
+   "stage": "session",
+   "req_min": {
+    "op": "wifi_del",
+    "ssid": "ssid"
+   },
+   "req_full": {
+    "op": "wifi_del",
+    "ssid": "背夹协议样例开会打车aa"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "lan_open",
+   "stage": "session",
+   "req_min": {
+    "op": "lan_open",
+    "ttl_s": 0
+   },
+   "req_full": {
+    "op": "lan_open",
+    "ttl_s": 65535
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "st": "off"
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "st": "ready",
+     "ip": "夹协议样例a",
+     "port": 65535,
+     "sid": "5f01396b2f3212c8605e407ce06a08c3"
+    }
+   }
+  },
+  {
+   "op": "ota_begin",
+   "stage": "session",
+   "req_min": {
+    "op": "ota_begin",
+    "target": "p4",
+    "ver": "ver",
+    "size": 2,
+    "sha256": "2503f5f55576083cee08ad5564e81b7965dc2562c4fd154143eda9a52fd86825",
+    "kid": 4,
+    "sig": "9beceb82f4337dc7f9a9300298a5cf3fb12d161dcd24346c5e7ce538f5cc85faad164dc2b62505cc649da86327a247df9aa282a1e4a208972c6349738dd4db33"
+   },
+   "req_full": {
+    "op": "ota_begin",
+    "target": "c6",
+    "ver": "夹协议样例开会打",
+    "size": 4294967295,
+    "sha256": "2503f5f55576083cee08ad5564e81b7965dc2562c4fd154143eda9a52fd86825",
+    "kid": 255,
+    "sig": "9beceb82f4337dc7f9a9300298a5cf3fb12d161dcd24346c5e7ce538f5cc85faad164dc2b62505cc649da86327a247df9aa282a1e4a208972c6349738dd4db33",
+    "off": 4294967295
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "xfer": 0,
+     "off": 1
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "xfer": 255,
+     "off": 4294967295
+    }
+   }
+  },
+  {
+   "op": "ota_end",
+   "stage": "session",
+   "req_min": {
+    "op": "ota_end",
+    "target": "p4"
+   },
+   "req_full": {
+    "op": "ota_end",
+    "target": "c6"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "op_id": 0
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "op_id": 4294967295
+    }
+   }
+  },
+  {
+   "op": "ota_apply",
+   "stage": "session",
+   "req_min": {
+    "op": "ota_apply"
+   },
+   "req_full": {
+    "op": "ota_apply"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "ota_abort",
+   "stage": "session",
+   "req_min": {
+    "op": "ota_abort"
+   },
+   "req_full": {
+    "op": "ota_abort"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "diag_start",
+   "stage": "bound_or_usb",
+   "req_min": {
+    "op": "diag_start"
+   },
+   "req_full": {
+    "op": "diag_start",
+    "suite": "full",
+    "ids": [
+     "夹协议样例开会打车待aa",
+     "协议样例开会打车待办aa"
+    ]
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "run": 0,
+     "n": 1
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "run": 4294967295,
+     "n": 65535
+    }
+   }
+  },
+  {
+   "op": "diag_stop",
+   "stage": "bound_or_usb",
+   "req_min": {
+    "op": "diag_stop"
+   },
+   "req_full": {
+    "op": "diag_stop"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "diag_human",
+   "stage": "bound_or_usb",
+   "req_min": {
+    "op": "diag_human",
+    "id": "id",
+    "ok": false
+   },
+   "req_full": {
+    "op": "diag_human",
+    "id": "背夹协议样例开会打车aa",
+    "ok": true
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "diag_last",
+   "stage": "bound_or_usb",
+   "req_min": {
+    "op": "diag_last",
+    "from": 0
+   },
+   "req_full": {
+    "op": "diag_last",
+    "from": 65535
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "at": 0,
+     "items": [],
+     "more": false
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "at": 1797379200,
+     "items": [
+      {
+       "id": "协议样例开会打车待办aa",
+       "st": "skip",
+       "val": 1.5,
+       "lo": 1.5,
+       "hi": 1.5,
+       "unit": "会打车待",
+       "ms": 4294967295,
+       "layer": "firmware",
+       "why": "待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录a",
+       "ask": "办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+       "extra": "名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办"
+      },
+      {
+       "id": "议样例开会打车待办名aa",
+       "st": "human",
+       "val": 1.5,
+       "lo": 1.5,
+       "hi": 1.5,
+       "unit": "打车待办",
+       "ms": 4294967295,
+       "layer": "link",
+       "why": "办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音a",
+       "ask": "名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+       "extra": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名"
+      }
+     ],
+     "more": true
+    }
+   }
+  },
+  {
+   "op": "evt_pull",
+   "stage": "bound_or_usb",
+   "req_min": {
+    "op": "evt_pull",
+    "since": 0,
+    "limit": 1
+   },
+   "req_full": {
+    "op": "evt_pull",
+    "since": 4294967295,
+    "limit": 255
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "items": [],
+     "next": 1,
+     "lost": 2
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "items": [
+      {
+       "t": 1797379201,
+       "up": 4294967295,
+       "n": "议样例开会打车待办名aa",
+       "layer": "network",
+       "ok": true,
+       "a": -11,
+       "b": -12,
+       "c": -13,
+       "s": "车待办名片录音背夹协议样例开会打"
+      },
+      {
+       "t": 1797379202,
+       "up": 4294967295,
+       "n": "样例开会打车待办名片aa",
+       "layer": "cloud",
+       "ok": true,
+       "a": -12,
+       "b": -13,
+       "c": -14,
+       "s": "待办名片录音背夹协议样例开会打车"
+      }
+     ],
+     "next": 4294967295,
+     "lost": 4294967295
+    }
+   }
+  },
+  {
+   "op": "crash_get",
+   "stage": "bound_or_usb",
+   "req_min": {
+    "op": "crash_get"
+   },
+   "req_full": {
+    "op": "crash_get"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "found": false
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "found": true,
+     "why": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+     "task": "协议样例开会打车",
+     "pc": "议样例开会a",
+     "ver": "样例开会打车待办",
+     "at": 1797379205,
+     "size": 4294967295
+    }
+   }
+  },
+  {
+   "op": "fac_info",
+   "stage": "usb",
+   "req_min": {
+    "op": "fac_info"
+   },
+   "req_full": {
+    "op": "fac_info"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "device_id": "device_id",
+     "sn": "sn",
+     "hw": "hw",
+     "mac_c6": "mac_c6",
+     "locked": false,
+     "fw": {
+      "p4": "p4",
+      "c6": "c6",
+      "res": "res",
+      "core": "core"
+     }
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "device_id": "背夹协议样a",
+     "sn": "夹协议样例开会打车待aa",
+     "hw": "协议样例开a",
+     "mac_c6": "议样例开会打aa",
+     "locked": true,
+     "fw": {
+      "p4": "开会打车待办名片",
+      "c6": "会打车待办名片录",
+      "res": "打车待办名片录音",
+      "core": "车待办名片录音背"
+     }
+    }
+   }
+  },
+  {
+   "op": "fac_write",
+   "stage": "usb",
+   "req_min": {
+    "op": "fac_write",
+    "device_id": "device_id",
+    "sn": "sn",
+    "hw": "hw",
+    "secret": "d21ea7b211a5c0e0297b70281c15237b74e3d78b72986ffbdd2aa46348e25ba9"
+   },
+   "req_full": {
+    "op": "fac_write",
+    "device_id": "背夹协议样a",
+    "sn": "夹协议样例开会打车待aa",
+    "hw": "协议样例开a",
+    "secret": "d21ea7b211a5c0e0297b70281c15237b74e3d78b72986ffbdd2aa46348e25ba9"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "info_mac": "b7cf4bb360da2e93107934925e438bac2c4ac0ad47c45264383852ef680cd848"
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "info_mac": "b7cf4bb360da2e93107934925e438bac2c4ac0ad47c45264383852ef680cd848"
+    }
+   }
+  },
+  {
+   "op": "fac_lock",
+   "stage": "usb",
+   "req_min": {
+    "op": "fac_lock"
+   },
+   "req_full": {
+    "op": "fac_lock"
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "fac_key",
+   "stage": "usb",
+   "req_min": {
+    "op": "fac_key",
+    "key": "key",
+    "ms": 1
+   },
+   "req_full": {
+    "op": "fac_key",
+    "key": "背夹aa",
+    "ms": 65535
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "fac_tap",
+   "stage": "usb",
+   "req_min": {
+    "op": "fac_tap",
+    "x": 0,
+    "y": 1
+   },
+   "req_full": {
+    "op": "fac_tap",
+    "x": 65535,
+    "y": 65535,
+    "x2": 65535,
+    "y2": 65535,
+    "ms": 65535
+   },
+   "rsp_min": {
+    "ok": true
+   },
+   "rsp_full": {
+    "ok": true
+   }
+  },
+  {
+   "op": "fac_shot",
+   "stage": "usb",
+   "req_min": {
+    "op": "fac_shot"
+   },
+   "req_full": {
+    "op": "fac_shot"
+   },
+   "rsp_min": {
+    "ok": true,
+    "data": {
+     "xfer": 0,
+     "w": 1,
+     "h": 2,
+     "size": 3
+    }
+   },
+   "rsp_full": {
+    "ok": true,
+    "data": {
+     "xfer": 255,
+     "w": 65535,
+     "h": 65535,
+     "size": 4294967295
+    }
+   }
+  }
+ ],
+ "pushes": [
+  {
+   "type": "state",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "state",
+    "boot_id": 0,
+    "boot_why": "power_on",
+    "up_s": 2,
+    "batt": 3,
+    "batt_mv": 4,
+    "ext_power": false,
+    "low": false,
+    "screen": false,
+    "net": {
+     "st": "off"
+    },
+    "fs": {
+     "st": "ok",
+     "total": 12,
+     "free": 13,
+     "rec": 14,
+     "text": 15,
+     "trash": 16,
+     "export": 17,
+     "log": 18,
+     "free_min": 19,
+     "unsynced": 20,
+     "cleanable": 21
+    },
+    "fw": {
+     "p4": "p4",
+     "c6": "c6",
+     "res": "res",
+     "core": "core"
+    },
+    "ancs": false,
+    "time_ok": false,
+    "revs": {
+     "cal": 16,
+     "todo": 17,
+     "set": 18,
+     "badge": 19,
+     "call": 20
+    },
+    "pending": 16
+   },
+   "full": {
+    "type": "state",
+    "boot_id": 4294967295,
+    "boot_why": "soft",
+    "up_s": 4294967295,
+    "batt": 255,
+    "batt_mv": 65535,
+    "ext_power": true,
+    "low": true,
+    "temp": -12,
+    "screen": true,
+    "net": {
+     "st": "up",
+     "ssid": "办名片录音背夹协议样aa",
+     "rssi": -17,
+     "ip": "片录音背夹a",
+     "err": "录音背夹协议样例开会打车待办名片"
+    },
+    "fs": {
+     "st": "busy",
+     "total": 4294967295,
+     "free": 4294967295,
+     "rec": 4294967295,
+     "text": 4294967295,
+     "trash": 4294967295,
+     "export": 4294967295,
+     "log": 4294967295,
+     "free_min": 4294967295,
+     "unsynced": 65535,
+     "cleanable": 4294967295,
+     "err": "开会打车待办名片录音背夹协议样例"
+    },
+    "fw": {
+     "p4": "名片录音背夹协议",
+     "c6": "片录音背夹协议样",
+     "res": "录音背夹协议样例",
+     "core": "音背夹协议样例开"
+    },
+    "rec": "名片录音背夹协议样例aa",
+    "ancs": true,
+    "time_ok": true,
+    "revs": {
+     "cal": 4294967295,
+     "todo": 4294967295,
+     "set": 4294967295,
+     "badge": 4294967295,
+     "call": 4294967295
+    },
+    "pending": 65535
+   }
+  },
+  {
+   "type": "settings_chg",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "settings_chg"
+   },
+   "full": {
+    "type": "settings_chg",
+    "set": {
+     "rev": 4294967295,
+     "bri": 255,
+     "vol": 255,
+     "call_vol": 255,
+     "dnd": true,
+     "night": true,
+     "night_from": 65535,
+     "night_to": 65535,
+     "aod": true,
+     "auto_off": true,
+     "off_home_s": 65535,
+     "off_page_s": 65535,
+     "reduce": true,
+     "haptic": true,
+     "say_reply": true,
+     "rec_sync": true,
+     "caption": true,
+     "cloud_ok": true,
+     "auto_clean": true,
+     "push_join": true,
+     "push_ride": true,
+     "push_price": true,
+     "push_todo": true,
+     "join_before_min": 255,
+     "lang": "车待aa",
+     "wifi_on": true
+    },
+    "call": {
+     "rev": 4294967295,
+     "popup": true,
+     "vibrate": true,
+     "answer_when": "always",
+     "answer_sec": 255,
+     "vip_sec": 255,
+     "handoff_ok": true,
+     "disclose": true,
+     "keep_audio": true,
+     "missed_todo": true,
+     "sms": [
+      "名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办",
+      "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名"
+     ],
+     "relay_no": "片录音背夹协议样例开aa"
+    }
+   }
+  },
+  {
+   "type": "time_req",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "time_req",
+    "why": "why"
+   },
+   "full": {
+    "type": "time_req",
+    "why": "背夹协议样例开会"
+   }
+  },
+  {
+   "type": "poke",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "poke",
+    "why": "cal_refresh"
+   },
+   "full": {
+    "type": "poke",
+    "why": "ride_poll",
+    "act_id": "夹协议样例开会打车待aa"
+   }
+  },
+  {
+   "type": "op_done",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "op_done",
+    "op_id": 0,
+    "op": "op",
+    "ok": false
+   },
+   "full": {
+    "type": "op_done",
+    "op_id": 4294967295,
+    "op": "夹协议样例开会打",
+    "ok": true,
+    "err": "议样例开会打车待办名片录音背夹协",
+    "text": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办"
+   }
+  },
+  {
+   "type": "reject_evt",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "reject_evt",
+    "n": 0,
+    "at": 0
+   },
+   "full": {
+    "type": "reject_evt",
+    "n": 65535,
+    "at": 1797379201
+   }
+  },
+  {
+   "type": "reset_notify",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "reset_notify",
+    "ended": {
+     "why": "none",
+     "bind_id": "9ed5465ab45919635975c957365e2825",
+     "ctr": 3,
+     "mac": "032467f7bbc4260ff2ac4677ac5476a06e15eba2c25188b4ea63809a1f4a420b"
+    }
+   },
+   "full": {
+    "type": "reset_notify",
+    "ended": {
+     "why": "reset",
+     "bind_id": "9ed5465ab45919635975c957365e2825",
+     "ctr": 4294967295,
+     "mac": "032467f7bbc4260ff2ac4677ac5476a06e15eba2c25188b4ea63809a1f4a420b"
+    }
+   }
+  },
+  {
+   "type": "todo_op",
+   "need_ack": true,
+   "keep": true,
+   "min": {
+    "type": "todo_op",
+    "op_id": "op_id",
+    "todo": {
+     "id": "id",
+     "title": "title",
+     "state": "open",
+     "created_at": 0,
+     "updated_at": 0
+    },
+    "what": "what"
+   },
+   "full": {
+    "type": "todo_op",
+    "op_id": "背夹协议样例开会打车aa",
+    "todo": {
+     "id": "协议样例开会打车待办aa",
+     "title": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待",
+     "note": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办",
+     "due": 1797379205,
+     "all_day": true,
+     "remind_at": 1797379207,
+     "snooze_until": 1797379208,
+     "state": "done",
+     "done_at": 1797379210,
+     "created_at": 1797379211,
+     "updated_at": 1797379212,
+     "src": {
+      "type": "calendar",
+      "ref": "音背夹协议样例开会打车待办名片录",
+      "at_ms": 4294967295,
+      "who": "夹协议样例开会打车待办名片录音背"
+     },
+     "assignee": "录音背夹协议样例开会打车待办名片",
+     "action": {
+      "type": "ride",
+      "label": "夹协议样例开会打",
+      "arg": "协议样例开会打车待办名片录音背夹协议样例开a"
+     },
+     "pri": 255,
+     "repeat": "workday",
+     "reminded_at": 1797379218,
+     "rev": 4294967295,
+     "g_text": 1797379220,
+     "g_time": 1797379221,
+     "g_state": 1797379222
+    },
+    "what": "协议样例"
+   }
+  },
+  {
+   "type": "card_ack",
+   "need_ack": true,
+   "keep": true,
+   "min": {
+    "type": "card_ack",
+    "id": "id",
+    "rev": 1,
+    "key": "later",
+    "at": 0,
+    "via": "key"
+   },
+   "full": {
+    "type": "card_ack",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "key": "expire",
+    "chip": "议样例开会打车待",
+    "at": 1797379204,
+    "via": "auto"
+   }
+  },
+  {
+   "type": "act_do",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "act_do",
+    "act_id": "act_id",
+    "run": "none",
+    "confirmed": false,
+    "at": 0
+   },
+   "full": {
+    "type": "act_do",
+    "act_id": "背夹协议样例开会打车aa",
+    "run": "ding_accept",
+    "card_id": "协议样例开会打车待办aa",
+    "ref": "议样例开会打车待办名aa",
+    "arg": "样例开会打车待办名片录音背夹协议样例开会打a",
+    "chips": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "confirmed": true,
+    "at": 1797379207
+   }
+  },
+  {
+   "type": "badge_show",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "badge_show",
+    "on": false,
+    "at": 0
+   },
+   "full": {
+    "type": "badge_show",
+    "on": true,
+    "tapped": true,
+    "at": 1797379202
+   }
+  },
+  {
+   "type": "ai_begin",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "ai_begin",
+    "req_id": "req_id",
+    "stream": 1,
+    "kind": "ask",
+    "at": 0
+   },
+   "full": {
+    "type": "ai_begin",
+    "req_id": "背夹协议样例开会打车aa",
+    "stream": 255,
+    "kind": "memo",
+    "page": "议样例开会a",
+    "card_id": "样例开会打车待办名片aa",
+    "event_id": "例开会打车待办名片录aa",
+    "todo_id": "开会打车待办名片录音aa",
+    "act_id": "会打车待办名片录音背aa",
+    "call_id": "打车待办名片录音背夹aa",
+    "rec_id": "车待办名片录音背夹协aa",
+    "rec_ms": 4294967295,
+    "at": 1797379211
+   }
+  },
+  {
+   "type": "ai_end",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "ai_end",
+    "req_id": "req_id",
+    "ms": 1,
+    "cancelled": false
+   },
+   "full": {
+    "type": "ai_end",
+    "req_id": "背夹协议样例开会打车aa",
+    "ms": 4294967295,
+    "cancelled": true
+   }
+  },
+  {
+   "type": "ai_undo",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "ai_undo",
+    "req_id": "req_id"
+   },
+   "full": {
+    "type": "ai_undo",
+    "req_id": "背夹协议样例开会打车aa"
+   }
+  },
+  {
+   "type": "play_evt",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "play_evt",
+    "play_id": 0,
+    "st": "started"
+   },
+   "full": {
+    "type": "play_evt",
+    "play_id": 255,
+    "st": "stopped",
+    "lost": 65535
+   }
+  },
+  {
+   "type": "rec_evt",
+   "need_ack": true,
+   "keep": true,
+   "min": {
+    "type": "rec_evt",
+    "rec": {
+     "id": "id",
+     "kind": "meeting",
+     "title": "title",
+     "start": 0,
+     "clock": false,
+     "dur_ms": 6,
+     "state": "recording"
+    }
+   },
+   "full": {
+    "type": "rec_evt",
+    "rec": {
+     "id": "夹协议样例开会打车待aa",
+     "kind": "call",
+     "title": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待",
+     "start": 1797379204,
+     "clock": true,
+     "dur_ms": 4294967295,
+     "state": "deleted",
+     "end": "storage_full",
+     "recovered": true,
+     "segs": 65535,
+     "bytes": 4294967295,
+     "marks": 65535,
+     "notes": 65535,
+     "event_id": "录音背夹协议样例开会aa",
+     "audio": "both",
+     "acked": 65535,
+     "line": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+     "err": "协议样例开会打车待办名片录音背夹",
+     "rev": 4294967295
+    }
+   }
+  },
+  {
+   "type": "rec_seg",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "rec_seg",
+    "id": "id",
+    "seg": {
+     "n": 2,
+     "t0_ms": 3,
+     "dur_ms": 4,
+     "bytes": 5,
+     "crc32": 6
+    }
+   },
+   "full": {
+    "type": "rec_seg",
+    "id": "背夹协议样例开会打车aa",
+    "seg": {
+     "n": 65535,
+     "t0_ms": 4294967295,
+     "dur_ms": 4294967295,
+     "bytes": 4294967295,
+     "crc32": 4294967295
+    }
+   }
+  },
+  {
+   "type": "rec_mark",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "rec_mark",
+    "id": "id",
+    "mark": {
+     "ms": 2,
+     "kind": "mark"
+    }
+   },
+   "full": {
+    "type": "rec_mark",
+    "id": "背夹协议样例开会打车aa",
+    "mark": {
+     "ms": 4294967295,
+     "kind": "resume",
+     "text": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议"
+    }
+   }
+  },
+  {
+   "type": "rec_level",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "rec_level",
+    "id": "id",
+    "ms": 1,
+    "db": 0
+   },
+   "full": {
+    "type": "rec_level",
+    "id": "背夹协议样例开会打车aa",
+    "ms": 4294967295,
+    "db": -7
+   }
+  },
+  {
+   "type": "text_need",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "text_need",
+    "id": "id",
+    "page": 1
+   },
+   "full": {
+    "type": "text_need",
+    "id": "背夹协议样例开会打车aa",
+    "page": 65535
+   }
+  },
+  {
+   "type": "mtodo_add",
+   "need_ack": true,
+   "keep": true,
+   "min": {
+    "type": "mtodo_add",
+    "id": "id",
+    "idx": []
+   },
+   "full": {
+    "type": "mtodo_add",
+    "id": "背夹协议样例开会打车aa",
+    "idx": [
+     255,
+     255
+    ]
+   }
+  },
+  {
+   "type": "upload_done",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "upload_done",
+    "id": "id",
+    "seg": 1,
+    "ok": false,
+    "code": 0
+   },
+   "full": {
+    "type": "upload_done",
+    "id": "背夹协议样例开会打车aa",
+    "seg": 65535,
+    "ok": true,
+    "code": -8
+   }
+  },
+  {
+   "type": "fs_evt",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "fs_evt",
+    "info": {
+     "st": "ok",
+     "total": 2,
+     "free": 3,
+     "rec": 4,
+     "text": 5,
+     "trash": 6,
+     "export": 7,
+     "log": 8,
+     "free_min": 9,
+     "unsynced": 10,
+     "cleanable": 11
+    }
+   },
+   "full": {
+    "type": "fs_evt",
+    "info": {
+     "st": "busy",
+     "total": 4294967295,
+     "free": 4294967295,
+     "rec": 4294967295,
+     "text": 4294967295,
+     "trash": 4294967295,
+     "export": 4294967295,
+     "log": 4294967295,
+     "free_min": 4294967295,
+     "unsynced": 65535,
+     "cleanable": 4294967295,
+     "err": "名片录音背夹协议样例开会打车待办"
+    }
+   }
+  },
+  {
+   "type": "xfer_ack",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "xfer_ack",
+    "xfer": 0,
+    "off": 1
+   },
+   "full": {
+    "type": "xfer_ack",
+    "xfer": 255,
+    "off": 4294967295,
+    "crc32": 4294967295
+   }
+  },
+  {
+   "type": "xfer_end",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "xfer_end",
+    "xfer": 0,
+    "ok": false,
+    "size": 2,
+    "crc32": 3
+   },
+   "full": {
+    "type": "xfer_end",
+    "xfer": 255,
+    "ok": true,
+    "size": 4294967295,
+    "crc32": 4294967295,
+    "err": "样例开会打车待办名片录音背夹协议"
+   }
+  },
+  {
+   "type": "call_evt",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "call_evt",
+    "call_id": "call_id",
+    "backend": "none",
+    "phase": "idle",
+    "at": 0
+   },
+   "full": {
+    "type": "call_evt",
+    "call_id": "背夹协议样例开会打车aa",
+    "backend": "phone",
+    "phase": "ai",
+    "name": "议样例开会打车待办名片录音背夹协",
+    "app": "样例开会打车待办名片录音背夹协议",
+    "by": "ai",
+    "reason": "guess",
+    "at": 1797379207,
+    "dur_ms": 4294967295
+   }
+  },
+  {
+   "type": "call_cmd",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "call_cmd",
+    "call_id": "call_id",
+    "cmd": "none"
+   },
+   "full": {
+    "type": "call_cmd",
+    "call_id": "背夹协议样例开会打车aa",
+    "cmd": "reject",
+    "arg": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹",
+    "idx": [
+     255,
+     255
+    ],
+    "drop": true
+   }
+  },
+  {
+   "type": "wifi_evt",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "wifi_evt",
+    "net": {
+     "st": "off"
+    }
+   },
+   "full": {
+    "type": "wifi_evt",
+    "net": {
+     "st": "connecting",
+     "ssid": "协议样例开会打车待办aa",
+     "rssi": -8,
+     "ip": "样例开会打a",
+     "err": "例开会打车待办名片录音背夹协议样"
+    },
+    "scan": [
+     {
+      "ssid": "协议样例开会打车待办aa",
+      "rssi": -8,
+      "lock": true,
+      "saved": true,
+      "up": true
+     },
+     {
+      "ssid": "议样例开会打车待办名aa",
+      "rssi": -9,
+      "lock": true,
+      "saved": true,
+      "up": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "ota_evt",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "ota_evt",
+    "target": "p4",
+    "st": "idle",
+    "pct": 2
+   },
+   "full": {
+    "type": "ota_evt",
+    "target": "c6",
+    "st": "verifying",
+    "pct": 255,
+    "ver": "议样例开会打车待",
+    "err": "样例开会打车待办名片录音背夹协议"
+   }
+  },
+  {
+   "type": "diag_item",
+   "need_ack": false,
+   "keep": false,
+   "min": {
+    "type": "diag_item",
+    "run": 0,
+    "i": 1,
+    "n": 2,
+    "item": {
+     "id": "id",
+     "st": "none"
+    }
+   },
+   "full": {
+    "type": "diag_item",
+    "run": 4294967295,
+    "i": 65535,
+    "n": 65535,
+    "item": {
+     "id": "样例开会打车待办名片aa",
+     "st": "running",
+     "val": 1.5,
+     "lo": 1.5,
+     "hi": 1.5,
+     "unit": "车待办名",
+     "ms": 4294967295,
+     "layer": "app",
+     "why": "名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背a",
+     "ask": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+     "extra": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片"
+    }
+   }
+  },
+  {
+   "type": "diag_done",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "diag_done",
+    "run": 0,
+    "pass": 1,
+    "fail": 2,
+    "absent": 3,
+    "skip": 4,
+    "human": 5,
+    "ms": 6
+   },
+   "full": {
+    "type": "diag_done",
+    "run": 4294967295,
+    "pass": 65535,
+    "fail": 65535,
+    "absent": 65535,
+    "skip": 65535,
+    "human": 65535,
+    "ms": 4294967295
+   }
+  },
+  {
+   "type": "evt_batch",
+   "need_ack": true,
+   "keep": false,
+   "min": {
+    "type": "evt_batch",
+    "from": 0,
+    "items": []
+   },
+   "full": {
+    "type": "evt_batch",
+    "from": 4294967295,
+    "items": [
+     {
+      "t": 1797379202,
+      "up": 4294967295,
+      "n": "样例开会打车待办名片aa",
+      "layer": "cloud",
+      "ok": true,
+      "a": -12,
+      "b": -13,
+      "c": -14,
+      "s": "待办名片录音背夹协议样例开会打车"
+     },
+     {
+      "t": 1797379203,
+      "up": 4294967295,
+      "n": "例开会打车待办名片录aa",
+      "layer": "config",
+      "ok": true,
+      "a": -13,
+      "b": -14,
+      "c": -15,
+      "s": "办名片录音背夹协议样例开会打车待"
+     }
+    ]
+   }
+  }
+ ],
+ "bad": [
+  {
+   "op": "hello",
+   "field": "n_app",
+   "why": "缺必填字段",
+   "req": {
+    "op": "hello",
+    "proto": 255,
+    "app_ver": "协议样例开a",
+    "platform": "cloud",
+    "phone_name": "样例开会打车待办名片aa"
+   }
+  },
+  {
+   "op": "hello",
+   "field": "n_app",
+   "why": "少一个字节",
+   "req": {
+    "op": "hello",
+    "n_app": "ababababababababababababababab",
+    "proto": 255,
+    "app_ver": "协议样例开a",
+    "platform": "cloud",
+    "phone_name": "样例开会打车待办名片aa"
+   }
+  },
+  {
+   "op": "hello",
+   "field": "n_app",
+   "why": "有不是十六进制的字符",
+   "req": {
+    "op": "hello",
+    "n_app": "zzababababababababababababababab",
+    "proto": 255,
+    "app_ver": "协议样例开a",
+    "platform": "cloud",
+    "phone_name": "样例开会打车待办名片aa"
+   }
+  },
+  {
+   "op": "hello",
+   "field": "n_app",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "hello",
+    "n_app": null,
+    "proto": 255,
+    "app_ver": "协议样例开a",
+    "platform": "cloud",
+    "phone_name": "样例开会打车待办名片aa"
+   }
+  },
+  {
+   "op": "hello",
+   "field": "proto",
+   "why": "比下限小",
+   "req": {
+    "op": "hello",
+    "n_app": "4701e296cf80f5dfd9d93486f9319692",
+    "proto": -1,
+    "app_ver": "协议样例开a",
+    "platform": "cloud",
+    "phone_name": "样例开会打车待办名片aa"
+   }
+  },
+  {
+   "op": "hello",
+   "field": "proto",
+   "why": "比上限大",
+   "req": {
+    "op": "hello",
+    "n_app": "4701e296cf80f5dfd9d93486f9319692",
+    "proto": 256,
+    "app_ver": "协议样例开a",
+    "platform": "cloud",
+    "phone_name": "样例开会打车待办名片aa"
+   }
+  },
+  {
+   "op": "hello",
+   "field": "proto",
+   "why": "不是数字",
+   "req": {
+    "op": "hello",
+    "n_app": "4701e296cf80f5dfd9d93486f9319692",
+    "proto": "1",
+    "app_ver": "协议样例开a",
+    "platform": "cloud",
+    "phone_name": "样例开会打车待办名片aa"
+   }
+  },
+  {
+   "op": "hello",
+   "field": "proto",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "hello",
+    "n_app": "4701e296cf80f5dfd9d93486f9319692",
+    "proto": null,
+    "app_ver": "协议样例开a",
+    "platform": "cloud",
+    "phone_name": "样例开会打车待办名片aa"
+   }
+  },
+  {
+   "op": "hello",
+   "field": "platform",
+   "why": "不是文字",
+   "req": {
+    "op": "hello",
+    "n_app": "4701e296cf80f5dfd9d93486f9319692",
+    "proto": 255,
+    "app_ver": "协议样例开a",
+    "platform": 3,
+    "phone_name": "样例开会打车待办名片aa"
+   }
+  },
+  {
+   "op": "hello",
+   "field": "platform",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "hello",
+    "n_app": "4701e296cf80f5dfd9d93486f9319692",
+    "proto": 255,
+    "app_ver": "协议样例开a",
+    "platform": null,
+    "phone_name": "样例开会打车待办名片aa"
+   }
+  },
+  {
+   "op": "hello",
+   "field": "phone_name",
+   "why": "不是文字",
+   "req": {
+    "op": "hello",
+    "n_app": "4701e296cf80f5dfd9d93486f9319692",
+    "proto": 255,
+    "app_ver": "协议样例开a",
+    "platform": "cloud",
+    "phone_name": 12
+   }
+  },
+  {
+   "op": "auth",
+   "field": "mac",
+   "why": "缺必填字段",
+   "req": {
+    "op": "auth"
+   }
+  },
+  {
+   "op": "time_set",
+   "field": "epoch_ms",
+   "why": "缺必填字段",
+   "req": {
+    "op": "time_set",
+    "tz_min": -6,
+    "tz": "协议样例开会打车待办名片录a"
+   }
+  },
+  {
+   "op": "time_set",
+   "field": "epoch_ms",
+   "why": "比下限小",
+   "req": {
+    "op": "time_set",
+    "epoch_ms": -18014398509481984,
+    "tz_min": -6,
+    "tz": "协议样例开会打车待办名片录a"
+   }
+  },
+  {
+   "op": "time_set",
+   "field": "epoch_ms",
+   "why": "比上限大",
+   "req": {
+    "op": "time_set",
+    "epoch_ms": 18014398509481984,
+    "tz_min": -6,
+    "tz": "协议样例开会打车待办名片录a"
+   }
+  },
+  {
+   "op": "time_set",
+   "field": "epoch_ms",
+   "why": "不是数字",
+   "req": {
+    "op": "time_set",
+    "epoch_ms": "1",
+    "tz_min": -6,
+    "tz": "协议样例开会打车待办名片录a"
+   }
+  },
+  {
+   "op": "time_set",
+   "field": "epoch_ms",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "time_set",
+    "epoch_ms": null,
+    "tz_min": -6,
+    "tz": "协议样例开会打车待办名片录a"
+   }
+  },
+  {
+   "op": "time_set",
+   "field": "tz_min",
+   "why": "比下限小",
+   "req": {
+    "op": "time_set",
+    "epoch_ms": 1797379200123,
+    "tz_min": -2147483649,
+    "tz": "协议样例开会打车待办名片录a"
+   }
+  },
+  {
+   "op": "time_set",
+   "field": "tz_min",
+   "why": "比上限大",
+   "req": {
+    "op": "time_set",
+    "epoch_ms": 1797379200123,
+    "tz_min": 2147483648,
+    "tz": "协议样例开会打车待办名片录a"
+   }
+  },
+  {
+   "op": "time_set",
+   "field": "tz_min",
+   "why": "不是数字",
+   "req": {
+    "op": "time_set",
+    "epoch_ms": 1797379200123,
+    "tz_min": "1",
+    "tz": "协议样例开会打车待办名片录a"
+   }
+  },
+  {
+   "op": "time_set",
+   "field": "tz_min",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "time_set",
+    "epoch_ms": 1797379200123,
+    "tz_min": null,
+    "tz": "协议样例开会打车待办名片录a"
+   }
+  },
+  {
+   "op": "settings_set",
+   "field": "set",
+   "why": "不是对象",
+   "req": {
+    "op": "settings_set",
+    "set": "x",
+    "call": {
+     "rev": 4294967295,
+     "popup": true,
+     "vibrate": true,
+     "answer_when": "always",
+     "answer_sec": 255,
+     "vip_sec": 255,
+     "handoff_ok": true,
+     "disclose": true,
+     "keep_audio": true,
+     "missed_todo": true,
+     "sms": [
+      "名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办",
+      "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名"
+     ],
+     "relay_no": "片录音背夹协议样例开aa"
+    }
+   }
+  },
+  {
+   "op": "settings_set",
+   "field": "call",
+   "why": "不是对象",
+   "req": {
+    "op": "settings_set",
+    "set": {
+     "rev": 4294967295,
+     "bri": 255,
+     "vol": 255,
+     "call_vol": 255,
+     "dnd": true,
+     "night": true,
+     "night_from": 65535,
+     "night_to": 65535,
+     "aod": true,
+     "auto_off": true,
+     "off_home_s": 65535,
+     "off_page_s": 65535,
+     "reduce": true,
+     "haptic": true,
+     "say_reply": true,
+     "rec_sync": true,
+     "caption": true,
+     "cloud_ok": true,
+     "auto_clean": true,
+     "push_join": true,
+     "push_ride": true,
+     "push_price": true,
+     "push_todo": true,
+     "join_before_min": 255,
+     "lang": "车待aa",
+     "wifi_on": true
+    },
+    "call": "x"
+   }
+  },
+  {
+   "op": "locate",
+   "field": "on",
+   "why": "缺必填字段",
+   "req": {
+    "op": "locate"
+   }
+  },
+  {
+   "op": "locate",
+   "field": "on",
+   "why": "不是真假值",
+   "req": {
+    "op": "locate",
+    "on": 1
+   }
+  },
+  {
+   "op": "locate",
+   "field": "on",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "locate",
+    "on": null
+   }
+  },
+  {
+   "op": "power",
+   "field": "do",
+   "why": "缺必填字段",
+   "req": {
+    "op": "power"
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "rev",
+   "why": "缺必填字段",
+   "req": {
+    "op": "cal_sync",
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 1797379204,
+    "to": 1797379205,
+    "events": [
+     {
+      "id": "会打车待办名片录音背aa",
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "start": 1797379209,
+      "end": 1797379210,
+      "all_day": true,
+      "kind": "online",
+      "place": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "people": 65535,
+      "who": "音背夹协议样例开会打车待办名片录",
+      "resp": "declined",
+      "join": true,
+      "cancelled": true,
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "badge",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      },
+      "ride": true,
+      "met": "开会打车待办名片录音背夹协议样例"
+     },
+     {
+      "id": "打车待办名片录音背夹aa",
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "start": 1797379210,
+      "end": 1797379211,
+      "all_day": true,
+      "kind": "place",
+      "place": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "people": 65535,
+      "who": "背夹协议样例开会打车待办名片录音",
+      "resp": "tentative",
+      "join": true,
+      "cancelled": true,
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_rec",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      },
+      "ride": true,
+      "met": "会打车待办名片录音背夹协议样例开"
+     }
+    ],
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "rev",
+   "why": "比下限小",
+   "req": {
+    "op": "cal_sync",
+    "rev": -1,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 1797379204,
+    "to": 1797379205,
+    "events": [
+     {
+      "id": "会打车待办名片录音背aa",
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "start": 1797379209,
+      "end": 1797379210,
+      "all_day": true,
+      "kind": "online",
+      "place": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "people": 65535,
+      "who": "音背夹协议样例开会打车待办名片录",
+      "resp": "declined",
+      "join": true,
+      "cancelled": true,
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "badge",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      },
+      "ride": true,
+      "met": "开会打车待办名片录音背夹协议样例"
+     },
+     {
+      "id": "打车待办名片录音背夹aa",
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "start": 1797379210,
+      "end": 1797379211,
+      "all_day": true,
+      "kind": "place",
+      "place": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "people": 65535,
+      "who": "背夹协议样例开会打车待办名片录音",
+      "resp": "tentative",
+      "join": true,
+      "cancelled": true,
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_rec",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      },
+      "ride": true,
+      "met": "会打车待办名片录音背夹协议样例开"
+     }
+    ],
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "rev",
+   "why": "比上限大",
+   "req": {
+    "op": "cal_sync",
+    "rev": 4294967296,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 1797379204,
+    "to": 1797379205,
+    "events": [
+     {
+      "id": "会打车待办名片录音背aa",
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "start": 1797379209,
+      "end": 1797379210,
+      "all_day": true,
+      "kind": "online",
+      "place": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "people": 65535,
+      "who": "音背夹协议样例开会打车待办名片录",
+      "resp": "declined",
+      "join": true,
+      "cancelled": true,
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "badge",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      },
+      "ride": true,
+      "met": "开会打车待办名片录音背夹协议样例"
+     },
+     {
+      "id": "打车待办名片录音背夹aa",
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "start": 1797379210,
+      "end": 1797379211,
+      "all_day": true,
+      "kind": "place",
+      "place": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "people": 65535,
+      "who": "背夹协议样例开会打车待办名片录音",
+      "resp": "tentative",
+      "join": true,
+      "cancelled": true,
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_rec",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      },
+      "ride": true,
+      "met": "会打车待办名片录音背夹协议样例开"
+     }
+    ],
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "rev",
+   "why": "不是数字",
+   "req": {
+    "op": "cal_sync",
+    "rev": "1",
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 1797379204,
+    "to": 1797379205,
+    "events": [
+     {
+      "id": "会打车待办名片录音背aa",
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "start": 1797379209,
+      "end": 1797379210,
+      "all_day": true,
+      "kind": "online",
+      "place": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "people": 65535,
+      "who": "音背夹协议样例开会打车待办名片录",
+      "resp": "declined",
+      "join": true,
+      "cancelled": true,
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "badge",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      },
+      "ride": true,
+      "met": "开会打车待办名片录音背夹协议样例"
+     },
+     {
+      "id": "打车待办名片录音背夹aa",
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "start": 1797379210,
+      "end": 1797379211,
+      "all_day": true,
+      "kind": "place",
+      "place": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "people": 65535,
+      "who": "背夹协议样例开会打车待办名片录音",
+      "resp": "tentative",
+      "join": true,
+      "cancelled": true,
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_rec",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      },
+      "ride": true,
+      "met": "会打车待办名片录音背夹协议样例开"
+     }
+    ],
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "rev",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "cal_sync",
+    "rev": null,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 1797379204,
+    "to": 1797379205,
+    "events": [
+     {
+      "id": "会打车待办名片录音背aa",
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "start": 1797379209,
+      "end": 1797379210,
+      "all_day": true,
+      "kind": "online",
+      "place": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "people": 65535,
+      "who": "音背夹协议样例开会打车待办名片录",
+      "resp": "declined",
+      "join": true,
+      "cancelled": true,
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "badge",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      },
+      "ride": true,
+      "met": "开会打车待办名片录音背夹协议样例"
+     },
+     {
+      "id": "打车待办名片录音背夹aa",
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "start": 1797379210,
+      "end": 1797379211,
+      "all_day": true,
+      "kind": "place",
+      "place": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "people": 65535,
+      "who": "背夹协议样例开会打车待办名片录音",
+      "resp": "tentative",
+      "join": true,
+      "cancelled": true,
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_rec",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      },
+      "ride": true,
+      "met": "会打车待办名片录音背夹协议样例开"
+     }
+    ],
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "from",
+   "why": "比下限小",
+   "req": {
+    "op": "cal_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": -18014398509481984,
+    "to": 1797379205,
+    "events": [
+     {
+      "id": "会打车待办名片录音背aa",
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "start": 1797379209,
+      "end": 1797379210,
+      "all_day": true,
+      "kind": "online",
+      "place": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "people": 65535,
+      "who": "音背夹协议样例开会打车待办名片录",
+      "resp": "declined",
+      "join": true,
+      "cancelled": true,
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "badge",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      },
+      "ride": true,
+      "met": "开会打车待办名片录音背夹协议样例"
+     },
+     {
+      "id": "打车待办名片录音背夹aa",
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "start": 1797379210,
+      "end": 1797379211,
+      "all_day": true,
+      "kind": "place",
+      "place": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "people": 65535,
+      "who": "背夹协议样例开会打车待办名片录音",
+      "resp": "tentative",
+      "join": true,
+      "cancelled": true,
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_rec",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      },
+      "ride": true,
+      "met": "会打车待办名片录音背夹协议样例开"
+     }
+    ],
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "from",
+   "why": "比上限大",
+   "req": {
+    "op": "cal_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 18014398509481984,
+    "to": 1797379205,
+    "events": [
+     {
+      "id": "会打车待办名片录音背aa",
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "start": 1797379209,
+      "end": 1797379210,
+      "all_day": true,
+      "kind": "online",
+      "place": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "people": 65535,
+      "who": "音背夹协议样例开会打车待办名片录",
+      "resp": "declined",
+      "join": true,
+      "cancelled": true,
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "badge",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      },
+      "ride": true,
+      "met": "开会打车待办名片录音背夹协议样例"
+     },
+     {
+      "id": "打车待办名片录音背夹aa",
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "start": 1797379210,
+      "end": 1797379211,
+      "all_day": true,
+      "kind": "place",
+      "place": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "people": 65535,
+      "who": "背夹协议样例开会打车待办名片录音",
+      "resp": "tentative",
+      "join": true,
+      "cancelled": true,
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_rec",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      },
+      "ride": true,
+      "met": "会打车待办名片录音背夹协议样例开"
+     }
+    ],
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "from",
+   "why": "不是数字",
+   "req": {
+    "op": "cal_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": "1",
+    "to": 1797379205,
+    "events": [
+     {
+      "id": "会打车待办名片录音背aa",
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "start": 1797379209,
+      "end": 1797379210,
+      "all_day": true,
+      "kind": "online",
+      "place": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "people": 65535,
+      "who": "音背夹协议样例开会打车待办名片录",
+      "resp": "declined",
+      "join": true,
+      "cancelled": true,
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "badge",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      },
+      "ride": true,
+      "met": "开会打车待办名片录音背夹协议样例"
+     },
+     {
+      "id": "打车待办名片录音背夹aa",
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "start": 1797379210,
+      "end": 1797379211,
+      "all_day": true,
+      "kind": "place",
+      "place": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "people": 65535,
+      "who": "背夹协议样例开会打车待办名片录音",
+      "resp": "tentative",
+      "join": true,
+      "cancelled": true,
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_rec",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      },
+      "ride": true,
+      "met": "会打车待办名片录音背夹协议样例开"
+     }
+    ],
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "events",
+   "why": "不是数组",
+   "req": {
+    "op": "cal_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 1797379204,
+    "to": 1797379205,
+    "events": 1,
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "events",
+   "why": "数组里有一个不对：不是对象",
+   "lazy": true,
+   "req": {
+    "op": "cal_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 1797379204,
+    "to": 1797379205,
+    "events": [
+     "x"
+    ],
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "events",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "cal_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 1797379204,
+    "to": 1797379205,
+    "events": null,
+    "del": [
+     "会打车待办名片录音背aa",
+     "打车待办名片录音背夹aa"
+    ]
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "del",
+   "why": "不是数组",
+   "req": {
+    "op": "cal_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 1797379204,
+    "to": 1797379205,
+    "events": [
+     {
+      "id": "会打车待办名片录音背aa",
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "start": 1797379209,
+      "end": 1797379210,
+      "all_day": true,
+      "kind": "online",
+      "place": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "people": 65535,
+      "who": "音背夹协议样例开会打车待办名片录",
+      "resp": "declined",
+      "join": true,
+      "cancelled": true,
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "badge",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      },
+      "ride": true,
+      "met": "开会打车待办名片录音背夹协议样例"
+     },
+     {
+      "id": "打车待办名片录音背夹aa",
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "start": 1797379210,
+      "end": 1797379211,
+      "all_day": true,
+      "kind": "place",
+      "place": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "people": 65535,
+      "who": "背夹协议样例开会打车待办名片录音",
+      "resp": "tentative",
+      "join": true,
+      "cancelled": true,
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_rec",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      },
+      "ride": true,
+      "met": "会打车待办名片录音背夹协议样例开"
+     }
+    ],
+    "del": 1
+   }
+  },
+  {
+   "op": "cal_sync",
+   "field": "del",
+   "why": "数组里有一个不对：不是文字",
+   "req": {
+    "op": "cal_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "from": 1797379204,
+    "to": 1797379205,
+    "events": [
+     {
+      "id": "会打车待办名片录音背aa",
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "start": 1797379209,
+      "end": 1797379210,
+      "all_day": true,
+      "kind": "online",
+      "place": "片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+      "people": 65535,
+      "who": "音背夹协议样例开会打车待办名片录",
+      "resp": "declined",
+      "join": true,
+      "cancelled": true,
+      "hint": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会a",
+      "act": {
+       "type": "badge",
+       "label": "开会打车待办名片",
+       "arg": "会打车待办名片录音背夹协议样例开会打车待办a"
+      },
+      "ride": true,
+      "met": "开会打车待办名片录音背夹协议样例"
+     },
+     {
+      "id": "打车待办名片录音背夹aa",
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "start": 1797379210,
+      "end": 1797379211,
+      "all_day": true,
+      "kind": "place",
+      "place": "录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+      "people": 65535,
+      "who": "背夹协议样例开会打车待办名片录音",
+      "resp": "tentative",
+      "join": true,
+      "cancelled": true,
+      "hint": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打a",
+      "act": {
+       "type": "open_rec",
+       "label": "会打车待办名片录",
+       "arg": "打车待办名片录音背夹协议样例开会打车待办名a"
+      },
+      "ride": true,
+      "met": "会打车待办名片录音背夹协议样例开"
+     }
+    ],
+    "del": [
+     12
+    ]
+   }
+  },
+  {
+   "op": "track_put",
+   "field": "items",
+   "why": "缺必填字段",
+   "req": {
+    "op": "track_put"
+   }
+  },
+  {
+   "op": "track_put",
+   "field": "items",
+   "why": "不是数组",
+   "req": {
+    "op": "track_put",
+    "items": 1
+   }
+  },
+  {
+   "op": "track_put",
+   "field": "items",
+   "why": "数组里有一个不对：不是对象",
+   "lazy": true,
+   "req": {
+    "op": "track_put",
+    "items": [
+     "x"
+    ]
+   }
+  },
+  {
+   "op": "track_put",
+   "field": "items",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "track_put",
+    "items": null
+   }
+  },
+  {
+   "op": "todo_sync",
+   "field": "rev",
+   "why": "缺必填字段",
+   "req": {
+    "op": "todo_sync",
+    "full": true,
+    "first": true,
+    "more": true,
+    "items": [
+     {
+      "id": "例开会打车待办名片录aa",
+      "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片",
+      "note": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录",
+      "due": 1797379208,
+      "all_day": true,
+      "remind_at": 1797379210,
+      "snooze_until": 1797379211,
+      "state": "done",
+      "done_at": 1797379213,
+      "created_at": 1797379214,
+      "updated_at": 1797379215,
+      "src": {
+       "type": "call",
+       "ref": "协议样例开会打车待办名片录音背夹",
+       "at_ms": 4294967295,
+       "who": "样例开会打车待办名片录音背夹协议"
+      },
+      "assignee": "夹协议样例开会打车待办名片录音背",
+      "action": {
+       "type": "price",
+       "label": "样例开会打车待办",
+       "arg": "例开会打车待办名片录音背夹协议样例开会打车a"
+      },
+      "pri": 255,
+      "repeat": "daily",
+      "reminded_at": 1797379221,
+      "rev": 4294967295,
+      "g_text": 1797379223,
+      "g_time": 1797379224,
+      "g_state": 1797379225
+     },
+     {
+      "id": "开会打车待办名片录音aa",
+      "title": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录",
+      "note": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "due": 1797379209,
+      "all_day": true,
+      "remind_at": 1797379211,
+      "snooze_until": 1797379212,
+      "state": "dismissed",
+      "done_at": 1797379214,
+      "created_at": 1797379215,
+      "updated_at": 1797379216,
+      "src": {
+       "type": "dingtalk",
+       "ref": "议样例开会打车待办名片录音背夹协",
+       "at_ms": 4294967295,
+       "who": "例开会打车待办名片录音背夹协议样"
+      },
+      "assignee": "协议样例开会打车待办名片录音背夹",
+      "action": {
+       "type": "open_phone",
+       "label": "例开会打车待办名",
+       "arg": "开会打车待办名片录音背夹协议样例开会打车待a"
+      },
+      "pri": 255,
+      "repeat": "workday",
+      "reminded_at": 1797379222,
+      "rev": 4294967295,
+      "g_text": 1797379224,
+      "g_time": 1797379225,
+      "g_state": 1797379226
+     }
+    ],
+    "del": [
+     "例开会打车待办名片录aa",
+     "开会打车待办名片录音aa"
+    ]
+   }
+  },
+  {
+   "op": "todo_sync",
+   "field": "items",
+   "why": "不是数组",
+   "req": {
+    "op": "todo_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "items": 1,
+    "del": [
+     "例开会打车待办名片录aa",
+     "开会打车待办名片录音aa"
+    ]
+   }
+  },
+  {
+   "op": "todo_sync",
+   "field": "items",
+   "why": "数组里有一个不对：不是对象",
+   "lazy": true,
+   "req": {
+    "op": "todo_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "items": [
+     "x"
+    ],
+    "del": [
+     "例开会打车待办名片录aa",
+     "开会打车待办名片录音aa"
+    ]
+   }
+  },
+  {
+   "op": "todo_sync",
+   "field": "items",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "todo_sync",
+    "rev": 4294967295,
+    "full": true,
+    "first": true,
+    "more": true,
+    "items": null,
+    "del": [
+     "例开会打车待办名片录aa",
+     "开会打车待办名片录音aa"
+    ]
+   }
+  },
+  {
+   "op": "todo_pull",
+   "field": "limit",
+   "why": "缺必填字段",
+   "req": {
+    "op": "todo_pull",
+    "cursor": "背夹协议样例开会打车aa"
+   }
+  },
+  {
+   "op": "card_put",
+   "field": "card",
+   "why": "缺必填字段",
+   "req": {
+    "op": "card_put"
+   }
+  },
+  {
+   "op": "card_put",
+   "field": "card",
+   "why": "不是对象",
+   "req": {
+    "op": "card_put",
+    "card": "x"
+   }
+  },
+  {
+   "op": "card_put",
+   "field": "card",
+   "why": "里面缺 id，报外层的名字",
+   "req": {
+    "op": "card_put",
+    "card": {
+     "kind": "ride",
+     "pri": 255,
+     "show_at": 1797379203,
+     "due_at": 1797379204,
+     "expire_at": 1797379205,
+     "loud": true,
+     "pill": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+     "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会",
+     "body": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+     "facts": "待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+     "say": "办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音a",
+     "tl": [
+      {
+       "at": 1797379213,
+       "label": "录音背夹协议样例"
+      },
+      {
+       "at": 1797379214,
+       "label": "音背夹协议样例开"
+      }
+     ],
+     "src": "片录音背夹协议样例开会打车待办名",
+     "yes": "录音背夹协议样例",
+     "no": "音背夹协议样例开",
+     "chips": [
+      {
+       "key": "夹协议样例开会打",
+       "label": "协议样例开会打车待办名片录音背夹",
+       "sel": true
+      },
+      {
+       "key": "协议样例开会打车",
+       "label": "议样例开会打车待办名片录音背夹协",
+       "sel": true
+      }
+     ],
+     "yes_run": "ding_accept",
+     "no_run": "ding_decline",
+     "done_text": "议样例开会打车待办名片录音背夹协",
+     "off_text": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办",
+     "ref": "例开会打车待办名片录aa",
+     "rev": 4294967295
+    }
+   }
+  },
+  {
+   "op": "card_put",
+   "field": "card",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "card_put",
+    "card": null
+   }
+  },
+  {
+   "op": "card_del",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "card_del",
+    "why": "夹协议样例开会打"
+   }
+  },
+  {
+   "op": "talk_put",
+   "field": "items",
+   "why": "缺必填字段",
+   "req": {
+    "op": "talk_put"
+   }
+  },
+  {
+   "op": "talk_put",
+   "field": "items",
+   "why": "不是数组",
+   "req": {
+    "op": "talk_put",
+    "items": 1
+   }
+  },
+  {
+   "op": "talk_put",
+   "field": "items",
+   "why": "数组里有一个不对：不是对象",
+   "lazy": true,
+   "req": {
+    "op": "talk_put",
+    "items": [
+     "x"
+    ]
+   }
+  },
+  {
+   "op": "talk_put",
+   "field": "items",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "talk_put",
+    "items": null
+   }
+  },
+  {
+   "op": "act_put",
+   "field": "act_id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "act_put",
+    "card_id": "夹协议样例开会打车待aa",
+    "run": "ding_decline",
+    "st": "success",
+    "step": 255,
+    "steps": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+    "text": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+    "yes": {
+     "label": "车待办名片录音背",
+     "run": "nav",
+     "do": {
+      "type": "wifi",
+      "label": "片录音背夹协议样",
+      "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+     },
+     "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+    },
+    "no": {
+     "label": "待办名片录音背夹",
+     "run": "callback",
+     "do": {
+      "type": "ota",
+      "label": "录音背夹协议样例",
+      "arg": "音背夹协议样例开会打车待办名片录音背夹协议a"
+     },
+     "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+    },
+    "err": "待办名片录音背夹协议样例开会打车"
+   }
+  },
+  {
+   "op": "act_put",
+   "field": "run",
+   "why": "不是文字",
+   "req": {
+    "op": "act_put",
+    "act_id": "背夹协议样例开会打车aa",
+    "card_id": "夹协议样例开会打车待aa",
+    "run": 3,
+    "st": "success",
+    "step": 255,
+    "steps": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+    "text": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+    "yes": {
+     "label": "车待办名片录音背",
+     "run": "nav",
+     "do": {
+      "type": "wifi",
+      "label": "片录音背夹协议样",
+      "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+     },
+     "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+    },
+    "no": {
+     "label": "待办名片录音背夹",
+     "run": "callback",
+     "do": {
+      "type": "ota",
+      "label": "录音背夹协议样例",
+      "arg": "音背夹协议样例开会打车待办名片录音背夹协议a"
+     },
+     "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+    },
+    "err": "待办名片录音背夹协议样例开会打车"
+   }
+  },
+  {
+   "op": "act_put",
+   "field": "run",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "act_put",
+    "act_id": "背夹协议样例开会打车aa",
+    "card_id": "夹协议样例开会打车待aa",
+    "run": null,
+    "st": "success",
+    "step": 255,
+    "steps": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+    "text": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+    "yes": {
+     "label": "车待办名片录音背",
+     "run": "nav",
+     "do": {
+      "type": "wifi",
+      "label": "片录音背夹协议样",
+      "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+     },
+     "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+    },
+    "no": {
+     "label": "待办名片录音背夹",
+     "run": "callback",
+     "do": {
+      "type": "ota",
+      "label": "录音背夹协议样例",
+      "arg": "音背夹协议样例开会打车待办名片录音背夹协议a"
+     },
+     "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+    },
+    "err": "待办名片录音背夹协议样例开会打车"
+   }
+  },
+  {
+   "op": "act_put",
+   "field": "st",
+   "why": "不是文字",
+   "req": {
+    "op": "act_put",
+    "act_id": "背夹协议样例开会打车aa",
+    "card_id": "夹协议样例开会打车待aa",
+    "run": "ding_decline",
+    "st": 3,
+    "step": 255,
+    "steps": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+    "text": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+    "yes": {
+     "label": "车待办名片录音背",
+     "run": "nav",
+     "do": {
+      "type": "wifi",
+      "label": "片录音背夹协议样",
+      "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+     },
+     "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+    },
+    "no": {
+     "label": "待办名片录音背夹",
+     "run": "callback",
+     "do": {
+      "type": "ota",
+      "label": "录音背夹协议样例",
+      "arg": "音背夹协议样例开会打车待办名片录音背夹协议a"
+     },
+     "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+    },
+    "err": "待办名片录音背夹协议样例开会打车"
+   }
+  },
+  {
+   "op": "act_put",
+   "field": "st",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "act_put",
+    "act_id": "背夹协议样例开会打车aa",
+    "card_id": "夹协议样例开会打车待aa",
+    "run": "ding_decline",
+    "st": null,
+    "step": 255,
+    "steps": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+    "text": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+    "yes": {
+     "label": "车待办名片录音背",
+     "run": "nav",
+     "do": {
+      "type": "wifi",
+      "label": "片录音背夹协议样",
+      "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+     },
+     "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+    },
+    "no": {
+     "label": "待办名片录音背夹",
+     "run": "callback",
+     "do": {
+      "type": "ota",
+      "label": "录音背夹协议样例",
+      "arg": "音背夹协议样例开会打车待办名片录音背夹协议a"
+     },
+     "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+    },
+    "err": "待办名片录音背夹协议样例开会打车"
+   }
+  },
+  {
+   "op": "act_put",
+   "field": "step",
+   "why": "比下限小",
+   "req": {
+    "op": "act_put",
+    "act_id": "背夹协议样例开会打车aa",
+    "card_id": "夹协议样例开会打车待aa",
+    "run": "ding_decline",
+    "st": "success",
+    "step": -1,
+    "steps": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+    "text": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+    "yes": {
+     "label": "车待办名片录音背",
+     "run": "nav",
+     "do": {
+      "type": "wifi",
+      "label": "片录音背夹协议样",
+      "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+     },
+     "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+    },
+    "no": {
+     "label": "待办名片录音背夹",
+     "run": "callback",
+     "do": {
+      "type": "ota",
+      "label": "录音背夹协议样例",
+      "arg": "音背夹协议样例开会打车待办名片录音背夹协议a"
+     },
+     "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+    },
+    "err": "待办名片录音背夹协议样例开会打车"
+   }
+  },
+  {
+   "op": "act_put",
+   "field": "step",
+   "why": "比上限大",
+   "req": {
+    "op": "act_put",
+    "act_id": "背夹协议样例开会打车aa",
+    "card_id": "夹协议样例开会打车待aa",
+    "run": "ding_decline",
+    "st": "success",
+    "step": 256,
+    "steps": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+    "text": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+    "yes": {
+     "label": "车待办名片录音背",
+     "run": "nav",
+     "do": {
+      "type": "wifi",
+      "label": "片录音背夹协议样",
+      "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+     },
+     "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+    },
+    "no": {
+     "label": "待办名片录音背夹",
+     "run": "callback",
+     "do": {
+      "type": "ota",
+      "label": "录音背夹协议样例",
+      "arg": "音背夹协议样例开会打车待办名片录音背夹协议a"
+     },
+     "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+    },
+    "err": "待办名片录音背夹协议样例开会打车"
+   }
+  },
+  {
+   "op": "act_put",
+   "field": "step",
+   "why": "不是数字",
+   "req": {
+    "op": "act_put",
+    "act_id": "背夹协议样例开会打车aa",
+    "card_id": "夹协议样例开会打车待aa",
+    "run": "ding_decline",
+    "st": "success",
+    "step": "1",
+    "steps": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+    "text": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+    "yes": {
+     "label": "车待办名片录音背",
+     "run": "nav",
+     "do": {
+      "type": "wifi",
+      "label": "片录音背夹协议样",
+      "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+     },
+     "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+    },
+    "no": {
+     "label": "待办名片录音背夹",
+     "run": "callback",
+     "do": {
+      "type": "ota",
+      "label": "录音背夹协议样例",
+      "arg": "音背夹协议样例开会打车待办名片录音背夹协议a"
+     },
+     "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+    },
+    "err": "待办名片录音背夹协议样例开会打车"
+   }
+  },
+  {
+   "op": "act_put",
+   "field": "yes",
+   "why": "不是对象",
+   "req": {
+    "op": "act_put",
+    "act_id": "背夹协议样例开会打车aa",
+    "card_id": "夹协议样例开会打车待aa",
+    "run": "ding_decline",
+    "st": "success",
+    "step": 255,
+    "steps": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+    "text": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+    "yes": "x",
+    "no": {
+     "label": "待办名片录音背夹",
+     "run": "callback",
+     "do": {
+      "type": "ota",
+      "label": "录音背夹协议样例",
+      "arg": "音背夹协议样例开会打车待办名片录音背夹协议a"
+     },
+     "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+    },
+    "err": "待办名片录音背夹协议样例开会打车"
+   }
+  },
+  {
+   "op": "act_put",
+   "field": "yes",
+   "why": "里面缺 label，报外层的名字",
+   "req": {
+    "op": "act_put",
+    "act_id": "背夹协议样例开会打车aa",
+    "card_id": "夹协议样例开会打车待aa",
+    "run": "ding_decline",
+    "st": "success",
+    "step": 255,
+    "steps": [
+     "例开会打车待办名",
+     "开会打车待办名片"
+    ],
+    "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例",
+    "text": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开",
+    "yes": {
+     "run": "ding_accept",
+     "do": {
+      "type": "navigate",
+      "label": "样例开会打车待办",
+      "arg": "例开会打车待办名片录音背夹协议样例开会打车a"
+     },
+     "arg": "议样例开会打车待办名片录音背夹协议样例开会a"
+    },
+    "no": {
+     "label": "待办名片录音背夹",
+     "run": "callback",
+     "do": {
+      "type": "ota",
+      "label": "录音背夹协议样例",
+      "arg": "音背夹协议样例开会打车待办名片录音背夹协议a"
+     },
+     "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+    },
+    "err": "待办名片录音背夹协议样例开会打车"
+   }
+  },
+  {
+   "op": "ride_put",
+   "field": "ride",
+   "why": "缺必填字段",
+   "req": {
+    "op": "ride_put"
+   }
+  },
+  {
+   "op": "ride_put",
+   "field": "ride",
+   "why": "不是对象",
+   "req": {
+    "op": "ride_put",
+    "ride": "x"
+   }
+  },
+  {
+   "op": "ride_put",
+   "field": "ride",
+   "why": "里面缺 act_id，报外层的名字",
+   "req": {
+    "op": "ride_put",
+    "ride": {
+     "event_id": "夹协议样例开会打车待aa",
+     "st": "submit",
+     "pickup": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+     "dest": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+     "depart": 1797379205,
+     "route_s": 4294967295,
+     "dist_m": 4294967295,
+     "product": "打车待办名片录音背夹协议样例开会",
+     "price_text": "车待办名片录音背",
+     "eta_min": 65535,
+     "plate": "办名片录音背夹协",
+     "car": "名片录音背夹协议样例开会打车待办",
+     "driver": "片录音背夹协议样例开会打车待办名",
+     "cancel_fee": "录音背夹协议样例开会打车待办名片",
+     "poll_s": 65535,
+     "at": 1797379216,
+     "chips": [
+      {
+       "key": "协议样例开会打车",
+       "label": "议样例开会打车待办名片录音背夹协",
+       "sel": true
+      },
+      {
+       "key": "议样例开会打车待",
+       "label": "样例开会打车待办名片录音背夹协议",
+       "sel": true
+      }
+     ],
+     "direct": true,
+     "note": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+     "err": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+     "by_me": true
+    }
+   }
+  },
+  {
+   "op": "ride_put",
+   "field": "ride",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "ride_put",
+    "ride": null
+   }
+  },
+  {
+   "op": "price_put",
+   "field": "price",
+   "why": "缺必填字段",
+   "req": {
+    "op": "price_put"
+   }
+  },
+  {
+   "op": "price_put",
+   "field": "price",
+   "why": "不是对象",
+   "req": {
+    "op": "price_put",
+    "price": "x"
+   }
+  },
+  {
+   "op": "price_put",
+   "field": "price",
+   "why": "里面缺 act_id，报外层的名字",
+   "req": {
+    "op": "price_put",
+    "price": {
+     "event_id": "夹协议样例开会打车待aa",
+     "st": "partial",
+     "title": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+     "at": 1797379204,
+     "items": [
+      {
+       "id": "开会打车待办名片录音aa",
+       "carrier": "会打车待办名片录音背夹协议样例开",
+       "no": "打车待办名a",
+       "dep": 1797379209,
+       "arr": 1797379210,
+       "from": "办名片录音背夹协议样aa",
+       "to": "名片录音背夹协议样例aa",
+       "price_text": "片录音背夹协议样",
+       "platform": "录音背夹协议样例",
+       "rec": true,
+       "direct": true,
+       "late": true,
+       "why": "协议样例开会打车待办名片录音背夹"
+      },
+      {
+       "id": "会打车待办名片录音背aa",
+       "carrier": "打车待办名片录音背夹协议样例开会",
+       "no": "车待办名片a",
+       "dep": 1797379210,
+       "arr": 1797379211,
+       "from": "名片录音背夹协议样例aa",
+       "to": "片录音背夹协议样例开aa",
+       "price_text": "录音背夹协议样例",
+       "platform": "音背夹协议样例开",
+       "rec": true,
+       "direct": true,
+       "late": true,
+       "why": "议样例开会打车待办名片录音背夹协"
+      }
+     ],
+     "direct_only": true,
+     "pick": "会打车待办名片录音背aa",
+     "note": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会"
+    }
+   }
+  },
+  {
+   "op": "price_put",
+   "field": "price",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "price_put",
+    "price": null
+   }
+  },
+  {
+   "op": "badge_set",
+   "field": "badge",
+   "why": "缺必填字段",
+   "req": {
+    "op": "badge_set"
+   }
+  },
+  {
+   "op": "badge_set",
+   "field": "badge",
+   "why": "不是对象",
+   "req": {
+    "op": "badge_set",
+    "badge": "x"
+   }
+  },
+  {
+   "op": "badge_set",
+   "field": "badge",
+   "why": "里面缺 rev，报外层的名字",
+   "req": {
+    "op": "badge_set",
+    "badge": {
+     "ready": true,
+     "name": "协议样例开会打车待办名片录音背夹",
+     "org": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+     "title": "样例开会打车待办名片录音背夹协议样例开会打a",
+     "url": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录aa",
+     "nfc": true,
+     "nfc_keep": true
+    }
+   }
+  },
+  {
+   "op": "badge_set",
+   "field": "badge",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "badge_set",
+    "badge": null
+   }
+  },
+  {
+   "op": "badge_evt",
+   "field": "opened",
+   "why": "不是真假值",
+   "req": {
+    "op": "badge_evt",
+    "opened": 1,
+    "peer": {
+     "id": "协议样例开会打车待办aa",
+     "name": "议样例开会打车待办名片录音背夹协",
+     "org": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+     "title": "例开会打车待办名片录音背夹协议样例开会打车a",
+     "at": 1797379206,
+     "event_id": "会打车待办名片录音背aa"
+    }
+   }
+  },
+  {
+   "op": "badge_evt",
+   "field": "peer",
+   "why": "不是对象",
+   "req": {
+    "op": "badge_evt",
+    "opened": true,
+    "peer": "x"
+   }
+  },
+  {
+   "op": "badge_evt",
+   "field": "peer",
+   "why": "里面缺 id，报外层的名字",
+   "req": {
+    "op": "badge_evt",
+    "opened": true,
+    "peer": {
+     "name": "夹协议样例开会打车待办名片录音背",
+     "org": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹",
+     "title": "议样例开会打车待办名片录音背夹协议样例开会a",
+     "at": 1797379204,
+     "event_id": "例开会打车待办名片录aa"
+    }
+   }
+  },
+  {
+   "op": "ai_put",
+   "field": "req_id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "ai_put",
+    "phase": "result",
+    "say": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "kicker": "议样例开会打车待办名片录音背夹协",
+    "head": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+    "body": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名",
+    "btns": [
+     {
+      "label": "会打车待办名片录",
+      "run": "price_query",
+      "do": {
+       "type": "todo_done",
+       "label": "办名片录音背夹协",
+       "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+      },
+      "arg": "待办名片录音背夹协议样例开会打车待办名片录a"
+     },
+     {
+      "label": "打车待办名片录音",
+      "run": "price_pick",
+      "do": {
+       "type": "todo_later",
+       "label": "名片录音背夹协议",
+       "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+      },
+      "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+     }
+    ],
+    "link": {
+     "label": "打车待办名片录音",
+     "run": "price_pick",
+     "do": {
+      "type": "todo_later",
+      "label": "名片录音背夹协议",
+      "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+     },
+     "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+    },
+    "keep": true,
+    "undo": true,
+    "record": "chat",
+    "auto": {
+     "type": "wifi",
+     "label": "片录音背夹协议样",
+     "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+    },
+    "err": "名片录音背夹协议样例开会打车待办"
+   }
+  },
+  {
+   "op": "ai_put",
+   "field": "phase",
+   "why": "不是文字",
+   "req": {
+    "op": "ai_put",
+    "req_id": "背夹协议样例开会打车aa",
+    "phase": 3,
+    "say": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "kicker": "议样例开会打车待办名片录音背夹协",
+    "head": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+    "body": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名",
+    "btns": [
+     {
+      "label": "会打车待办名片录",
+      "run": "price_query",
+      "do": {
+       "type": "todo_done",
+       "label": "办名片录音背夹协",
+       "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+      },
+      "arg": "待办名片录音背夹协议样例开会打车待办名片录a"
+     },
+     {
+      "label": "打车待办名片录音",
+      "run": "price_pick",
+      "do": {
+       "type": "todo_later",
+       "label": "名片录音背夹协议",
+       "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+      },
+      "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+     }
+    ],
+    "link": {
+     "label": "打车待办名片录音",
+     "run": "price_pick",
+     "do": {
+      "type": "todo_later",
+      "label": "名片录音背夹协议",
+      "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+     },
+     "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+    },
+    "keep": true,
+    "undo": true,
+    "record": "chat",
+    "auto": {
+     "type": "wifi",
+     "label": "片录音背夹协议样",
+     "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+    },
+    "err": "名片录音背夹协议样例开会打车待办"
+   }
+  },
+  {
+   "op": "ai_put",
+   "field": "phase",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "ai_put",
+    "req_id": "背夹协议样例开会打车aa",
+    "phase": null,
+    "say": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "kicker": "议样例开会打车待办名片录音背夹协",
+    "head": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+    "body": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名",
+    "btns": [
+     {
+      "label": "会打车待办名片录",
+      "run": "price_query",
+      "do": {
+       "type": "todo_done",
+       "label": "办名片录音背夹协",
+       "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+      },
+      "arg": "待办名片录音背夹协议样例开会打车待办名片录a"
+     },
+     {
+      "label": "打车待办名片录音",
+      "run": "price_pick",
+      "do": {
+       "type": "todo_later",
+       "label": "名片录音背夹协议",
+       "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+      },
+      "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+     }
+    ],
+    "link": {
+     "label": "打车待办名片录音",
+     "run": "price_pick",
+     "do": {
+      "type": "todo_later",
+      "label": "名片录音背夹协议",
+      "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+     },
+     "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+    },
+    "keep": true,
+    "undo": true,
+    "record": "chat",
+    "auto": {
+     "type": "wifi",
+     "label": "片录音背夹协议样",
+     "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+    },
+    "err": "名片录音背夹协议样例开会打车待办"
+   }
+  },
+  {
+   "op": "ai_put",
+   "field": "btns",
+   "why": "不是数组",
+   "req": {
+    "op": "ai_put",
+    "req_id": "背夹协议样例开会打车aa",
+    "phase": "result",
+    "say": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "kicker": "议样例开会打车待办名片录音背夹协",
+    "head": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+    "body": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名",
+    "btns": 1,
+    "link": {
+     "label": "打车待办名片录音",
+     "run": "price_pick",
+     "do": {
+      "type": "todo_later",
+      "label": "名片录音背夹协议",
+      "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+     },
+     "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+    },
+    "keep": true,
+    "undo": true,
+    "record": "chat",
+    "auto": {
+     "type": "wifi",
+     "label": "片录音背夹协议样",
+     "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+    },
+    "err": "名片录音背夹协议样例开会打车待办"
+   }
+  },
+  {
+   "op": "ai_put",
+   "field": "btns",
+   "why": "数组里有一个不对：不是对象",
+   "req": {
+    "op": "ai_put",
+    "req_id": "背夹协议样例开会打车aa",
+    "phase": "result",
+    "say": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "kicker": "议样例开会打车待办名片录音背夹协",
+    "head": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+    "body": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名",
+    "btns": [
+     "x"
+    ],
+    "link": {
+     "label": "打车待办名片录音",
+     "run": "price_pick",
+     "do": {
+      "type": "todo_later",
+      "label": "名片录音背夹协议",
+      "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+     },
+     "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+    },
+    "keep": true,
+    "undo": true,
+    "record": "chat",
+    "auto": {
+     "type": "wifi",
+     "label": "片录音背夹协议样",
+     "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+    },
+    "err": "名片录音背夹协议样例开会打车待办"
+   }
+  },
+  {
+   "op": "ai_put",
+   "field": "record",
+   "why": "不是文字",
+   "req": {
+    "op": "ai_put",
+    "req_id": "背夹协议样例开会打车aa",
+    "phase": "result",
+    "say": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "kicker": "议样例开会打车待办名片录音背夹协",
+    "head": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+    "body": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名",
+    "btns": [
+     {
+      "label": "会打车待办名片录",
+      "run": "price_query",
+      "do": {
+       "type": "todo_done",
+       "label": "办名片录音背夹协",
+       "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+      },
+      "arg": "待办名片录音背夹协议样例开会打车待办名片录a"
+     },
+     {
+      "label": "打车待办名片录音",
+      "run": "price_pick",
+      "do": {
+       "type": "todo_later",
+       "label": "名片录音背夹协议",
+       "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+      },
+      "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+     }
+    ],
+    "link": {
+     "label": "打车待办名片录音",
+     "run": "price_pick",
+     "do": {
+      "type": "todo_later",
+      "label": "名片录音背夹协议",
+      "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+     },
+     "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+    },
+    "keep": true,
+    "undo": true,
+    "record": 3,
+    "auto": {
+     "type": "wifi",
+     "label": "片录音背夹协议样",
+     "arg": "录音背夹协议样例开会打车待办名片录音背夹协a"
+    },
+    "err": "名片录音背夹协议样例开会打车待办"
+   }
+  },
+  {
+   "op": "ai_put",
+   "field": "auto",
+   "why": "不是对象",
+   "req": {
+    "op": "ai_put",
+    "req_id": "背夹协议样例开会打车aa",
+    "phase": "result",
+    "say": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "kicker": "议样例开会打车待办名片录音背夹协",
+    "head": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+    "body": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名",
+    "btns": [
+     {
+      "label": "会打车待办名片录",
+      "run": "price_query",
+      "do": {
+       "type": "todo_done",
+       "label": "办名片录音背夹协",
+       "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+      },
+      "arg": "待办名片录音背夹协议样例开会打车待办名片录a"
+     },
+     {
+      "label": "打车待办名片录音",
+      "run": "price_pick",
+      "do": {
+       "type": "todo_later",
+       "label": "名片录音背夹协议",
+       "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+      },
+      "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+     }
+    ],
+    "link": {
+     "label": "打车待办名片录音",
+     "run": "price_pick",
+     "do": {
+      "type": "todo_later",
+      "label": "名片录音背夹协议",
+      "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+     },
+     "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+    },
+    "keep": true,
+    "undo": true,
+    "record": "chat",
+    "auto": "x",
+    "err": "名片录音背夹协议样例开会打车待办"
+   }
+  },
+  {
+   "op": "ai_put",
+   "field": "auto",
+   "why": "里面缺 type，报外层的名字",
+   "req": {
+    "op": "ai_put",
+    "req_id": "背夹协议样例开会打车aa",
+    "phase": "result",
+    "say": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "kicker": "议样例开会打车待办名片录音背夹协",
+    "head": "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议",
+    "body": "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名",
+    "btns": [
+     {
+      "label": "会打车待办名片录",
+      "run": "price_query",
+      "do": {
+       "type": "todo_done",
+       "label": "办名片录音背夹协",
+       "arg": "名片录音背夹协议样例开会打车待办名片录音背a"
+      },
+      "arg": "待办名片录音背夹协议样例开会打车待办名片录a"
+     },
+     {
+      "label": "打车待办名片录音",
+      "run": "price_pick",
+      "do": {
+       "type": "todo_later",
+       "label": "名片录音背夹协议",
+       "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+      },
+      "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+     }
+    ],
+    "link": {
+     "label": "打车待办名片录音",
+     "run": "price_pick",
+     "do": {
+      "type": "todo_later",
+      "label": "名片录音背夹协议",
+      "arg": "片录音背夹协议样例开会打车待办名片录音背夹a"
+     },
+     "arg": "办名片录音背夹协议样例开会打车待办名片录音a"
+    },
+    "keep": true,
+    "undo": true,
+    "record": "chat",
+    "auto": {
+     "label": "夹协议样例开会打",
+     "arg": "协议样例开会打车待办名片录音背夹协议样例开a"
+    },
+    "err": "名片录音背夹协议样例开会打车待办"
+   }
+  },
+  {
+   "op": "play_begin",
+   "field": "play_id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "play_begin",
+    "kind": "rec",
+    "text": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹"
+   }
+  },
+  {
+   "op": "play_begin",
+   "field": "kind",
+   "why": "不是文字",
+   "req": {
+    "op": "play_begin",
+    "play_id": 255,
+    "kind": 3,
+    "text": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹"
+   }
+  },
+  {
+   "op": "play_begin",
+   "field": "kind",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "play_begin",
+    "play_id": 255,
+    "kind": null,
+    "text": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹"
+   }
+  },
+  {
+   "op": "play_end",
+   "field": "play_id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "play_end"
+   }
+  },
+  {
+   "op": "rec_ctl",
+   "field": "do",
+   "why": "缺必填字段",
+   "req": {
+    "op": "rec_ctl",
+    "title": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打",
+    "event_id": "协议样例开会打车待办aa"
+   }
+  },
+  {
+   "op": "rec_ctl",
+   "field": "do",
+   "why": "不是文字",
+   "req": {
+    "op": "rec_ctl",
+    "do": 3,
+    "title": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打",
+    "event_id": "协议样例开会打车待办aa"
+   }
+  },
+  {
+   "op": "rec_ctl",
+   "field": "do",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "rec_ctl",
+    "do": null,
+    "title": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打",
+    "event_id": "协议样例开会打车待办aa"
+   }
+  },
+  {
+   "op": "rec_list",
+   "field": "limit",
+   "why": "缺必填字段",
+   "req": {
+    "op": "rec_list",
+    "kind": "memo",
+    "cursor": "夹协议样例开会打车待aa"
+   }
+  },
+  {
+   "op": "rec_get",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "rec_get",
+    "seg_from": 65535,
+    "mark_from": 65535
+   }
+  },
+  {
+   "op": "rec_get",
+   "field": "seg_from",
+   "why": "比下限小",
+   "req": {
+    "op": "rec_get",
+    "id": "背夹协议样例开会打车aa",
+    "seg_from": -1,
+    "mark_from": 65535
+   }
+  },
+  {
+   "op": "rec_get",
+   "field": "seg_from",
+   "why": "比上限大",
+   "req": {
+    "op": "rec_get",
+    "id": "背夹协议样例开会打车aa",
+    "seg_from": 65536,
+    "mark_from": 65535
+   }
+  },
+  {
+   "op": "rec_get",
+   "field": "seg_from",
+   "why": "不是数字",
+   "req": {
+    "op": "rec_get",
+    "id": "背夹协议样例开会打车aa",
+    "seg_from": "1",
+    "mark_from": 65535
+   }
+  },
+  {
+   "op": "rec_ack",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "rec_ack",
+    "seg": 65535,
+    "crc32": 4294967295
+   }
+  },
+  {
+   "op": "rec_ack",
+   "field": "seg",
+   "why": "比下限小",
+   "req": {
+    "op": "rec_ack",
+    "id": "背夹协议样例开会打车aa",
+    "seg": -1,
+    "crc32": 4294967295
+   }
+  },
+  {
+   "op": "rec_ack",
+   "field": "seg",
+   "why": "比上限大",
+   "req": {
+    "op": "rec_ack",
+    "id": "背夹协议样例开会打车aa",
+    "seg": 65536,
+    "crc32": 4294967295
+   }
+  },
+  {
+   "op": "rec_ack",
+   "field": "seg",
+   "why": "不是数字",
+   "req": {
+    "op": "rec_ack",
+    "id": "背夹协议样例开会打车aa",
+    "seg": "1",
+    "crc32": 4294967295
+   }
+  },
+  {
+   "op": "rec_ack",
+   "field": "seg",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "rec_ack",
+    "id": "背夹协议样例开会打车aa",
+    "seg": null,
+    "crc32": 4294967295
+   }
+  },
+  {
+   "op": "rec_rename",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "rec_rename",
+    "title": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打"
+   }
+  },
+  {
+   "op": "rec_remove",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "rec_remove",
+    "hard": true
+   }
+  },
+  {
+   "op": "rec_state_put",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "rec_state_put",
+    "state": "uploading",
+    "pct": 255,
+    "err": "议样例开会打车待办名片录音背夹协"
+   }
+  },
+  {
+   "op": "rec_state_put",
+   "field": "state",
+   "why": "不是文字",
+   "req": {
+    "op": "rec_state_put",
+    "id": "背夹协议样例开会打车aa",
+    "state": 3,
+    "pct": 255,
+    "err": "议样例开会打车待办名片录音背夹协"
+   }
+  },
+  {
+   "op": "rec_state_put",
+   "field": "state",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "rec_state_put",
+    "id": "背夹协议样例开会打车aa",
+    "state": null,
+    "pct": 255,
+    "err": "议样例开会打车待办名片录音背夹协"
+   }
+  },
+  {
+   "op": "minutes_put",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "minutes_put",
+    "rev": 4294967295,
+    "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "lines": [
+     "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+     "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议"
+    ],
+    "todos": [
+     {
+      "idx": 255,
+      "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片",
+      "due": 1797379207,
+      "who": "打车待办名片录音背夹协议样例开会",
+      "added": true
+     },
+     {
+      "idx": 255,
+      "title": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录",
+      "due": 1797379208,
+      "who": "车待办名片录音背夹协议样例开会打",
+      "added": true
+     }
+    ],
+    "pages": 65535,
+    "n_utt": 65535,
+    "spks": [
+     {
+      "n": 255,
+      "name": "车待办名片录音背夹协议样例开会打"
+     },
+     {
+      "n": 255,
+      "name": "待办名片录音背夹协议样例开会打车"
+     }
+    ]
+   }
+  },
+  {
+   "op": "minutes_put",
+   "field": "lines",
+   "why": "不是数组",
+   "req": {
+    "op": "minutes_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "lines": 1,
+    "todos": [
+     {
+      "idx": 255,
+      "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片",
+      "due": 1797379207,
+      "who": "打车待办名片录音背夹协议样例开会",
+      "added": true
+     },
+     {
+      "idx": 255,
+      "title": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录",
+      "due": 1797379208,
+      "who": "车待办名片录音背夹协议样例开会打",
+      "added": true
+     }
+    ],
+    "pages": 65535,
+    "n_utt": 65535,
+    "spks": [
+     {
+      "n": 255,
+      "name": "车待办名片录音背夹协议样例开会打"
+     },
+     {
+      "n": 255,
+      "name": "待办名片录音背夹协议样例开会打车"
+     }
+    ]
+   }
+  },
+  {
+   "op": "minutes_put",
+   "field": "lines",
+   "why": "数组里有一个不对：不是文字",
+   "req": {
+    "op": "minutes_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "lines": [
+     12
+    ],
+    "todos": [
+     {
+      "idx": 255,
+      "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片",
+      "due": 1797379207,
+      "who": "打车待办名片录音背夹协议样例开会",
+      "added": true
+     },
+     {
+      "idx": 255,
+      "title": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录",
+      "due": 1797379208,
+      "who": "车待办名片录音背夹协议样例开会打",
+      "added": true
+     }
+    ],
+    "pages": 65535,
+    "n_utt": 65535,
+    "spks": [
+     {
+      "n": 255,
+      "name": "车待办名片录音背夹协议样例开会打"
+     },
+     {
+      "n": 255,
+      "name": "待办名片录音背夹协议样例开会打车"
+     }
+    ]
+   }
+  },
+  {
+   "op": "minutes_put",
+   "field": "lines",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "minutes_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "lines": null,
+    "todos": [
+     {
+      "idx": 255,
+      "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片",
+      "due": 1797379207,
+      "who": "打车待办名片录音背夹协议样例开会",
+      "added": true
+     },
+     {
+      "idx": 255,
+      "title": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录",
+      "due": 1797379208,
+      "who": "车待办名片录音背夹协议样例开会打",
+      "added": true
+     }
+    ],
+    "pages": 65535,
+    "n_utt": 65535,
+    "spks": [
+     {
+      "n": 255,
+      "name": "车待办名片录音背夹协议样例开会打"
+     },
+     {
+      "n": 255,
+      "name": "待办名片录音背夹协议样例开会打车"
+     }
+    ]
+   }
+  },
+  {
+   "op": "minutes_put",
+   "field": "todos",
+   "why": "不是数组",
+   "req": {
+    "op": "minutes_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "lines": [
+     "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+     "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议"
+    ],
+    "todos": 1,
+    "pages": 65535,
+    "n_utt": 65535,
+    "spks": [
+     {
+      "n": 255,
+      "name": "车待办名片录音背夹协议样例开会打"
+     },
+     {
+      "n": 255,
+      "name": "待办名片录音背夹协议样例开会打车"
+     }
+    ]
+   }
+  },
+  {
+   "op": "minutes_put",
+   "field": "todos",
+   "why": "数组里有一个不对：不是对象",
+   "req": {
+    "op": "minutes_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "lines": [
+     "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+     "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议"
+    ],
+    "todos": [
+     "x"
+    ],
+    "pages": 65535,
+    "n_utt": 65535,
+    "spks": [
+     {
+      "n": 255,
+      "name": "车待办名片录音背夹协议样例开会打"
+     },
+     {
+      "n": 255,
+      "name": "待办名片录音背夹协议样例开会打车"
+     }
+    ]
+   }
+  },
+  {
+   "op": "minutes_put",
+   "field": "todos",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "minutes_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "lines": [
+     "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+     "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议"
+    ],
+    "todos": null,
+    "pages": 65535,
+    "n_utt": 65535,
+    "spks": [
+     {
+      "n": 255,
+      "name": "车待办名片录音背夹协议样例开会打"
+     },
+     {
+      "n": 255,
+      "name": "待办名片录音背夹协议样例开会打车"
+     }
+    ]
+   }
+  },
+  {
+   "op": "minutes_put",
+   "field": "spks",
+   "why": "不是数组",
+   "req": {
+    "op": "minutes_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "lines": [
+     "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+     "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议"
+    ],
+    "todos": [
+     {
+      "idx": 255,
+      "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片",
+      "due": 1797379207,
+      "who": "打车待办名片录音背夹协议样例开会",
+      "added": true
+     },
+     {
+      "idx": 255,
+      "title": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录",
+      "due": 1797379208,
+      "who": "车待办名片录音背夹协议样例开会打",
+      "added": true
+     }
+    ],
+    "pages": 65535,
+    "n_utt": 65535,
+    "spks": 1
+   }
+  },
+  {
+   "op": "minutes_put",
+   "field": "spks",
+   "why": "数组里有一个不对：不是对象",
+   "lazy": true,
+   "req": {
+    "op": "minutes_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "title": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车",
+    "lines": [
+     "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+     "样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议"
+    ],
+    "todos": [
+     {
+      "idx": 255,
+      "title": "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片",
+      "due": 1797379207,
+      "who": "打车待办名片录音背夹协议样例开会",
+      "added": true
+     },
+     {
+      "idx": 255,
+      "title": "会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录",
+      "due": 1797379208,
+      "who": "车待办名片录音背夹协议样例开会打",
+      "added": true
+     }
+    ],
+    "pages": 65535,
+    "n_utt": 65535,
+    "spks": [
+     "x"
+    ]
+   }
+  },
+  {
+   "op": "text_put",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "text_put",
+    "rev": 4294967295,
+    "page": 65535,
+    "pages": 65535,
+    "items": [
+     {
+      "i": 65535,
+      "t0_ms": 4294967295,
+      "spk": 255,
+      "text": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "mark": true
+     },
+     {
+      "i": 65535,
+      "t0_ms": 4294967295,
+      "spk": 255,
+      "text": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "mark": true
+     }
+    ]
+   }
+  },
+  {
+   "op": "text_put",
+   "field": "items",
+   "why": "不是数组",
+   "req": {
+    "op": "text_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "page": 65535,
+    "pages": 65535,
+    "items": 1
+   }
+  },
+  {
+   "op": "text_put",
+   "field": "items",
+   "why": "数组里有一个不对：不是对象",
+   "lazy": true,
+   "req": {
+    "op": "text_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "page": 65535,
+    "pages": 65535,
+    "items": [
+     "x"
+    ]
+   }
+  },
+  {
+   "op": "text_put",
+   "field": "items",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "text_put",
+    "id": "背夹协议样例开会打车aa",
+    "rev": 4294967295,
+    "page": 65535,
+    "pages": 65535,
+    "items": null
+   }
+  },
+  {
+   "op": "caption_put",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "caption_put",
+    "text": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+    "final": true
+   }
+  },
+  {
+   "op": "upload_ticket",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "upload_ticket",
+    "seg": 65535,
+    "url": "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开a",
+    "ctype": "议样例开会打车待办名片录音背夹协",
+    "expire": 1797379204
+   }
+  },
+  {
+   "op": "mark_put",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "mark_put",
+    "ms": 4294967295,
+    "kind": "pause",
+    "text": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协"
+   }
+  },
+  {
+   "op": "mark_put",
+   "field": "kind",
+   "why": "不是文字",
+   "req": {
+    "op": "mark_put",
+    "id": "背夹协议样例开会打车aa",
+    "ms": 4294967295,
+    "kind": 3,
+    "text": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协"
+   }
+  },
+  {
+   "op": "mark_put",
+   "field": "kind",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "mark_put",
+    "id": "背夹协议样例开会打车aa",
+    "ms": 4294967295,
+    "kind": null,
+    "text": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协"
+   }
+  },
+  {
+   "op": "rec_watch",
+   "field": "on",
+   "why": "缺必填字段",
+   "req": {
+    "op": "rec_watch"
+   }
+  },
+  {
+   "op": "fs_list",
+   "field": "kind",
+   "why": "缺必填字段",
+   "req": {
+    "op": "fs_list",
+    "cursor": "夹协议样例开会打车待办名片录音背",
+    "limit": 255
+   }
+  },
+  {
+   "op": "fs_list",
+   "field": "kind",
+   "why": "不是文字",
+   "req": {
+    "op": "fs_list",
+    "kind": 3,
+    "cursor": "夹协议样例开会打车待办名片录音背",
+    "limit": 255
+   }
+  },
+  {
+   "op": "fs_list",
+   "field": "kind",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "fs_list",
+    "kind": null,
+    "cursor": "夹协议样例开会打车待办名片录音背",
+    "limit": 255
+   }
+  },
+  {
+   "op": "fs_remove",
+   "field": "kind",
+   "why": "缺必填字段",
+   "req": {
+    "op": "fs_remove",
+    "ids": [
+     "夹协议样例开会打车待办名片录音背",
+     "协议样例开会打车待办名片录音背夹"
+    ],
+    "hard": true
+   }
+  },
+  {
+   "op": "fs_restore",
+   "field": "ids",
+   "why": "缺必填字段",
+   "req": {
+    "op": "fs_restore"
+   }
+  },
+  {
+   "op": "fs_clean",
+   "field": "dry",
+   "why": "缺必填字段",
+   "req": {
+    "op": "fs_clean"
+   }
+  },
+  {
+   "op": "usb_drive",
+   "field": "on",
+   "why": "缺必填字段",
+   "req": {
+    "op": "usb_drive"
+   }
+  },
+  {
+   "op": "file_open",
+   "field": "src",
+   "why": "缺必填字段",
+   "req": {
+    "op": "file_open",
+    "id": "夹协议样例开会打车待办名片录音背",
+    "file": "协议样例开会打车待办aa",
+    "off": 4294967295
+   }
+  },
+  {
+   "op": "file_open",
+   "field": "src",
+   "why": "不是文字",
+   "req": {
+    "op": "file_open",
+    "src": 3,
+    "id": "夹协议样例开会打车待办名片录音背",
+    "file": "协议样例开会打车待办aa",
+    "off": 4294967295
+   }
+  },
+  {
+   "op": "file_open",
+   "field": "src",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "file_open",
+    "src": null,
+    "id": "夹协议样例开会打车待办名片录音背",
+    "file": "协议样例开会打车待办aa",
+    "off": 4294967295
+   }
+  },
+  {
+   "op": "file_open",
+   "field": "off",
+   "why": "比下限小",
+   "req": {
+    "op": "file_open",
+    "src": "memo",
+    "id": "夹协议样例开会打车待办名片录音背",
+    "file": "协议样例开会打车待办aa",
+    "off": -1
+   }
+  },
+  {
+   "op": "file_open",
+   "field": "off",
+   "why": "比上限大",
+   "req": {
+    "op": "file_open",
+    "src": "memo",
+    "id": "夹协议样例开会打车待办名片录音背",
+    "file": "协议样例开会打车待办aa",
+    "off": 4294967296
+   }
+  },
+  {
+   "op": "file_open",
+   "field": "off",
+   "why": "不是数字",
+   "req": {
+    "op": "file_open",
+    "src": "memo",
+    "id": "夹协议样例开会打车待办名片录音背",
+    "file": "协议样例开会打车待办aa",
+    "off": "1"
+   }
+  },
+  {
+   "op": "xfer_ack",
+   "field": "xfer",
+   "why": "缺必填字段",
+   "req": {
+    "op": "xfer_ack",
+    "off": 4294967295,
+    "crc32": 4294967295
+   }
+  },
+  {
+   "op": "xfer_abort",
+   "field": "xfer",
+   "why": "缺必填字段",
+   "req": {
+    "op": "xfer_abort"
+   }
+  },
+  {
+   "op": "call_put",
+   "field": "call_id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "call_put",
+    "backend": "phone",
+    "phase": "ai",
+    "name": "议样例开会打车待办名片录音背夹协",
+    "number": "样例开会打车待办名片aa",
+    "label": "例开会打车待办名片录音背夹协议样",
+    "brain": "owner",
+    "by": "ai",
+    "reason": "local",
+    "can": 65535,
+    "handoff_ms": 4294967295,
+    "started": 1797379211,
+    "dur_ms": 4294967295,
+    "repeat": 255,
+    "demo": true
+   }
+  },
+  {
+   "op": "call_put",
+   "field": "backend",
+   "why": "不是文字",
+   "req": {
+    "op": "call_put",
+    "call_id": "背夹协议样例开会打车aa",
+    "backend": 3,
+    "phase": "ai",
+    "name": "议样例开会打车待办名片录音背夹协",
+    "number": "样例开会打车待办名片aa",
+    "label": "例开会打车待办名片录音背夹协议样",
+    "brain": "owner",
+    "by": "ai",
+    "reason": "local",
+    "can": 65535,
+    "handoff_ms": 4294967295,
+    "started": 1797379211,
+    "dur_ms": 4294967295,
+    "repeat": 255,
+    "demo": true
+   }
+  },
+  {
+   "op": "call_put",
+   "field": "backend",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "call_put",
+    "call_id": "背夹协议样例开会打车aa",
+    "backend": null,
+    "phase": "ai",
+    "name": "议样例开会打车待办名片录音背夹协",
+    "number": "样例开会打车待办名片aa",
+    "label": "例开会打车待办名片录音背夹协议样",
+    "brain": "owner",
+    "by": "ai",
+    "reason": "local",
+    "can": 65535,
+    "handoff_ms": 4294967295,
+    "started": 1797379211,
+    "dur_ms": 4294967295,
+    "repeat": 255,
+    "demo": true
+   }
+  },
+  {
+   "op": "call_put",
+   "field": "phase",
+   "why": "不是文字",
+   "req": {
+    "op": "call_put",
+    "call_id": "背夹协议样例开会打车aa",
+    "backend": "phone",
+    "phase": 3,
+    "name": "议样例开会打车待办名片录音背夹协",
+    "number": "样例开会打车待办名片aa",
+    "label": "例开会打车待办名片录音背夹协议样",
+    "brain": "owner",
+    "by": "ai",
+    "reason": "local",
+    "can": 65535,
+    "handoff_ms": 4294967295,
+    "started": 1797379211,
+    "dur_ms": 4294967295,
+    "repeat": 255,
+    "demo": true
+   }
+  },
+  {
+   "op": "call_put",
+   "field": "phase",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "call_put",
+    "call_id": "背夹协议样例开会打车aa",
+    "backend": "phone",
+    "phase": null,
+    "name": "议样例开会打车待办名片录音背夹协",
+    "number": "样例开会打车待办名片aa",
+    "label": "例开会打车待办名片录音背夹协议样",
+    "brain": "owner",
+    "by": "ai",
+    "reason": "local",
+    "can": 65535,
+    "handoff_ms": 4294967295,
+    "started": 1797379211,
+    "dur_ms": 4294967295,
+    "repeat": 255,
+    "demo": true
+   }
+  },
+  {
+   "op": "call_put",
+   "field": "brain",
+   "why": "不是文字",
+   "req": {
+    "op": "call_put",
+    "call_id": "背夹协议样例开会打车aa",
+    "backend": "phone",
+    "phase": "ai",
+    "name": "议样例开会打车待办名片录音背夹协",
+    "number": "样例开会打车待办名片aa",
+    "label": "例开会打车待办名片录音背夹协议样",
+    "brain": 3,
+    "by": "ai",
+    "reason": "local",
+    "can": 65535,
+    "handoff_ms": 4294967295,
+    "started": 1797379211,
+    "dur_ms": 4294967295,
+    "repeat": 255,
+    "demo": true
+   }
+  },
+  {
+   "op": "call_put",
+   "field": "reason",
+   "why": "不是文字",
+   "req": {
+    "op": "call_put",
+    "call_id": "背夹协议样例开会打车aa",
+    "backend": "phone",
+    "phase": "ai",
+    "name": "议样例开会打车待办名片录音背夹协",
+    "number": "样例开会打车待办名片aa",
+    "label": "例开会打车待办名片录音背夹协议样",
+    "brain": "owner",
+    "by": "ai",
+    "reason": 3,
+    "can": 65535,
+    "handoff_ms": 4294967295,
+    "started": 1797379211,
+    "dur_ms": 4294967295,
+    "repeat": 255,
+    "demo": true
+   }
+  },
+  {
+   "op": "call_line",
+   "field": "call_id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "call_line",
+    "seq": 65535,
+    "who": "ai",
+    "text": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+    "partial": true,
+    "st": "例开会打"
+   }
+  },
+  {
+   "op": "call_line",
+   "field": "who",
+   "why": "不是文字",
+   "req": {
+    "op": "call_line",
+    "call_id": "背夹协议样例开会打车aa",
+    "seq": 65535,
+    "who": 3,
+    "text": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+    "partial": true,
+    "st": "例开会打"
+   }
+  },
+  {
+   "op": "call_line",
+   "field": "who",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "call_line",
+    "call_id": "背夹协议样例开会打车aa",
+    "seq": 65535,
+    "who": null,
+    "text": "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协",
+    "partial": true,
+    "st": "例开会打"
+   }
+  },
+  {
+   "op": "call_options",
+   "field": "call_id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "call_options",
+    "turn": 65535,
+    "options": [
+     "协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹",
+     "议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协"
+    ],
+    "deadline_ms": 4294967295
+   }
+  },
+  {
+   "op": "call_alert",
+   "field": "call_id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "call_alert",
+    "reason": "夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打",
+    "deadline_ms": 4294967295
+   }
+  },
+  {
+   "op": "call_summary",
+   "field": "call_id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "call_summary",
+    "rec_id": "夹协议样例开会打车待aa",
+    "name": "协议样例开会打车待办名片录音背夹",
+    "label": "议样例开会打车待办名片录音背夹协",
+    "outcome": "样例开会打车待办名片录音背夹协议",
+    "lines": [
+     "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+     "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例"
+    ],
+    "todos": [
+     {
+      "idx": 255,
+      "title": "打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音",
+      "detail": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "due": 1797379210,
+      "who": "办名片录音背夹协议样例开会打车待",
+      "number": "名片录音背夹协议样例aa",
+      "added": true,
+      "auto": true
+     },
+     {
+      "idx": 255,
+      "title": "车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背",
+      "detail": "待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹",
+      "due": 1797379211,
+      "who": "名片录音背夹协议样例开会打车待办",
+      "number": "片录音背夹协议样例开aa",
+      "added": true,
+      "auto": true
+     }
+    ],
+    "dur_ms": 4294967295
+   }
+  },
+  {
+   "op": "call_summary",
+   "field": "todos",
+   "why": "不是数组",
+   "req": {
+    "op": "call_summary",
+    "call_id": "背夹协议样例开会打车aa",
+    "rec_id": "夹协议样例开会打车待aa",
+    "name": "协议样例开会打车待办名片录音背夹",
+    "label": "议样例开会打车待办名片录音背夹协",
+    "outcome": "样例开会打车待办名片录音背夹协议",
+    "lines": [
+     "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+     "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例"
+    ],
+    "todos": 1,
+    "dur_ms": 4294967295
+   }
+  },
+  {
+   "op": "call_summary",
+   "field": "todos",
+   "why": "数组里有一个不对：不是对象",
+   "req": {
+    "op": "call_summary",
+    "call_id": "背夹协议样例开会打车aa",
+    "rec_id": "夹协议样例开会打车待aa",
+    "name": "协议样例开会打车待办名片录音背夹",
+    "label": "议样例开会打车待办名片录音背夹协",
+    "outcome": "样例开会打车待办名片录音背夹协议",
+    "lines": [
+     "例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样",
+     "开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例开会打车待办名片录音背夹协议样例"
+    ],
+    "todos": [
+     "x"
+    ],
+    "dur_ms": 4294967295
+   }
+  },
+  {
+   "op": "call_cmd_done",
+   "field": "call_id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "call_cmd_done",
+    "cmd": "reject",
+    "ok": true,
+    "err": "议样例开会打车待办名片录音背夹协"
+   }
+  },
+  {
+   "op": "call_cmd_done",
+   "field": "cmd",
+   "why": "不是文字",
+   "req": {
+    "op": "call_cmd_done",
+    "call_id": "背夹协议样例开会打车aa",
+    "cmd": 3,
+    "ok": true,
+    "err": "议样例开会打车待办名片录音背夹协"
+   }
+  },
+  {
+   "op": "call_cmd_done",
+   "field": "cmd",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "call_cmd_done",
+    "call_id": "背夹协议样例开会打车aa",
+    "cmd": null,
+    "ok": true,
+    "err": "议样例开会打车待办名片录音背夹协"
+   }
+  },
+  {
+   "op": "wifi_set",
+   "field": "ssid",
+   "why": "缺必填字段",
+   "req": {
+    "op": "wifi_set",
+    "psk": "夹协议样例开会打车待办名片录音背夹协议样例a",
+    "hidden": true
+   }
+  },
+  {
+   "op": "wifi_del",
+   "field": "ssid",
+   "why": "缺必填字段",
+   "req": {
+    "op": "wifi_del"
+   }
+  },
+  {
+   "op": "lan_open",
+   "field": "ttl_s",
+   "why": "缺必填字段",
+   "req": {
+    "op": "lan_open"
+   }
+  },
+  {
+   "op": "ota_begin",
+   "field": "target",
+   "why": "缺必填字段",
+   "req": {
+    "op": "ota_begin",
+    "ver": "夹协议样例开会打",
+    "size": 4294967295,
+    "sha256": "2503f5f55576083cee08ad5564e81b7965dc2562c4fd154143eda9a52fd86825",
+    "kid": 255,
+    "sig": "9beceb82f4337dc7f9a9300298a5cf3fb12d161dcd24346c5e7ce538f5cc85faad164dc2b62505cc649da86327a247df9aa282a1e4a208972c6349738dd4db33",
+    "off": 4294967295
+   }
+  },
+  {
+   "op": "ota_begin",
+   "field": "target",
+   "why": "不是文字",
+   "req": {
+    "op": "ota_begin",
+    "target": 3,
+    "ver": "夹协议样例开会打",
+    "size": 4294967295,
+    "sha256": "2503f5f55576083cee08ad5564e81b7965dc2562c4fd154143eda9a52fd86825",
+    "kid": 255,
+    "sig": "9beceb82f4337dc7f9a9300298a5cf3fb12d161dcd24346c5e7ce538f5cc85faad164dc2b62505cc649da86327a247df9aa282a1e4a208972c6349738dd4db33",
+    "off": 4294967295
+   }
+  },
+  {
+   "op": "ota_begin",
+   "field": "target",
+   "why": "必填字段是 null",
+   "req": {
+    "op": "ota_begin",
+    "target": null,
+    "ver": "夹协议样例开会打",
+    "size": 4294967295,
+    "sha256": "2503f5f55576083cee08ad5564e81b7965dc2562c4fd154143eda9a52fd86825",
+    "kid": 255,
+    "sig": "9beceb82f4337dc7f9a9300298a5cf3fb12d161dcd24346c5e7ce538f5cc85faad164dc2b62505cc649da86327a247df9aa282a1e4a208972c6349738dd4db33",
+    "off": 4294967295
+   }
+  },
+  {
+   "op": "ota_end",
+   "field": "target",
+   "why": "缺必填字段",
+   "req": {
+    "op": "ota_end"
+   }
+  },
+  {
+   "op": "diag_start",
+   "field": "suite",
+   "why": "不是文字",
+   "req": {
+    "op": "diag_start",
+    "suite": 3,
+    "ids": [
+     "夹协议样例开会打车待aa",
+     "协议样例开会打车待办aa"
+    ]
+   }
+  },
+  {
+   "op": "diag_human",
+   "field": "id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "diag_human",
+    "ok": true
+   }
+  },
+  {
+   "op": "diag_last",
+   "field": "from",
+   "why": "缺必填字段",
+   "req": {
+    "op": "diag_last"
+   }
+  },
+  {
+   "op": "evt_pull",
+   "field": "since",
+   "why": "缺必填字段",
+   "req": {
+    "op": "evt_pull",
+    "limit": 255
+   }
+  },
+  {
+   "op": "fac_write",
+   "field": "device_id",
+   "why": "缺必填字段",
+   "req": {
+    "op": "fac_write",
+    "sn": "夹协议样例开会打车待aa",
+    "hw": "协议样例开a",
+    "secret": "d21ea7b211a5c0e0297b70281c15237b74e3d78b72986ffbdd2aa46348e25ba9"
+   }
+  },
+  {
+   "op": "fac_key",
+   "field": "key",
+   "why": "缺必填字段",
+   "req": {
+    "op": "fac_key",
+    "ms": 65535
+   }
+  },
+  {
+   "op": "fac_tap",
+   "field": "x",
+   "why": "缺必填字段",
+   "req": {
+    "op": "fac_tap",
+    "y": 65535,
+    "x2": 65535,
+    "y2": 65535,
+    "ms": 65535
+   }
+  }
+ ],
+ "lenient": [
+  {
+   "why": "不认识的字段要忽略",
+   "req": {
+    "op": "card_del",
+    "id": "c1",
+    "future": {
+     "x": 1
+    }
+   }
+  },
+  {
+   "why": "不认识的枚举值按第一个处理",
+   "req": {
+    "op": "rec_list",
+    "kind": "hologram",
+    "limit": 5
+   },
+   "becomes": {
+    "kind": "meeting"
+   }
+  },
+  {
+   "why": "可选字段是 null 等于没有",
+   "req": {
+    "op": "card_del",
+    "id": "c1",
+    "why": null
+   }
+  },
+  {
+   "why": "文字超长：固件按 UTF-8 边界截断，不报错，不留半个汉字",
+   "req": {
+    "op": "rec_rename",
+    "id": "r1",
+    "title": "录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录"
+   },
+   "becomes": {
+    "title": "录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录录"
+   }
+  },
+  {
+   "why": "数组超长：固件只取前面的，不报错。App 这边必须自己先拆批",
+   "req": {
+    "op": "fs_restore",
+    "ids": [
+     "id0",
+     "id1",
+     "id2",
+     "id3",
+     "id4",
+     "id5",
+     "id6",
+     "id7",
+     "id8",
+     "id9",
+     "id10",
+     "id11",
+     "id12",
+     "id13",
+     "id14",
+     "id15",
+     "id16",
+     "id17",
+     "id18",
+     "id19",
+     "id20"
+    ]
+   },
+   "becomes": {
+    "ids": [
+     "id0",
+     "id1",
+     "id2",
+     "id3",
+     "id4",
+     "id5",
+     "id6",
+     "id7",
+     "id8",
+     "id9",
+     "id10",
+     "id11",
+     "id12",
+     "id13",
+     "id14",
+     "id15",
+     "id16",
+     "id17",
+     "id18",
+     "id19"
+    ]
+   }
+  }
+ ]
+}

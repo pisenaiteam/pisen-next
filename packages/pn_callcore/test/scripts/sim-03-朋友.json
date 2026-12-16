@@ -1,0 +1,19 @@
+{
+  "name": "朋友老张：开会时 6 秒接起，用朋友的口吻，约的事留一条回电",
+  "book": [
+    {"op": "persona_put", "persona": {"name": "老张", "match": {"numbers": ["13800001234"]}, "relation": "friend", "base": "friend", "call_them": "张胖", "tone": "随意，爱开玩笑", "phrases": ["得嘞"], "greeting": "喂，{caller}？"}}
+  ],
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13800001234", "name": "老张", "contact": true, "owner": "busy", "owner_note": "在开会"},
+      {"want": {"tier": "known", "name": "老张", "handoff_in": 6000}},
+      {"at": 7600, "want": {"phase": "ai", "say": "喂，张胖？"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "哈哈是我，周六打球去不去？", "ai": {"say": "得嘞，打球的事我记下了，让他回你，回见啊，再见。", "do": "end", "intent": "亲友", "conf": 0.9, "who": "老张", "what": "约周六打球"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["打球", "再见"], "no_say": ["周六去", "没问题"]}}
+    ],
+    "extract": {"summary": ["老张约周六打球，等回话"], "todos": [{"type": "callback", "title": "回老张：周六打不打球"}], "persona": {"call_them": "老张", "phrases": ["得嘞"], "tone": "随意"}},
+    "end": {"outcome": "AI 挂断", "name": "老张", "intent": "亲友", "todos": ["callback 回老张：周六打不打球"], "learned": false}
+  }]
+}

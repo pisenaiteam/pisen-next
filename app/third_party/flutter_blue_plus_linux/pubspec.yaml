@@ -1,0 +1,18 @@
+name: flutter_blue_plus_linux
+description: 空壳，顶替 flutter_blue_plus 的 Linux 实现。我们不出 Linux 版，而原包会带进 bluez、dbus 两个 MPL-2.0 的包。
+version: 7.0.3
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
+
+dependencies:
+  flutter: {sdk: flutter}
+
+flutter:
+  plugin:
+    implements: flutter_blue_plus
+    platforms:
+      linux:
+        dartPluginClass: FlutterBluePlusLinux

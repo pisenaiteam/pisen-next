@@ -1,0 +1,102 @@
+{
+ "about": "app_mac = H(bind_key, \"app\" ‖ n_clip ‖ n_app ‖ bind_id)；clip_mac = H(bind_key, \"clip\" ‖ n_app ‖ n_clip ‖ bind_id)。wrong_app_mac 里的每一个都要回 bad_sig，连续 3 次断开。",
+ "warn": "仅测试：里面的密钥都是由固定文字推出来的，谁都能算，不许用在真机上。",
+ "cases": [
+  {
+   "name": "一",
+   "bind_key": "27dcb6e6f072c1401a54d3d43f5b5ed0a47adf1d7385aa9d3a454360ee7fb40a",
+   "bind_id": "7657984d406aca0206a45459a4e37ea4",
+   "n_app": "8ec40dc0002107ac18e958360d2deeb4",
+   "n_clip": "2438c074c6d4c76592c4ebb70503ed59",
+   "app_mac": "6602655936381fa447bb57098440f9a478a0fea71412b994f35a3b2ac3160004",
+   "clip_mac": "a12423e00ed3f27dd2648be15af578f398ea8e0d26d28bafbba1360abb6b4dd7",
+   "hello": {
+    "op": "hello",
+    "n_app": "8ec40dc0002107ac18e958360d2deeb4",
+    "proto": 1,
+    "app_ver": "1.0.0",
+    "platform": "ios"
+   },
+   "hello_rsp": {
+    "ok": true,
+    "data": {
+     "n_clip": "2438c074c6d4c76592c4ebb70503ed59",
+     "device_id": "PSN-4E1A-07C2",
+     "proto": 1,
+     "fw": "0.1.0",
+     "st": "bound"
+    }
+   },
+   "auth": {
+    "op": "auth",
+    "mac": "6602655936381fa447bb57098440f9a478a0fea71412b994f35a3b2ac3160004"
+   },
+   "wrong_app_mac": [
+    {
+     "why": "两个随机数的顺序写反",
+     "mac": "06ff1002948415174661dd97c46997efd49cc6ddb10dacf2e6c62b6c0417939f"
+    },
+    {
+     "why": "把背夹的那份弹回来",
+     "mac": "a12423e00ed3f27dd2648be15af578f398ea8e0d26d28bafbba1360abb6b4dd7"
+    },
+    {
+     "why": "换了绑定编号",
+     "mac": "a665f8fe73be5ada7e63a420b2a224591ae5ed8885cc57381c7e32d2a04d41d1"
+    },
+    {
+     "why": "换了密钥",
+     "mac": "f83adc72226eb3fb58809aa81db86aa79b714c5fb30c785b82b599acee69d161"
+    }
+   ]
+  },
+  {
+   "name": "二",
+   "bind_key": "b30f821687a46797ba220e172fda00716e82b8719664975fb508417144d9e1ec",
+   "bind_id": "93be5cc506174f97129c53a10eb51ac6",
+   "n_app": "f865841e072ded59de07d5e7452ce8c0",
+   "n_clip": "2045ba2da7e2483f4ee826fd5081a629",
+   "app_mac": "2eeec48cb25b397f83b6bbb4a9b718adb90bfbbd214f00e9eef51b94e69827a7",
+   "clip_mac": "14775dcc9f6a94ee6a95dfa6389a45e39da0edeb68a6fcad057092acea1322db",
+   "hello": {
+    "op": "hello",
+    "n_app": "f865841e072ded59de07d5e7452ce8c0",
+    "proto": 1,
+    "app_ver": "1.0.0",
+    "platform": "ios"
+   },
+   "hello_rsp": {
+    "ok": true,
+    "data": {
+     "n_clip": "2045ba2da7e2483f4ee826fd5081a629",
+     "device_id": "PSN-4E1A-07C2",
+     "proto": 1,
+     "fw": "0.1.0",
+     "st": "bound"
+    }
+   },
+   "auth": {
+    "op": "auth",
+    "mac": "2eeec48cb25b397f83b6bbb4a9b718adb90bfbbd214f00e9eef51b94e69827a7"
+   },
+   "wrong_app_mac": [
+    {
+     "why": "两个随机数的顺序写反",
+     "mac": "3c60e1a0181f5a1eb4575fd9953b87433aba38673eeb6c7854cfc26d3ccf435c"
+    },
+    {
+     "why": "把背夹的那份弹回来",
+     "mac": "14775dcc9f6a94ee6a95dfa6389a45e39da0edeb68a6fcad057092acea1322db"
+    },
+    {
+     "why": "换了绑定编号",
+     "mac": "7873592941efe92c674857e568ed4272638533708814de87c69535fe4de35fcf"
+    },
+    {
+     "why": "换了密钥",
+     "mac": "0cedbbfacc092b90bb3fee33fd21a7bebf2ab3603914f92b88f33d695812566e"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "转给 AI 一直没接通：15 秒后说没转成，记到待办",
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13500005555"},
+      {"ev": "fail", "op": "handoff", "silent": true},
+      {"ev": "wait", "ms": 6100},
+      {"want": {"phase": "handoff", "phone": ["handoff"]}},
+      {"ev": "key", "cmd": "reject"},
+      {"want": {"cmd": "reject:busy"}},
+      {"ev": "wait", "ms": 15000},
+      {"want": {"phase": "ended", "tip": "handoff_failed"}}
+    ],
+    "end": {"outcome": "没转成", "reason": "lost", "todos": ["callback! 回电 13500005555"]}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13500006666"},
+      {"ev": "fail", "op": "handoff", "err": "no_route"},
+      {"ev": "wait", "ms": 1000},
+      {"ev": "key", "cmd": "handoff"},
+      {"ev": "wait", "ms": 1000},
+      {"want": {"phase": "ended", "tip": "handoff_failed", "cmd": "handoff:no_route"}}
+    ],
+    "end": {"outcome": "没转成", "todos": ["callback! 回电 13500006666"]}
+  }]
+}

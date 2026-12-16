@@ -1,0 +1,8 @@
+// 产物文件名。界面上显示的名字在 Info.plist 的 CFBundleName。
+PRODUCT_NAME = pisen_next
+
+// 开发版和正式版能同时装在一台机器上。
+PN_ID_SUFFIX =
+PN_ID_SUFFIX[config=Debug] = .dev
+PN_ID_SUFFIX[config=Profile] = .dev
+PRODUCT_BUNDLE_IDENTIFIER = com.pisen.next$(PN_ID_SUFFIX)

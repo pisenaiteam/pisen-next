@@ -1,0 +1,26 @@
+{
+  "name": "好友人设：用他的称呼和口头禅，本人插一句，AI 接着收尾",
+  "book": [
+    {"op": "persona_put", "persona": {"name": "老张", "match": {"numbers": ["13800001234"]}, "relation": "friend", "base": "friend", "call_them": "张胖", "tone": "随意，爱开玩笑，一次一两句", "phrases": ["哈哈行", "得嘞"], "examples": ["哈哈行，晚上七点体育馆见。"], "learned": ["叫他老张"], "greeting": "喂，{caller}？"}}
+  ],
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13800001234", "settings": {"polish": true}},
+      {"ev": "wait", "ms": 13600},
+      {"want": {"say": "喂，张胖？"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "哈哈是我，老张。你家那位呢？晚上打球去不去？", "ai": {"say": "哦张胖啊，他这会儿不方便接。晚上打球的事我记下了，您几点、在哪打？", "intent": "亲友", "conf": 0.9, "who": "老张", "what": "约晚上打球"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": "张胖", "no_say": "先生"}},
+      {"ev": "owner_say", "text": "哈哈行 七点见 胖子别迟到", "rewrite": "哈哈行，七点见，张胖别迟到啊。"},
+      {"ev": "wait_ai"},
+      {"want": {"owner_said": "哈哈行 七点见 胖子别迟到"}},
+      {"ev": "hear", "text": "七点体育馆，老地方。", "ai": {"say": "得嘞，七点体育馆老地方，我会把打球的事转告他。", "do": "continue", "intent": "亲友", "conf": 0.95, "who": "老张", "what": "七点体育馆打球"}},
+      {"ev": "wait", "ms": 24000},
+      {"want": {"say": ["得嘞", "七点体育馆老地方"]}},
+      {"ev": "remote_hangup"}
+    ],
+    "extract": {"summary": ["老张约晚上七点体育馆打球"], "todos": [{"type": "do", "title": "晚上七点体育馆打球", "due": "2026-12-16T19:00"}], "persona": {"call_them": "张胖", "phrases": ["哈哈行"], "tone": "熟络打趣"}},
+    "end": {"outcome": "对方挂断", "name": "老张", "todos": ["do 晚上七点体育馆打球 @12-16 19:00"], "learned": true}
+  }]
+}

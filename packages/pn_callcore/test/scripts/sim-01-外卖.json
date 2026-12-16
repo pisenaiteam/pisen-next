@@ -1,0 +1,17 @@
+{
+  "name": "外卖：陌生号码响 6 秒交给 AI，照常备指令答完就挂",
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13912345678"},
+      {"want": {"phase": "ringing", "tier": "stranger", "handoff_in": 6000}},
+      {"at": 5900, "want": {"phase": "ringing", "phone": []}},
+      {"at": 7600, "want": {"phase": "ai", "by": "ai", "phone": ["handoff"], "kinds": ["greeting"]}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "喂，美团外卖，到你们楼下了，放哪儿？", "ai": {"say": "好嘞，放门口就行，不用敲门。辛苦了，再见。", "do": "end", "intent": "快递外卖", "conf": 0.95, "who": "美团外卖", "what": "问外卖放哪儿"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["放门口", "再见"], "label": "外卖 · 不急", "phone": ["hangup"]}}
+    ],
+    "extract": {"summary": ["美团外卖到楼下，已让放门口"], "todos": [{"type": "inform", "title": "外卖放在门口了"}]},
+    "end": {"outcome": "AI 挂断", "reason": "local", "name": "美团外卖", "intent": "快递外卖", "lines": "放门口", "todos": ["inform 外卖放在门口了"], "turns": 1}
+  }]
+}

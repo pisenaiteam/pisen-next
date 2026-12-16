@@ -1,0 +1,18 @@
+{
+  "name": "手上有一通时又来一通：只提醒，不倒数、不抢接",
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13500008888", "busy_call": true},
+      {"want": {"phase": "ringing", "label": "又来一通", "handoff_in": null}},
+      {"ev": "wait", "ms": 30000},
+      {"ev": "key", "cmd": "handoff"},
+      {"want": {"phase": "ringing", "phone": [], "cmd": "handoff:not_supported"}},
+      {"ev": "info", "busy_call": false},
+      {"want": {"handoff_in": 1000}},
+      {"ev": "key", "cmd": "dismiss"},
+      {"want": {"handoff_in": null}},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "未接通", "todos": ["callback! 回电 13500008888"]}
+  }]
+}

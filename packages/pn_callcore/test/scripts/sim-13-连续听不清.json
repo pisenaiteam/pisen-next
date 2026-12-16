@@ -1,0 +1,23 @@
+{
+  "name": "连着听不清：换着说法请对方再说，还不行就收尾，留一条回电",
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13500007777"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": ""},
+      {"ev": "wait", "ms": 1000},
+      {"want": {"kinds": ["greeting"]}},
+      {"ev": "hear", "text": " "},
+      {"ev": "wait_ai"},
+      {"want": {"kinds": ["reply"], "no_say": "再见"}},
+      {"ev": "hear", "text": "。"},
+      {"ev": "wait_ai"},
+      {"want": {"kinds": ["reply"], "no_say": "再见"}},
+      {"ev": "hear", "text": ""},
+      {"ev": "wait_ai"},
+      {"want": {"kinds": ["bye"], "say": ["记下", "再见"]}}
+    ],
+    "end": {"outcome": "AI 挂断", "lines": "没听清", "todos": ["callback 回电 13500007777"], "turns": 0}
+  }]
+}

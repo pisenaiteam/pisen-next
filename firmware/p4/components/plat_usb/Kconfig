@@ -1,0 +1,21 @@
+menu "PISEN Next：USB"
+    config PLAT_USB_NEEDS
+        bool
+        default y
+        select TINYUSB_CDC_ENABLED
+        select TINYUSB_MSC_ENABLED
+
+    config PLAT_USB_VID
+        hex "厂商号"
+        default 0x303A
+        help
+            默认是乐鑫的，只能在开发时用。量产要换成自己的，或者向乐鑫申请一个产品号。
+
+    config PLAT_USB_PID
+        hex "产品号"
+        default 0x4002
+        help
+            默认值是 esp_tinyusb 给「两个串口 + 大容量存储」排的号（usb_descriptors.c 的 USB_TUSB_PID）。
+            接口的组合变了，产品号一定要跟着变：Windows 按它记驱动。
+            改了以后 tools/pn_usb.py 开头的 USB_IDS 也要加上。
+endmenu

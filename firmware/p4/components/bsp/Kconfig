@@ -1,0 +1,26 @@
+menu "PISEN 板级驱动"
+
+    config BSP_NO_GATE
+        bool "不做开机长按判定"
+        default n
+        help
+            点亮和测试工程用。正式固件不开：误碰一下左键就会开机，装在包里会一直耗电。
+            正式固件里，没写过出厂标志（NVS 命名空间 pn_fac 的 shipped）的板子本来就不判。
+
+    config BSP_MOTOR_DUTY_PCT
+        int "马达占空比（%）"
+        range 76 97
+        default 97
+        help
+            上限 97：主轨偏高时再大就超过马达的 3.3 V（旧规则 FW-MOTOR-PWM）。
+            下限 76：再小，平均电压低于 2.3 V 的起动电压，可能不转（调研 08 §3.13，计算值）。
+
+    config BSP_HOT_C
+        int "片内温度到多少度报过热（℃）"
+        range 60 110
+        default 85
+        help
+            整机的过热门限没查到。85 是 ESP32-P4 数据手册的环境温度上限：芯片里都到了这个数，机内一定不正常。
+            样机上量过电池附近的温度以后再定。
+
+endmenu

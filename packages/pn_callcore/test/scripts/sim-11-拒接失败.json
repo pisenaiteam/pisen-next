@@ -1,0 +1,19 @@
+{
+  "name": "拒接没成功：说一声，不重试，也不再自动交给 AI",
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "backend": "ancs", "ends": false, "number": "13500004444"},
+      {"ev": "fail", "op": "reject", "err": "0xA2"},
+      {"ev": "wait", "ms": 2000},
+      {"ev": "key", "cmd": "reject"},
+      {"ev": "wait", "ms": 1000},
+      {"want": {"phase": "ringing", "phone": ["reject"], "tip": "op_failed", "cmd": "reject:0xA2", "handoff_in": null}},
+      {"ev": "wait", "ms": 20000},
+      {"want": {"phase": "ringing", "phone": [], "tip": []}},
+      {"ev": "key", "cmd": "reject"},
+      {"ev": "wait", "ms": 1000},
+      {"want": {"phase": "ended", "phone": ["reject"], "tip": "rejected", "cmd": "reject:ok"}}
+    ],
+    "end": {"outcome": "已拒接", "reason": "rejected", "todos": ["callback! 回电 13500004444"]}
+  }]
+}

@@ -1,0 +1,20 @@
+# P4 分区表：XT25F128F 16 MB（调研 08 §3.10）。在调研 07 §11.2 的底子上改了三处：
+#   1. storage 从 512 KB 加到 1.625 MB。docs/07 §5 要在这里存最多 3 条断线时说的话，每条 60 秒，24 kbps 就是 540 KB，
+#      原来的大小连这一样都装不下；另外还有死机转储的副本（最大 256 KB）、待办、日程、记录的索引和正文。
+#   2. 应用槽从 5 MB 减到 4.5 MB 来腾地方。所有组件全链进去、还没有业务代码时是 3.12 MB（调研 07 §1）。
+#   3. selftest 从 128 KB 减到一个扇区，只给自检项 flash.rw 擦写用；自检结果是普通文件，放 storage。
+#      nvs 把 ota_0 前面空着的地方用上，从 24 KB 加到 48 KB。
+# 表放 0x10000（引导程序从 0x2000 起，给它留 56 KB）；应用和 assets 按 64 KB 对齐。P4 没有射频，不要 phy_init。
+# 出货以后就不能再改，第一台对外样机之前要定死。
+# Name,     Type, SubType,  Offset,    Size
+nvs,        data, nvs,      0x11000,   0xC000
+selftest,   data, 0x41,     0x1D000,   0x1000
+otadata,    data, ota,      0x1E000,   0x2000
+ota_0,      app,  ota_0,    0x20000,   0x480000
+ota_1,      app,  ota_1,    0x4A0000,  0x480000
+# C6 的升级包先整包存在这里，验过再转发（C6 每槽 0x1E0000）
+c6img,      data, 0x40,     0x920000,  0x200000
+coredump,   data, coredump, 0xB20000,  0x40000
+# 字库和图片，内存映射只读。国标 6763 字常规体 1.48 MB + 一级字粗体 0.8 MB（调研 07 §5.4）
+assets,     data, 0x42,     0xB60000,  0x300000
+storage,    data, littlefs, 0xE60000,  0x1A0000

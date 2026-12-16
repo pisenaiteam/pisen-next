@@ -1,0 +1,11 @@
+# 线路：收发帧、会话、请求和推送、局域网直连。假手机在 fake/fake_phone.c，别的目录要用就照这里的写法把它加进 SRCS。
+set(PHONE ${CMAKE_SOURCE_DIR}/fake/fake_phone.c)
+pn_core_test(link_fixtures SRCS test_fixtures.c MODS link)
+pn_core_test(link_messages SRCS test_messages.c)
+pn_core_test(link_phone    SRCS test_phone.c ${PHONE} MODS link bind)
+pn_core_test(link_conn     SRCS test_conn.c ${PHONE} MODS link)
+pn_core_test(link_session  SRCS test_session.c ${PHONE} MODS link)
+pn_core_test(link_rpc      SRCS test_rpc.c ${PHONE} MODS link)
+pn_core_test(link_outbox   SRCS test_outbox.c ${PHONE} MODS link)
+pn_core_test(link_lan      SRCS test_lan.c ${PHONE} MODS link)
+pn_core_test(link_softpair SRCS test_softpair.c ${PHONE} MODS link)

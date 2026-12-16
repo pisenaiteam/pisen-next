@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  苹果要求随包带的隐私清单，只管我们自己的代码：
+  用户设置、文件时间、开机时长、剩余空间这几类要申报理由的接口，App 的原生代码都没用；Flutter 引擎用到的由它自己的清单申报。
+  「收集的数据」现在是空的：没登录我们的云端时，什么都不会发给我们（docs/12 第 4 节）。
+  以后接了云端账号，要在这里和 App Store Connect 的隐私问卷里一起补上手机号等，照 assets/legal/collected.md 填。
+-->
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array/>
+</dict>
+</plist>

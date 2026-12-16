@@ -1,0 +1,5 @@
+dependencies:
+  # 换版本时，host_tests/c6flash/esp-serial-flasher 也要换成同一版，宿主测试会拦
+  espressif/esp-serial-flasher:
+    version: "2.1.0"
+    require: private

@@ -1,0 +1,16 @@
+name: pn_services
+description: PISEN Next 外部服务：语音、大模型、钉钉、地图、打车、机票。纯 Dart，不依赖 Flutter，App 和云端共用。
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  # 用它的 Ogg Opus 封装拆封和 SHA-256（授权流程的 PKCE），不重复写一份。
+  pn_protocol:
+    path: ../pn_protocol
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0

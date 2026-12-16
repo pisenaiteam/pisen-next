@@ -1,0 +1,10 @@
+name: pn_e2e
+publish_to: none
+environment:
+  sdk: ^3.10.0
+dev_dependencies:
+  pn_brain:
+    path: ../pn_brain
+  pn_protocol:
+    path: ../pn_protocol
+  test: ^1.26.0

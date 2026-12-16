@@ -1,0 +1,6257 @@
+{
+ "meta": {
+  "version": "V3 主板（2026-12-10 网表）",
+  "generated": "2026-12-16",
+  "generator": "notes/tmp/hw08/gen_v3_pins.py",
+  "source": "~/嵌入式ai开发文件夹/PISEN-Next主板-4层重构/V3/02-原理图/网表/主板网表V3.json",
+  "source_sha256": "c6326ee37d2331e7edad4d4d907c1d0980b1664dd10f88e91d890f3de34085ea",
+  "old_header": "~/esp/pisen-next-ref/fw-merge16/fw/p4/components/bsp_pins/include/bsp_pins_p4.h",
+  "old_c6_header": "~/esp/pisen-next-ref/fw-merge16/fw/c6/main/bsp_pins_c6.h",
+  "schema": "p4.gpios[] 和 c6.pins[] 是旧 pinmap.json 的超集：kind/dir/sleep 沿用旧枚举；net=网表原名，fw_name=固件宏名（去掉 _P4 后缀），line_alias 给旧 gen_pins.py 用",
+  "enums": {
+   "dir": [
+    "none",
+    "in",
+    "out",
+    "io",
+    "od_out",
+    "ain"
+   ],
+   "sleep": [
+    "none",
+    "wake_low",
+    "wake_high",
+    "hp_hiz_safe",
+    "off_out",
+    "od_hold",
+    "sd_hold",
+    "tp_off"
+   ],
+   "kind": [
+    "use",
+    "spare",
+    "testpad",
+    "power",
+    "rf",
+    "xtal",
+    "strap"
+   ]
+  },
+  "spare_p4": [
+   3,
+   4,
+   5,
+   18,
+   19,
+   46
+  ],
+  "spare_c6_pkg": [
+   10,
+   11,
+   12,
+   13,
+   16,
+   17,
+   18,
+   19
+  ],
+  "rule": "所有列在 no_gpio_reset_pin 的脚都不许调用 gpio_reset_pin()：IDF 6.1 的实现会打开内部 45 kΩ 上拉（components/esp_driver_gpio/src/gpio.c L496–515）"
+ },
+ "line_alias": {
+  "KEY_L_N_P4": "KEY_L_N",
+  "KEY_R_N_P4": "KEY_R_N",
+  "MOTOR_EN_P4": "MOTOR_EN",
+  "C6_U0RXD_P4": "C6_U0RXD",
+  "AMP_SD_P4": "AMP_SD",
+  "PDM_CLK_P4": "PDM_CLK",
+  "SD_PWR_EN_N_P4": "SD_PWR_EN_N",
+  "SDIO_CLK_P4": "SDIO_CLK",
+  "SDIO_CMD_P4": "SDIO_CMD",
+  "SDIO_D0_P4": "SDIO_D0",
+  "SDIO_D1_P4": "SDIO_D1",
+  "SDIO_D2_P4": "SDIO_D2",
+  "SDIO_D3_P4": "SDIO_D3",
+  "C6_BOOT_WAKE_P4": "C6_BOOT_WAKE",
+  "SD_D0_P4": "SD_D0",
+  "SD_D1_P4": "SD_D1",
+  "SD_D2_P4": "SD_D2",
+  "SD_D3_P4": "SD_D3",
+  "SD_CLK_P4": "SD_CLK",
+  "SD_CMD_P4": "SD_CMD",
+  "I2S_DOUT_P4": "I2S_DOUT",
+  "I2S_BCLK_P4": "I2S_BCLK",
+  "I2S_WS_P4": "I2S_WS",
+  "C6_U0TXD_C6": "C6_U0TXD"
+ },
+ "p4": {
+  "gpios": [
+   {
+    "gpio": 0,
+    "pkg_pin": 104,
+    "kind": "use",
+    "net": "KEY_L_N_P4",
+    "fw_name": "KEY_L_N",
+    "use": "正面左键 SW1（兼电源键）读入",
+    "dir": "in",
+    "active": "低=按下",
+    "sleep": "wake_low",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R601",
+      "value": "470 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "KEY_L_N",
+      "effective": true
+     },
+     {
+      "ref": "R317",
+      "value": "150 kΩ",
+      "kind": "上拉",
+      "to": "SYS",
+      "on_net": "PWR_SW",
+      "effective": false,
+      "note": "隔着二极管（本脚在阳极一侧），拉不到本脚"
+     }
+    ],
+    "series": [
+     {
+      "ref": "R627",
+      "value": "1 kΩ",
+      "frm": "KEY_L_N_P4",
+      "to": "KEY_L_N"
+     },
+     {
+      "ref": "D3",
+      "value": "BAS316,115",
+      "frm": "KEY_L_N",
+      "to": "PWR_SW",
+      "note": "本侧是 Anode 脚"
+     },
+     {
+      "ref": "R319",
+      "value": "1 kΩ",
+      "frm": "PWR_SW",
+      "to": "PWR_PB"
+     }
+    ],
+    "caps": [
+     {
+      "ref": "C317",
+      "value": "100 nF",
+      "to": "PWR_G1",
+      "on_net": "PWR_SW"
+     }
+    ],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "SW1.1(1) SKRRACE010",
+     "SW1.3(3) SKRRACE010",
+     "D4.K(Cathode) PESD5V0S1UL,315 另一端接 GND",
+     "U6.3(PB1) TPS3422EGDRYR"
+    ],
+    "reset_requirement": "无特别要求；R601 470 kΩ 上拉保证松开为高",
+    "early_init": "冷启动（ESP_RST_POWERON）第一件事就读它，做开机长按判定（手势可配：最新原型是左右两键一起 2 s，硬件文档是左键 2.2 s，见 08 报告 3.1 和待决 4）；其它复位原因跳过",
+    "runtime": "≤5 ms 采样，连续 ≥20 ms 一致才算一次",
+    "power_down": "EXT1 低电平唤醒；唤醒后先确认低 ≥20 ms",
+    "warn": "按下时低电平是 D3 的正向压降 0.45–0.6 V，门限 0.81 V，余量小：不要开内部 45 kΩ 上拉",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "电源键低电平余量变小",
+    "download_mode_note": "",
+    "note": "正面左键 SW1（兼电源键）读入；按下时低电平是 D3 的正向压降 0.45–0.6 V，门限 0.81 V，余量小：不要开内部 45 kΩ 上拉",
+    "old": {
+     "macro": "BSP_P4_KEY_L_N",
+     "net": "KEY_L_N",
+     "dir": "in",
+     "sleep": "wake_low",
+     "wake": "low",
+     "changed": true
+    }
+   },
+   {
+    "gpio": 1,
+    "pkg_pin": 1,
+    "kind": "use",
+    "net": "KEY_R_N_P4",
+    "fw_name": "KEY_R_N",
+    "use": "正面右键 SW2",
+    "dir": "in",
+    "active": "低=按下",
+    "sleep": "wake_low",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R602",
+      "value": "100 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "KEY_R_N",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R628",
+      "value": "1 kΩ",
+      "frm": "KEY_R_N_P4",
+      "to": "KEY_R_N"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "SW2.1(1) SKRRACE010",
+     "SW2.3(3) SKRRACE010",
+     "D5.K(Cathode) PESD5V0S1UL,315 另一端接 GND"
+    ],
+    "reset_requirement": "无",
+    "early_init": "配成输入；若开机手势取两键 2 s，和 GPIO0 一起参加开机长按判定",
+    "runtime": "同上消抖",
+    "power_down": "EXT1 低电平唤醒",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "正面右键 SW2",
+    "old": {
+     "macro": "BSP_P4_KEY_R_N",
+     "net": "KEY_R_N",
+     "dir": "in",
+     "sleep": "wake_low",
+     "wake": "low",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 2,
+    "pkg_pin": 2,
+    "kind": "use",
+    "net": "KEY_AI_N",
+    "fw_name": "KEY_AI_N",
+    "use": "侧边 AI 键 SW3（在机顶软排线上，J7.9）",
+    "dir": "in",
+    "active": "低=按下",
+    "sleep": "wake_low",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "IE, WPU（EFUSE_DIS_PAD_JTAG=0 时）",
+     "default_func": "MTCK（JTAG）",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R603",
+      "value": "100 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "KEY_AI_N",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R629",
+      "value": "0 Ω",
+      "frm": "KEY_AI_N",
+      "to": "BOOT_AI_K"
+     },
+     {
+      "ref": "D10",
+      "value": "RB521S-30",
+      "frm": "BOOT_AI_K",
+      "to": "BOOT_AI_A",
+      "note": "本侧是 Cathode 脚"
+     },
+     {
+      "ref": "R630",
+      "value": "1 kΩ",
+      "frm": "BOOT_AI_A",
+      "to": "BOOT_N"
+     }
+    ],
+    "caps": [],
+    "testpoints": [
+     {
+      "ref": "TP105",
+      "on_net": "BOOT_N"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [
+     "J7.9(CONTACT 9) FH34SRJ-16S-0.5SH(50)",
+     "U15.3(IO1) TPD2E2U06DRLR",
+     "U1.66(GPIO35) ESP32-P4NRW16X"
+    ],
+    "reset_requirement": "复位后默认是 JTAG 的 MTCK，带输入和内部上拉",
+    "early_init": "gpio_config 切成 GPIO 输入并关内部上拉（外部已有 R603 100 kΩ）",
+    "runtime": "同上消抖",
+    "power_down": "EXT1 低电平唤醒",
+    "warn": "按下时经 R629、D10、R630 同时把 BOOT_N（GPIO35）拉低：AI 键按住期间芯片若复位会进下载模式",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "侧边 AI 键 SW3（在机顶软排线上，J7.9）；按下时经 R629、D10、R630 同时把 BOOT_N（GPIO35）拉低：AI 键按住期间芯片若复位会进下载模式",
+    "old": {
+     "macro": "BSP_P4_KEY_AI_N",
+     "net": "KEY_AI_N",
+     "dir": "in",
+     "sleep": "wake_low",
+     "wake": "low",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 3,
+    "pkg_pin": 3,
+    "kind": "spare",
+    "net": "NC_P4_GPIO3",
+    "fw_name": "NC_P4_GPIO3",
+    "use": "空脚（旧板是 PWR_INT_N，V3 删掉）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "IE",
+     "default_func": "MTDI（JTAG）",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "复位后输入使能、悬空",
+    "early_init": "和其它空脚一起设输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "开关机电路设计.md L43 写「留一个测试点」，网表里这只脚没有任何连接，以网表为准",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "空脚（旧板是 PWR_INT_N，V3 删掉）；开关机电路设计.md L43 写「留一个测试点」，网表里这只脚没有任何连接，以网表为准",
+    "old": {
+     "macro": "BSP_P4_PWR_INT_N",
+     "net": "PWR_INT_N",
+     "dir": "in",
+     "sleep": "wake_low",
+     "wake": "low",
+     "changed": true
+    }
+   },
+   {
+    "gpio": 4,
+    "pkg_pin": 4,
+    "kind": "spare",
+    "net": "NC_P4_GPIO4",
+    "fw_name": "NC_P4_GPIO4",
+    "use": "空脚",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "IE",
+     "default_func": "MTMS（JTAG）",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "复位后输入使能、悬空（JTAG MTMS）",
+    "early_init": "设输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "空脚",
+    "old": {
+     "macro": "BSP_P4_NC_P4_GPIO4",
+     "net": "NC_P4_GPIO4",
+     "dir": "none",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 5,
+    "pkg_pin": 5,
+    "kind": "spare",
+    "net": "NC_P4_GPIO5",
+    "fw_name": "NC_P4_GPIO5",
+    "use": "空脚",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "MTDO（JTAG）",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "默认功能 JTAG MTDO",
+    "early_init": "设输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "空脚",
+    "old": {
+     "macro": "BSP_P4_NC_P4_GPIO5",
+     "net": "NC_P4_GPIO5",
+     "dir": "none",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 6,
+    "pkg_pin": 6,
+    "kind": "use",
+    "net": "ELV_CTRL",
+    "fw_name": "ELV_CTRL",
+    "use": "屏电源 U8（TPS65632）CTRL：使能 ELVDD/ELVSS，并用上升沿个数设 ELVSS",
+    "dir": "out",
+    "active": "高=开；沿数编程",
+    "sleep": "off_out",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U8.9(CTRL) TPS65632RTER"
+    ],
+    "reset_requirement": "必须低；高阻时由 U8 内部下拉（150–860 kΩ）保证",
+    "early_init": "gpio_set_level(0) 后配成输出",
+    "runtime": "RMT 发 27 个脉冲后一直保持高",
+    "power_down": "低 ≥200 µs 关断，然后一直保持低",
+    "warn": "内部上拉足以把它抬到 2.5–3.1 V：误开上拉=打开屏高压，且 ELVSS 停在默认 −4.0 V",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "CTRL 抬到 2.5–3.1 V，ELVDD/ELVSS 打开",
+    "download_mode_note": "P4 一进 ROM 下载模式就把它切到 SPI2 HOLD 功能并开内部上拉（反汇编 ROM 得出，没上板，见 08 报告 3.20）：U8 的 CTRL 被抬到 2.5–3.1 V，ELVDD/ELVSS 打开，ELVSS 停在默认 −4.0 V。首次烧录别接屏",
+    "note": "屏电源 U8（TPS65632）CTRL：使能 ELVDD/ELVSS，并用上升沿个数设 ELVSS；内部上拉足以把它抬到 2.5–3.1 V：误开上拉=打开屏高压，且 ELVSS 停在默认 −4.0 V",
+    "old": {
+     "macro": "BSP_P4_SGM_CTRL",
+     "net": "SGM_CTRL",
+     "dir": "io",
+     "sleep": "none",
+     "wake": "none",
+     "changed": true
+    }
+   },
+   {
+    "gpio": 7,
+    "pkg_pin": 7,
+    "kind": "use",
+    "net": "C6_WAKE_HOST",
+    "fw_name": "C6_WAKE_HOST",
+    "use": "C6 叫醒 P4",
+    "dir": "in",
+    "active": "高=有事",
+    "sleep": "wake_high",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R607",
+      "value": "100 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "C6_WAKE_HOST",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U20.8(GPIO2) ESP32-C6FH4"
+    ],
+    "reset_requirement": "R607 100 kΩ 下拉保证低",
+    "early_init": "配成输入，不开上下拉",
+    "runtime": "边沿中断；醒来后问 C6 原因",
+    "power_down": "EXT1 高电平唤醒",
+    "warn": "不要开内部上拉（会被抬到约 2.2 V）",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "抬到约 2.2 V，误判 C6 唤醒",
+    "download_mode_note": "P4 一进 ROM 下载模式就把它切到 SPI2 CS 功能并开内部上拉（反汇编 ROM 得出，没上板，见 08 报告 3.20）：板上 100 kΩ 下拉时约 2.2 V，没有不良后果",
+    "note": "C6 叫醒 P4；不要开内部上拉（会被抬到约 2.2 V）",
+    "old": {
+     "macro": "BSP_P4_C6_WAKE_HOST",
+     "net": "C6_WAKE_HOST",
+     "dir": "in",
+     "sleep": "wake_high",
+     "wake": "high",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 8,
+    "pkg_pin": 8,
+    "kind": "use",
+    "net": "PWR_KILL",
+    "fw_name": "PWR_KILL",
+    "use": "关机：拉高 → Q6 把自保持节点拉到地 → 主轨断",
+    "dir": "out",
+    "active": "高=关机（旧板是低=关机）",
+    "sleep": "off_out",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R308",
+      "value": "470 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "PWR_KILL_G",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "D11",
+      "value": "BAS316,115",
+      "frm": "PWR_KILL",
+      "to": "PWR_KILL_G",
+      "note": "本侧是 Anode 脚"
+     }
+    ],
+    "caps": [
+     {
+      "ref": "C319",
+      "value": "1 µF",
+      "to": "GND",
+      "on_net": "PWR_KILL_G"
+     }
+    ],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "Q6.G(G) DMN2300UFB4-7B"
+    ],
+    "reset_requirement": "复位后高阻，栅极由 R308 470 kΩ 拉低，不会误关机",
+    "early_init": "先 gpio_set_level(8,0) 再配输出；或保持输入、无上下拉",
+    "runtime": "一直低",
+    "power_down": "关机流程最后一步拉高并保持到掉电；深睡前保持低",
+    "warn": "严禁对它调 gpio_reset_pin()/开内部上拉：45 kΩ 上拉 8–20 ms 就能把 Q6 打开，整机关机。拉高后撤回没有用：C319 1 µF 只经 470 kΩ 放电，Q6 还会保持导通约 0.5–0.85 s",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "8–20 ms 内 Q6 导通，整机关机",
+    "download_mode_note": "P4 一进 ROM 下载模式就把它切到 SPI2 D 功能并开内部上拉（反汇编 ROM 得出，没上板，见 08 报告 3.20）：约 3.0 V，经 D11 打开 Q6，自保持被拉掉：按下左键后约 60–130 ms 整机自己断电，下载模式留不住。对策：PWR_KILL 对地加 3.3 kΩ；或烧录时用 22 kΩ（不要小于 10 kΩ）把 TP405 接到 TP301",
+    "note": "关机：拉高 → Q6 把自保持节点拉到地 → 主轨断；严禁对它调 gpio_reset_pin()/开内部上拉：45 kΩ 上拉 8–20 ms 就能把 Q6 打开，整机关机。拉高后撤回没有用：C319 1 µF 只经 470 kΩ 放电，Q6 还会保持导通约 0.5–0.85 s",
+    "old": {
+     "macro": "BSP_P4_PWR_KILL",
+     "net": "PWR_KILL",
+     "dir": "od_out",
+     "sleep": "od_hold",
+     "wake": "none",
+     "changed": true
+    }
+   },
+   {
+    "gpio": 9,
+    "pkg_pin": 10,
+    "kind": "use",
+    "net": "CHG_PGOOD_N",
+    "fw_name": "CHG_PGOOD_N",
+    "use": "有没有外部电（BQ24072 PGOOD，开漏）",
+    "dir": "in",
+    "active": "低=有外部电",
+    "sleep": "wake_low",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R606",
+      "value": "100 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "CHG_PGOOD_N",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U4.7(PGOOD) BQ24072RGTR"
+    ],
+    "reset_requirement": "R606 100 kΩ 上拉",
+    "early_init": "配成输入",
+    "runtime": "去抖 ≥5 ms；分不清 USB 还是背面触点",
+    "power_down": "EXT1 唤醒：按当前电平的反向设（插、拔都能醒）",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "P4 一进 ROM 下载模式就把它切到 SPI2 CK 功能并开内部上拉（反汇编 ROM 得出，没上板，见 08 报告 3.20）：板上本来就有 100 kΩ 上拉，没有影响",
+    "note": "有没有外部电（BQ24072 PGOOD，开漏）",
+    "old": {
+     "macro": "BSP_P4_CHG_PGOOD_N",
+     "net": "CHG_PGOOD_N",
+     "dir": "in",
+     "sleep": "wake_low",
+     "wake": "low",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 10,
+    "pkg_pin": 11,
+    "kind": "use",
+    "net": "MOTOR_EN_P4",
+    "fw_name": "MOTOR_EN",
+    "use": "马达低边管 Q2 栅极",
+    "dir": "out",
+    "active": "高=转",
+    "sleep": "off_out",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R1111",
+      "value": "100 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "MOTOR_EN",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R1110",
+      "value": "100 Ω",
+      "frm": "MOTOR_EN_P4",
+      "to": "MOTOR_EN"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "Q2.G(G) DMN2300UFB4-7B"
+    ],
+    "reset_requirement": "R1111 100 kΩ 下拉保证停",
+    "early_init": "设输出低",
+    "runtime": "LEDC PWM，占空 ≤97%",
+    "power_down": "输出低并保持",
+    "warn": "内部上拉会把栅极抬到约 2.2 V，马达会转",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "栅极约 2.2 V，马达转",
+    "download_mode_note": "P4 一进 ROM 下载模式就把它切到 SPI2 Q 功能并开内部上拉（反汇编 ROM 得出，没上板，见 08 报告 3.20）：Q2 栅极约 2.2 V，马达一直转",
+    "note": "马达低边管 Q2 栅极；内部上拉会把栅极抬到约 2.2 V，马达会转",
+    "old": {
+     "macro": "BSP_P4_MOTOR_EN",
+     "net": "MOTOR_EN",
+     "dir": "out",
+     "sleep": "off_out",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 11,
+    "pkg_pin": 12,
+    "kind": "use",
+    "net": "DISP_EN",
+    "fw_name": "DISP_EN",
+    "use": "屏 1.8 V（U9 TLV75518）使能：屏 VDDI 和触摸 IO 电源",
+    "dir": "out",
+    "active": "高=开",
+    "sleep": "off_out",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R609",
+      "value": "100 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "DISP_EN",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U9.4(EN) TLV75518PDRVR"
+    ],
+    "reset_requirement": "R609 100 kΩ 下拉保证关",
+    "early_init": "设输出低",
+    "runtime": "上电第 1 步拉高，下电最后一步拉低",
+    "power_down": "输出低并保持",
+    "warn": "内部上拉会把它抬到约 2.2 V，1.8 V 会误开",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "约 2.2 V，1.8 V 屏电源打开",
+    "download_mode_note": "P4 一进 ROM 下载模式就把它切到 SPI2 WP 功能并开内部上拉（反汇编 ROM 得出，没上板，见 08 报告 3.20）：约 2.2 V，屏 1.8 V 打开",
+    "note": "屏 1.8 V（U9 TLV75518）使能：屏 VDDI 和触摸 IO 电源；内部上拉会把它抬到约 2.2 V，1.8 V 会误开",
+    "old": {
+     "macro": "BSP_P4_DISP_EN",
+     "net": "DISP_EN",
+     "dir": "out",
+     "sleep": "off_out",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 12,
+    "pkg_pin": 13,
+    "kind": "use",
+    "net": "C6_U0RXD_P4",
+    "fw_name": "C6_U0RXD",
+    "use": "P4 发 → C6 串口收（烧 C6、收 C6 日志）",
+    "dir": "out",
+    "active": "空闲高",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R631",
+      "value": "1 kΩ",
+      "frm": "C6_U0RXD_P4",
+      "to": "C6_U0RXD"
+     }
+    ],
+    "caps": [],
+    "testpoints": [
+     {
+      "ref": "TP204",
+      "on_net": "C6_U0RXD"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [
+     "U20.22(U0RXD) ESP32-C6FH4"
+    ],
+    "reset_requirement": "高阻；C6 的 U0RXD 自带弱上拉，空闲为高",
+    "early_init": "不用时保持高阻",
+    "runtime": "UART1 TX",
+    "power_down": "高阻或输出高",
+    "warn": "网名以 C6 的脚命名：P4 侧是发送",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "P4 发 → C6 串口收（烧 C6、收 C6 日志）；网名以 C6 的脚命名：P4 侧是发送",
+    "old": {
+     "macro": "BSP_P4_C6_U0RXD",
+     "net": "C6_U0RXD",
+     "dir": "out",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 13,
+    "pkg_pin": 14,
+    "kind": "use",
+    "net": "C6_U0TXD",
+    "fw_name": "C6_U0TXD",
+    "use": "P4 收 ← C6 串口发",
+    "dir": "in",
+    "active": "空闲高",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "up",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R716",
+      "value": "499 Ω",
+      "frm": "C6_U0TXD",
+      "to": "C6_U0TXD_C6"
+     }
+    ],
+    "caps": [],
+    "testpoints": [
+     {
+      "ref": "TP203",
+      "on_net": "C6_U0TXD"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [
+     "U20.21(U0TXD) ESP32-C6FH4"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "开内部上拉（C6 复位时该线浮空）",
+    "runtime": "UART1 RX",
+    "power_down": "关上拉或保持输入",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "P4 收 ← C6 串口发",
+    "old": {
+     "macro": "BSP_P4_C6_U0TXD",
+     "net": "C6_U0TXD",
+     "dir": "in",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 14,
+    "pkg_pin": 15,
+    "kind": "use",
+    "net": "DISP_VCI_EN",
+    "fw_name": "DISP_VCI_EN",
+    "use": "屏 3.0 V（U22 TLV75530）使能：屏 VCI 和触摸 AVDD",
+    "dir": "out",
+    "active": "高=开",
+    "sleep": "off_out",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R406",
+      "value": "100 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "DISP_VCI_EN",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U22.4(EN) TLV75530PDRVR"
+    ],
+    "reset_requirement": "R406 100 kΩ 下拉保证关",
+    "early_init": "设输出低",
+    "runtime": "上电第 2 步拉高，下电时先于 1.8 V 拉低",
+    "power_down": "输出低并保持",
+    "warn": "同 GPIO11：不要开内部上拉",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "约 2.2 V，3.0 V 屏电源打开",
+    "download_mode_note": "",
+    "note": "屏 3.0 V（U22 TLV75530）使能：屏 VCI 和触摸 AVDD；同 GPIO11：不要开内部上拉",
+    "old": {
+     "macro": "BSP_P4_DISP_VCI_EN",
+     "net": "DISP_VCI_EN",
+     "dir": "out",
+     "sleep": "off_out",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 15,
+    "pkg_pin": 16,
+    "kind": "use",
+    "net": "C6_CHIP_PU",
+    "fw_name": "C6_CHIP_PU",
+    "use": "C6 复位",
+    "dir": "od_out",
+    "active": "低=复位",
+    "sleep": "od_hold",
+    "ds": {
+     "domain": "VDD_LP（GPIO0–3 可切 VDD_BAT）",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R702",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "C6_CHIP_PU",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [
+     {
+      "ref": "C712",
+      "value": "1 µF",
+      "to": "GND",
+      "on_net": "C6_CHIP_PU"
+     }
+    ],
+    "testpoints": [
+     {
+      "ref": "TP207",
+      "on_net": "C6_CHIP_PU"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [
+     "U20.4(CHIP_PU) ESP32-C6FH4"
+    ],
+    "reset_requirement": "高阻；R702 10 kΩ 上拉，C6 随主轨自己起来",
+    "early_init": "保持高阻（不打断 C6）",
+    "runtime": "拉低 ≥1 ms 再放；自写链路用开漏，ESP-Hosted 是推挽",
+    "power_down": "高阻（深睡时 C6 必须活着）",
+    "warn": "C712 1 µF：开漏释放后要 3–15 ms 才过复位门限",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "C6 复位；C712 1 µF：开漏释放后要 3–15 ms 才过复位门限",
+    "old": {
+     "macro": "BSP_P4_C6_CHIP_PU",
+     "net": "C6_CHIP_PU",
+     "dir": "od_out",
+     "sleep": "od_hold",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 16,
+    "pkg_pin": 17,
+    "kind": "use",
+    "net": "BAT_ADC",
+    "fw_name": "BAT_ADC",
+    "use": "电池电压（×3 分压）",
+    "dir": "ain",
+    "active": "模拟",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_0",
+     "rail": "1V8_AON",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R218",
+      "value": "2000 kΩ",
+      "kind": "上拉",
+      "to": "VBAT",
+      "on_net": "BAT_ADC",
+      "effective": true
+     },
+     {
+      "ref": "R219",
+      "value": "1000 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "BAT_ADC",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [
+     {
+      "ref": "C211",
+      "value": "100 nF",
+      "to": "GND",
+      "on_net": "BAT_ADC"
+     }
+    ],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "无",
+    "early_init": "早期就读（屏、Wi-Fi、SD 之前）",
+    "runtime": "ADC1 通道 0，ATTEN2（0–1.9 V），1.8 V 域",
+    "power_down": "不用处理",
+    "warn": "源阻抗 667 kΩ，靠 C211 100 nF；连续采样 ≤100 次/秒",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "电池电压（×3 分压）；源阻抗 667 kΩ，靠 C211 100 nF；连续采样 ≤100 次/秒",
+    "old": {
+     "macro": "BSP_P4_BAT_ADC",
+     "net": "BAT_ADC",
+     "dir": "ain",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 17,
+    "pkg_pin": 18,
+    "kind": "use",
+    "net": "LCD_RESX",
+    "fw_name": "LCD_RESX",
+    "use": "屏复位",
+    "dir": "out",
+    "active": "低=复位",
+    "sleep": "hp_hiz_safe",
+    "ds": {
+     "domain": "VDD_IO_0",
+     "rail": "1V8_AON",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R811",
+      "value": "100 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "LCD_RESX",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "J1.6(CONTACT 6) FH26W-39S-0.3SHW(60)"
+    ],
+    "reset_requirement": "R811 100 kΩ 下拉保证低（复位态）",
+    "early_init": "设输出低",
+    "runtime": "T1 ≥1 ms 后拉高；屏随即把 SCR_AVDD_EN 拉高",
+    "power_down": "屏关时输出低",
+    "warn": "屏 1.8 V 没开时不得出高（屏规 p28）",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "约 1.24 V，屏断电时往复位脚灌电流",
+    "download_mode_note": "",
+    "note": "屏复位；屏 1.8 V 没开时不得出高（屏规 p28）",
+    "old": {
+     "macro": "BSP_P4_LCD_RESX",
+     "net": "LCD_RESX",
+     "dir": "out",
+     "sleep": "hp_hiz_safe",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 18,
+    "pkg_pin": 19,
+    "kind": "spare",
+    "net": "NC_P4_GPIO18",
+    "fw_name": "NC_P4_GPIO18",
+    "use": "空脚",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_0",
+     "rail": "1V8_AON",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "悬空",
+    "early_init": "设输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "空脚",
+    "old": {
+     "macro": "BSP_P4_NC_P4_GPIO18",
+     "net": "NC_P4_GPIO18",
+     "dir": "none",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 19,
+    "pkg_pin": 20,
+    "kind": "spare",
+    "net": "NC_P4_GPIO19",
+    "fw_name": "NC_P4_GPIO19",
+    "use": "空脚",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_0",
+     "rail": "1V8_AON",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "悬空",
+    "early_init": "设输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "空脚",
+    "old": {
+     "macro": "BSP_P4_NC_P4_GPIO19",
+     "net": "NC_P4_GPIO19",
+     "dir": "none",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 20,
+    "pkg_pin": 22,
+    "kind": "use",
+    "net": "AMP_SD_P4",
+    "fw_name": "AMP_SD",
+    "use": "功放 U30 SD_MODE（关断 + 声道选择）",
+    "dir": "out",
+    "active": "高=工作（取左右平均），低=关断",
+    "sleep": "hp_hiz_safe",
+    "ds": {
+     "domain": "VDD_IO_0",
+     "rail": "1V8_AON",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R1004",
+      "value": "232 kΩ",
+      "frm": "AMP_SD_P4",
+      "to": "AMP_SD"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U30.4(SD_MODE) MAX98357AETE+T"
+    ],
+    "reset_requirement": "高阻；U30 内部 100 kΩ 下拉保证关断",
+    "early_init": "设输出低",
+    "runtime": "拉高后等 ≥7.5 ms 再送有效数据",
+    "power_down": "先把数据渐降到 0 再拉低；不用时必须低",
+    "warn": "1.8 V 域：经 232 kΩ 后 0.54 V，只会落在 (L+R)/2 档，选不了单声道",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "SD_MODE 约 0.48 V，功放打开",
+    "download_mode_note": "",
+    "note": "功放 U30 SD_MODE（关断 + 声道选择）；1.8 V 域：经 232 kΩ 后 0.54 V，只会落在 (L+R)/2 档，选不了单声道",
+    "old": {
+     "macro": "BSP_P4_AMP_SD",
+     "net": "AMP_SD",
+     "dir": "out",
+     "sleep": "hp_hiz_safe",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 21,
+    "pkg_pin": 23,
+    "kind": "use",
+    "net": "PDM_CLK_P4",
+    "fw_name": "PDM_CLK",
+    "use": "4 颗麦的公共时钟",
+    "dir": "out",
+    "active": "时钟",
+    "sleep": "hp_hiz_safe",
+    "ds": {
+     "domain": "VDD_IO_0",
+     "rail": "1V8_AON",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R620",
+      "value": "33 Ω",
+      "frm": "PDM_CLK_P4",
+      "to": "PDM_CLK_W"
+     },
+     {
+      "ref": "R626",
+      "value": "33 Ω",
+      "frm": "PDM_CLK_P4",
+      "to": "PDM_CLK_E"
+     }
+    ],
+    "caps": [
+     {
+      "ref": "C1014",
+      "value": "10 pF",
+      "to": "GND",
+      "on_net": "PDM_CLK_W"
+     },
+     {
+      "ref": "C1018",
+      "value": "10 pF",
+      "to": "GND",
+      "on_net": "PDM_CLK_W"
+     },
+     {
+      "ref": "C1016",
+      "value": "10 pF",
+      "to": "GND",
+      "on_net": "PDM_CLK_E"
+     },
+     {
+      "ref": "C1020",
+      "value": "10 pF",
+      "to": "GND",
+      "on_net": "PDM_CLK_E"
+     }
+    ],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "MK1.4(CLK) GTD3526BA-1N",
+     "MK3.4(CLK) GTD3526BA-1N",
+     "MK2.4(CLK) GTD3526BA-1N",
+     "MK4.4(CLK) GTD3526BA-1N"
+    ],
+    "reset_requirement": "高阻；没有时钟=麦克风待机",
+    "early_init": "保持高阻或输出低",
+    "runtime": "I2S0 PDM RX 时钟，1.3–4.8 MHz，16 kHz 时必须用 128 倍（2.048 MHz）",
+    "power_down": "停时钟后输出低",
+    "warn": "0.9–1.3 MHz 是麦克风的未定义区；IDF 默认 64 倍在 16 kHz 下正好是 1.024 MHz",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "4 颗麦的公共时钟；0.9–1.3 MHz 是麦克风的未定义区；IDF 默认 64 倍在 16 kHz 下正好是 1.024 MHz",
+    "old": {
+     "macro": "BSP_P4_PDM_CLK",
+     "net": "PDM_CLK",
+     "dir": "out",
+     "sleep": "hp_hiz_safe",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 22,
+    "pkg_pin": 24,
+    "kind": "use",
+    "net": "PDM_DATA0",
+    "fw_name": "PDM_DATA0",
+    "use": "机底两颗麦：MK1（L/R 接地）+ MK2（L/R 接 VDD）",
+    "dir": "in",
+    "active": "数据",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_0",
+     "rail": "1V8_AON",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R632",
+      "value": "100 Ω",
+      "frm": "PDM_DATA0",
+      "to": "MK1_DATA"
+     },
+     {
+      "ref": "R633",
+      "value": "100 Ω",
+      "frm": "PDM_DATA0",
+      "to": "MK2_DATA"
+     }
+    ],
+    "caps": [
+     {
+      "ref": "C1015",
+      "value": "22 pF",
+      "to": "GND",
+      "on_net": "PDM_DATA0"
+     },
+     {
+      "ref": "C1017",
+      "value": "22 pF",
+      "to": "GND",
+      "on_net": "PDM_DATA0"
+     }
+    ],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "MK1.1(DATA) GTD3526BA-1N",
+     "MK2.1(DATA) GTD3526BA-1N"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "I2S0 dins[0]",
+    "power_down": "不动",
+    "warn": "麦克风规格书 p7 注 2：数据线不许加上下拉，内部上下拉都要关",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "PDM 数据线不许有上拉",
+    "download_mode_note": "",
+    "note": "机底两颗麦：MK1（L/R 接地）+ MK2（L/R 接 VDD）；麦克风规格书 p7 注 2：数据线不许加上下拉，内部上下拉都要关",
+    "old": {
+     "macro": "BSP_P4_PDM_DATA0",
+     "net": "PDM_DATA0",
+     "dir": "in",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 23,
+    "pkg_pin": 25,
+    "kind": "use",
+    "net": "PDM_DATA1",
+    "fw_name": "PDM_DATA1",
+    "use": "侧面两颗麦：MK3（L/R 接地）+ MK4（L/R 接 VDD）",
+    "dir": "in",
+    "active": "数据",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_0",
+     "rail": "1V8_AON",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R634",
+      "value": "100 Ω",
+      "frm": "PDM_DATA1",
+      "to": "MK3_DATA"
+     },
+     {
+      "ref": "R635",
+      "value": "100 Ω",
+      "frm": "PDM_DATA1",
+      "to": "MK4_DATA"
+     }
+    ],
+    "caps": [
+     {
+      "ref": "C1019",
+      "value": "22 pF",
+      "to": "GND",
+      "on_net": "PDM_DATA1"
+     },
+     {
+      "ref": "C1021",
+      "value": "22 pF",
+      "to": "GND",
+      "on_net": "PDM_DATA1"
+     }
+    ],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "MK3.1(DATA) GTD3526BA-1N",
+     "MK4.1(DATA) GTD3526BA-1N"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "I2S0 dins[1]",
+    "power_down": "不动",
+    "warn": "同 GPIO22",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "PDM 数据线不许有上拉",
+    "download_mode_note": "",
+    "note": "侧面两颗麦：MK3（L/R 接地）+ MK4（L/R 接 VDD）；同 GPIO22",
+    "old": {
+     "macro": "BSP_P4_PDM_DATA1",
+     "net": "PDM_DATA1",
+     "dir": "in",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 24,
+    "pkg_pin": 52,
+    "kind": "use",
+    "net": "SD_PWR_EN_N_P4",
+    "fw_name": "SD_PWR_EN_N",
+    "use": "SD NAND 电源开关 Q4 栅极",
+    "dir": "out",
+    "active": "低=开",
+    "sleep": "hp_hiz_safe",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "USB 串口/JTAG D−",
+     "drive": "40 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R902",
+      "value": "1000 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SD_PWR_EN_N",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R901",
+      "value": "56 kΩ",
+      "frm": "SD_PWR_EN_N_P4",
+      "to": "SD_PWR_EN_N"
+     }
+    ],
+    "caps": [
+     {
+      "ref": "C901",
+      "value": "330 nF",
+      "to": "3V25",
+      "on_net": "SD_PWR_EN_N"
+     }
+    ],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "Q4.1(G) PMZ350UPEYL"
+    ],
+    "reset_requirement": "R902 1 MΩ 上拉保证关",
+    "early_init": "先关 USB 串口/JTAG 的脚功能，再设输出高",
+    "runtime": "拉低后等 ≥50 ms 再初始化卡",
+    "power_down": "必须主动输出高关断；断电 ≥100 ms 才许再上电",
+    "warn": "默认是 USB D−；深睡时变高阻，卡一定断电",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "SD NAND 电源开关 Q4 栅极；默认是 USB D−；深睡时变高阻，卡一定断电；固件启动早期必须先关掉 USB 串口/JTAG 的上拉和功能（FW-USJ-GPIO）",
+    "old": {
+     "macro": "BSP_P4_SD_PWR_EN_N",
+     "net": "SD_PWR_EN_N",
+     "dir": "out",
+     "sleep": "hp_hiz_safe",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 25,
+    "pkg_pin": 53,
+    "kind": "use",
+    "net": "NFC_SCL",
+    "fw_name": "NFC_SCL",
+    "use": "NFC I2C 时钟",
+    "dir": "out",
+    "active": "开漏",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "USB_PU",
+     "default_func": "USB 串口/JTAG D+",
+     "drive": "40 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R1106",
+      "value": "4.7 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "NFC_SCL",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U21.3(SCL) NT3H2111W0FHKH"
+    ],
+    "reset_requirement": "复位后 USB_PU",
+    "early_init": "先关 USB 串口/JTAG 的脚功能",
+    "runtime": "I2C 主机，≤400 kHz",
+    "power_down": "不动（U21 常供电）",
+    "warn": "默认是 USB D+",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "NFC I2C 时钟；默认是 USB D+；固件启动早期必须先关掉 USB 串口/JTAG 的上拉和功能（FW-USJ-GPIO）",
+    "old": {
+     "macro": "BSP_P4_NFC_SCL",
+     "net": "NFC_SCL",
+     "dir": "out",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 26,
+    "pkg_pin": 55,
+    "kind": "use",
+    "net": "NFC_SDA",
+    "fw_name": "NFC_SDA",
+    "use": "NFC I2C 数据",
+    "dir": "io",
+    "active": "开漏",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "全速 OTG PHY D−",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R1105",
+      "value": "4.7 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "NFC_SDA",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U21.5(SDA) NT3H2111W0FHKH"
+    ],
+    "reset_requirement": "默认全速 OTG PHY 脚",
+    "early_init": "经 gpio_config/i2c 驱动配置，不要只写寄存器",
+    "runtime": "I2C 主机",
+    "power_down": "不动",
+    "warn": "默认是 OTG D−",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "NFC I2C 数据；默认是 OTG D−",
+    "old": {
+     "macro": "BSP_P4_NFC_SDA",
+     "net": "NFC_SDA",
+     "dir": "io",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 27,
+    "pkg_pin": 56,
+    "kind": "use",
+    "net": "LED_R_N",
+    "fw_name": "LED_R_N",
+    "use": "右键灯 D8",
+    "dir": "out",
+    "active": "低=亮",
+    "sleep": "hp_hiz_safe",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "全速 OTG PHY D+",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R1102",
+      "value": "470 Ω",
+      "kind": "灯限流电阻（接 3V25）",
+      "to": "3V25",
+      "on_net": "LED_R_A",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "D8",
+      "value": "KT-0603R",
+      "frm": "LED_R_N",
+      "to": "LED_R_A",
+      "note": "本侧是 K（阴极 −） 脚"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "高阻=灭",
+    "early_init": "经 gpio_config 设输出高",
+    "runtime": "LEDC 可调光，约 2.9 mA",
+    "power_down": "高或高阻",
+    "warn": "默认是 OTG D+，必须经 gpio_config",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "右键灯 D8；默认是 OTG D+，必须经 gpio_config",
+    "old": {
+     "macro": "BSP_P4_LED_R_N",
+     "net": "LED_R_N",
+     "dir": "out",
+     "sleep": "hp_hiz_safe",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 28,
+    "pkg_pin": 57,
+    "kind": "use",
+    "net": "SDIO_CLK_P4",
+    "fw_name": "SDIO_CLK",
+    "use": "C6 SDIO 时钟",
+    "dir": "out",
+    "active": "时钟",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R720",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_CLK",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R610",
+      "value": "0 Ω",
+      "frm": "SDIO_CLK_P4",
+      "to": "SDIO_CLK"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [
+     "C601 22 pF（在 SDIO_CLK 上，不贴）"
+    ],
+    "peers": [
+     "U20.24(SDIO_CLK) ESP32-C6FH4"
+    ],
+    "reset_requirement": "高阻，R720 51 kΩ 上拉",
+    "early_init": "不动",
+    "runtime": "SDMMC 槽 1（GPIO 矩阵），≤40 MHz",
+    "power_down": "停在高或高阻，停低多耗约 64 µA",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "C6 SDIO 时钟",
+    "old": {
+     "macro": "BSP_P4_SDIO_CLK",
+     "net": "SDIO_CLK",
+     "dir": "out",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 29,
+    "pkg_pin": 58,
+    "kind": "use",
+    "net": "SDIO_CMD_P4",
+    "fw_name": "SDIO_CMD",
+    "use": "C6 SDIO 命令",
+    "dir": "io",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R708",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_CMD",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R611",
+      "value": "0 Ω",
+      "frm": "SDIO_CMD_P4",
+      "to": "SDIO_CMD"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U20.23(SDIO_CMD) ESP32-C6FH4"
+    ],
+    "reset_requirement": "高阻，51 kΩ 上拉",
+    "early_init": "不动",
+    "runtime": "槽 1",
+    "power_down": "高阻",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "C6 SDIO 命令",
+    "old": {
+     "macro": "BSP_P4_SDIO_CMD",
+     "net": "SDIO_CMD",
+     "dir": "io",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 30,
+    "pkg_pin": 60,
+    "kind": "use",
+    "net": "SDIO_D0_P4",
+    "fw_name": "SDIO_D0",
+    "use": "C6 SDIO 数据 0",
+    "dir": "io",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R709",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_D0",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R612",
+      "value": "0 Ω",
+      "frm": "SDIO_D0_P4",
+      "to": "SDIO_D0"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U20.25(SDIO_DATA0) ESP32-C6FH4"
+    ],
+    "reset_requirement": "高阻，51 kΩ 上拉",
+    "early_init": "不动",
+    "runtime": "槽 1",
+    "power_down": "高阻",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "C6 SDIO 数据 0",
+    "old": {
+     "macro": "BSP_P4_SDIO_D0",
+     "net": "SDIO_D0",
+     "dir": "io",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 31,
+    "pkg_pin": 61,
+    "kind": "use",
+    "net": "SDIO_D1_P4",
+    "fw_name": "SDIO_D1",
+    "use": "C6 SDIO 数据 1（兼 SDIO 中断线）",
+    "dir": "io",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R710",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_D1",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R613",
+      "value": "0 Ω",
+      "frm": "SDIO_D1_P4",
+      "to": "SDIO_D1"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U20.26(SDIO_DATA1) ESP32-C6FH4"
+    ],
+    "reset_requirement": "高阻，51 kΩ 上拉",
+    "early_init": "不动",
+    "runtime": "槽 1",
+    "power_down": "高阻",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "C6 SDIO 数据 1（兼 SDIO 中断线）",
+    "old": {
+     "macro": "BSP_P4_SDIO_D1",
+     "net": "SDIO_D1",
+     "dir": "io",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 32,
+    "pkg_pin": 63,
+    "kind": "use",
+    "net": "SDIO_D2_P4",
+    "fw_name": "SDIO_D2",
+    "use": "C6 SDIO 数据 2",
+    "dir": "io",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "IE",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R711",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_D2",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R614",
+      "value": "0 Ω",
+      "frm": "SDIO_D2_P4",
+      "to": "SDIO_D2"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U20.27(SDIO_DATA2) ESP32-C6FH4"
+    ],
+    "reset_requirement": "高阻，51 kΩ 上拉",
+    "early_init": "不动",
+    "runtime": "槽 1",
+    "power_down": "高阻",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "C6 SDIO 数据 2",
+    "old": {
+     "macro": "BSP_P4_SDIO_D2",
+     "net": "SDIO_D2",
+     "dir": "io",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 33,
+    "pkg_pin": 64,
+    "kind": "use",
+    "net": "SDIO_D3_P4",
+    "fw_name": "SDIO_D3",
+    "use": "C6 SDIO 数据 3",
+    "dir": "io",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "IE",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R712",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_D3",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R615",
+      "value": "0 Ω",
+      "frm": "SDIO_D3_P4",
+      "to": "SDIO_D3"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U20.28(SDIO_DATA3) ESP32-C6FH4"
+    ],
+    "reset_requirement": "高阻，51 kΩ 上拉",
+    "early_init": "不动",
+    "runtime": "槽 1",
+    "power_down": "高阻",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "C6 SDIO 数据 3",
+    "old": {
+     "macro": "BSP_P4_SDIO_D3",
+     "net": "SDIO_D3",
+     "dir": "io",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 34,
+    "pkg_pin": 65,
+    "kind": "use",
+    "net": "C6_BOOT_WAKE_P4",
+    "fw_name": "C6_BOOT_WAKE",
+    "use": "接 C6 GPIO9，两个用途：① C6 轻睡时拉低约 20 ms 叫醒它；② 拉低 + 复位 C6 = C6 进下载模式",
+    "dir": "od_out",
+    "active": "低=叫醒 C6 / 配合复位进下载",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "IE",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R715",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "C6_BOOT_WAKE",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R616",
+      "value": "1 kΩ",
+      "frm": "C6_BOOT_WAKE_P4",
+      "to": "C6_BOOT_WAKE"
+     }
+    ],
+    "caps": [],
+    "testpoints": [
+     {
+      "ref": "TP205",
+      "on_net": "C6_BOOT_WAKE"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [
+     "U20.15(GPIO9) ESP32-C6FH4"
+    ],
+    "reset_requirement": "P4 自己的 JTAG 来源绑带；C6 侧 R715 10 kΩ 上拉，读到 1",
+    "early_init": "保持输入高阻",
+    "runtime": "平时高阻。叫醒 C6：拉低约 20 ms 再放开，绝不能和复位 C6 重叠；烧 C6：先拉低，保持到 C6 复位释放后 ≥30 ms（复位脚 RC 最坏 15.4 ms 才过门限，再加 ≥3 ms）",
+    "power_down": "高阻",
+    "warn": "平时拉低会让 C6 下次复位进下载模式",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "接 C6 GPIO9，两个用途：① C6 轻睡时拉低约 20 ms 叫醒它；② 拉低 + 复位 C6 = C6 进下载模式；平时拉低会让 C6 下次复位进下载模式",
+    "old": {
+     "macro": "BSP_P4_C6_BOOT_WAKE",
+     "net": "C6_BOOT_WAKE",
+     "dir": "out",
+     "sleep": "none",
+     "wake": "none",
+     "changed": true
+    }
+   },
+   {
+    "gpio": 35,
+    "pkg_pin": 66,
+    "kind": "use",
+    "net": "BOOT_N",
+    "fw_name": "BOOT_N",
+    "use": "P4 启动方式绑带（TP105；AI 键按下也会拉低）",
+    "dir": "in",
+    "active": "低=下载模式",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "IE, WPU",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "up",
+    "ext_pull": [
+     {
+      "ref": "R603",
+      "value": "100 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "KEY_AI_N",
+      "effective": false,
+      "note": "隔着二极管（本脚在阳极一侧），拉不到本脚"
+     }
+    ],
+    "series": [
+     {
+      "ref": "R630",
+      "value": "1 kΩ",
+      "frm": "BOOT_N",
+      "to": "BOOT_AI_A"
+     },
+     {
+      "ref": "D10",
+      "value": "RB521S-30",
+      "frm": "BOOT_AI_A",
+      "to": "BOOT_AI_K",
+      "note": "本侧是 Anode 脚"
+     },
+     {
+      "ref": "R629",
+      "value": "0 Ω",
+      "frm": "BOOT_AI_K",
+      "to": "KEY_AI_N"
+     }
+    ],
+    "caps": [],
+    "testpoints": [
+     {
+      "ref": "TP105",
+      "on_net": "BOOT_N"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [
+     "U1.2(GPIO2) ESP32-P4NRW16X",
+     "J7.9(CONTACT 9) FH34SRJ-16S-0.5SH(50)",
+     "U15.3(IO1) TPD2E2U06DRLR"
+    ],
+    "reset_requirement": "复位期间内部上拉有效；复位后内部上拉没了，板上也没有有效的外部上拉",
+    "early_init": "配输入 + 内部上拉",
+    "runtime": "永不输出、永不下拉",
+    "power_down": "能保持上拉就保持",
+    "warn": "R603 隔着 D10，拉不到这只脚",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "P4 启动方式绑带（TP105；AI 键按下也会拉低）；R603 隔着 D10，拉不到这只脚",
+    "old": {
+     "macro": "BSP_P4_BOOT_N",
+     "net": "BOOT_N",
+     "dir": "in",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 36,
+    "pkg_pin": 68,
+    "kind": "use",
+    "net": "STRAP36",
+    "fw_name": "STRAP36",
+    "use": "P4 启动绑带，必须为 1",
+    "dir": "in",
+    "active": "高",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "IE",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R504",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "STRAP36",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "R504 10 kΩ 上拉",
+    "early_init": "不动",
+    "runtime": "不用",
+    "power_down": "不动",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "P4 启动绑带，必须为 1",
+    "old": {
+     "macro": "BSP_P4_STRAP36",
+     "net": "STRAP36",
+     "dir": "in",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 37,
+    "pkg_pin": 69,
+    "kind": "testpad",
+    "net": "U0TXD",
+    "fw_name": "U0TXD",
+    "use": "P4 串口 0 发（TP103）",
+    "dir": "out",
+    "active": "空闲高",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "IE",
+     "after_reset": "–",
+     "default_func": "UART0 TXD",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [
+     {
+      "ref": "TP103",
+      "on_net": "U0TXD"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "ROM 会打印启动日志",
+    "early_init": "控制台",
+    "runtime": "控制台",
+    "power_down": "不动",
+    "warn": "合盖后测试点被绝缘膜盖住，产品日志走 USB-C",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "P4 串口 0 发（TP103）；合盖后测试点被绝缘膜盖住，产品日志走 USB-C",
+    "old": {
+     "macro": "BSP_P4_U0TXD",
+     "net": "U0TXD",
+     "dir": "out",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 38,
+    "pkg_pin": 70,
+    "kind": "testpad",
+    "net": "U0RXD",
+    "fw_name": "U0RXD",
+    "use": "P4 串口 0 收（TP104）",
+    "dir": "in",
+    "active": "空闲高",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_4",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "IE",
+     "after_reset": "–",
+     "default_func": "UART0 RXD",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "up",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [
+     {
+      "ref": "TP104",
+      "on_net": "U0RXD"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "悬空",
+    "early_init": "开内部上拉，免得悬空误收",
+    "runtime": "控制台",
+    "power_down": "不动",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "P4 串口 0 收（TP104）",
+    "old": {
+     "macro": "BSP_P4_U0RXD",
+     "net": "U0RXD",
+     "dir": "in",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 39,
+    "pkg_pin": 80,
+    "kind": "use",
+    "net": "SD_D0_P4",
+    "fw_name": "SD_D0",
+    "use": "SD NAND 数据 0",
+    "dir": "io",
+    "active": "—",
+    "sleep": "sd_hold",
+    "ds": {
+     "domain": "VDD_IO_5",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R911",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "VCC_SD",
+      "on_net": "SD_D0",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R904",
+      "value": "22 Ω",
+      "frm": "SD_D0_P4",
+      "to": "SD_D0"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U3.6(SDD0) FLSD04GHTLT"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "SDMMC 槽 0 固定脚",
+    "power_down": "卡断电前先改成无上下拉输入",
+    "warn": "卡断电时不得驱高、不得开上拉（会经 10 kΩ 倒灌 VCC_SD）",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "SD 断电时经 10 kΩ 倒灌",
+    "download_mode_note": "",
+    "note": "SD NAND 数据 0；卡断电时不得驱高、不得开上拉（会经 10 kΩ 倒灌 VCC_SD）",
+    "old": {
+     "macro": "BSP_P4_SD_D0",
+     "net": "SD_D0",
+     "dir": "io",
+     "sleep": "sd_hold",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 40,
+    "pkg_pin": 81,
+    "kind": "use",
+    "net": "SD_D1_P4",
+    "fw_name": "SD_D1",
+    "use": "SD NAND 数据 1",
+    "dir": "io",
+    "active": "—",
+    "sleep": "sd_hold",
+    "ds": {
+     "domain": "VDD_IO_5",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R912",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "VCC_SD",
+      "on_net": "SD_D1",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R905",
+      "value": "22 Ω",
+      "frm": "SD_D1_P4",
+      "to": "SD_D1"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U3.7(SDD1) FLSD04GHTLT"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "槽 0",
+    "power_down": "同 GPIO39",
+    "warn": "同 GPIO39",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "同 GPIO39",
+    "download_mode_note": "",
+    "note": "SD NAND 数据 1；同 GPIO39",
+    "old": {
+     "macro": "BSP_P4_SD_D1",
+     "net": "SD_D1",
+     "dir": "io",
+     "sleep": "sd_hold",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 41,
+    "pkg_pin": 82,
+    "kind": "use",
+    "net": "SD_D2_P4",
+    "fw_name": "SD_D2",
+    "use": "SD NAND 数据 2",
+    "dir": "io",
+    "active": "—",
+    "sleep": "sd_hold",
+    "ds": {
+     "domain": "VDD_IO_5",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R913",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "VCC_SD",
+      "on_net": "SD_D2",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R906",
+      "value": "22 Ω",
+      "frm": "SD_D2_P4",
+      "to": "SD_D2"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U3.1(SDD2) FLSD04GHTLT"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "槽 0",
+    "power_down": "同 GPIO39",
+    "warn": "同 GPIO39",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "同 GPIO39",
+    "download_mode_note": "",
+    "note": "SD NAND 数据 2；同 GPIO39",
+    "old": {
+     "macro": "BSP_P4_SD_D2",
+     "net": "SD_D2",
+     "dir": "io",
+     "sleep": "sd_hold",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 42,
+    "pkg_pin": 83,
+    "kind": "use",
+    "net": "SD_D3_P4",
+    "fw_name": "SD_D3",
+    "use": "SD NAND 数据 3",
+    "dir": "io",
+    "active": "—",
+    "sleep": "sd_hold",
+    "ds": {
+     "domain": "VDD_IO_5",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R914",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "VCC_SD",
+      "on_net": "SD_D3",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R907",
+      "value": "22 Ω",
+      "frm": "SD_D3_P4",
+      "to": "SD_D3"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U3.2(SDD3) FLSD04GHTLT"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "槽 0；初始化时驱动会先把它输出高",
+    "power_down": "同 GPIO39",
+    "warn": "必须先给卡上电再初始化槽，否则驱动拉高 D3 会倒灌",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "同 GPIO39",
+    "download_mode_note": "",
+    "note": "SD NAND 数据 3；必须先给卡上电再初始化槽，否则驱动拉高 D3 会倒灌",
+    "old": {
+     "macro": "BSP_P4_SD_D3",
+     "net": "SD_D3",
+     "dir": "io",
+     "sleep": "sd_hold",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 43,
+    "pkg_pin": 84,
+    "kind": "use",
+    "net": "SD_CLK_P4",
+    "fw_name": "SD_CLK",
+    "use": "SD NAND 时钟",
+    "dir": "out",
+    "active": "时钟",
+    "sleep": "sd_hold",
+    "ds": {
+     "domain": "VDD_IO_5",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R908",
+      "value": "22 Ω",
+      "frm": "SD_CLK_P4",
+      "to": "SD_CLK"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U3.3(SCLK) FLSD04GHTLT"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "槽 0，≤50 MHz",
+    "power_down": "同 GPIO39",
+    "warn": "没有外部上拉",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "SD 断电时往卡脚灌电流",
+    "download_mode_note": "",
+    "note": "SD NAND 时钟；没有外部上拉",
+    "old": {
+     "macro": "BSP_P4_SD_CLK",
+     "net": "SD_CLK",
+     "dir": "out",
+     "sleep": "sd_hold",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 44,
+    "pkg_pin": 86,
+    "kind": "use",
+    "net": "SD_CMD_P4",
+    "fw_name": "SD_CMD",
+    "use": "SD NAND 命令",
+    "dir": "io",
+    "active": "—",
+    "sleep": "sd_hold",
+    "ds": {
+     "domain": "VDD_IO_5",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R910",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "VCC_SD",
+      "on_net": "SD_CMD",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "R909",
+      "value": "22 Ω",
+      "frm": "SD_CMD_P4",
+      "to": "SD_CMD"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U3.5(CMD) FLSD04GHTLT"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "槽 0",
+    "power_down": "同 GPIO39",
+    "warn": "同 GPIO39",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "同 GPIO39",
+    "download_mode_note": "",
+    "note": "SD NAND 命令；同 GPIO39",
+    "old": {
+     "macro": "BSP_P4_SD_CMD",
+     "net": "SD_CMD",
+     "dir": "io",
+     "sleep": "sd_hold",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 45,
+    "pkg_pin": 87,
+    "kind": "use",
+    "net": "LED_L_N",
+    "fw_name": "LED_L_N",
+    "use": "左键灯 D7",
+    "dir": "out",
+    "active": "低=亮",
+    "sleep": "hp_hiz_safe",
+    "ds": {
+     "domain": "VDD_IO_5",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R1101",
+      "value": "470 Ω",
+      "kind": "灯限流电阻（接 3V25）",
+      "to": "3V25",
+      "on_net": "LED_L_A",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "D7",
+      "value": "KT-0603R",
+      "frm": "LED_L_N",
+      "to": "LED_L_A",
+      "note": "本侧是 K（阴极 −） 脚"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "高阻=灭",
+    "early_init": "设输出高",
+    "runtime": "LEDC，约 2.9 mA",
+    "power_down": "高或高阻",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "左键灯 D7",
+    "old": {
+     "macro": "BSP_P4_LED_L_N",
+     "net": "LED_L_N",
+     "dir": "out",
+     "sleep": "hp_hiz_safe",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 46,
+    "pkg_pin": 88,
+    "kind": "spare",
+    "net": "NC_P4_GPIO46",
+    "fw_name": "NC_P4_GPIO46",
+    "use": "空脚",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "domain": "VDD_IO_5",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "悬空",
+    "early_init": "设输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "空脚",
+    "old": {
+     "macro": "BSP_P4_NC_P4_GPIO46",
+     "net": "NC_P4_GPIO46",
+     "dir": "none",
+     "sleep": "none",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 47,
+    "pkg_pin": 89,
+    "kind": "use",
+    "net": "LED_REC_N",
+    "fw_name": "LED_REC_N",
+    "use": "录音灯 D9",
+    "dir": "out",
+    "active": "低=亮",
+    "sleep": "hp_hiz_safe",
+    "ds": {
+     "domain": "VDD_IO_5",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R1103",
+      "value": "180 Ω",
+      "kind": "灯限流电阻（接 3V25）",
+      "to": "3V25",
+      "on_net": "LED_REC_A",
+      "effective": true
+     }
+    ],
+    "series": [
+     {
+      "ref": "D9",
+      "value": "KT-0603R",
+      "frm": "LED_REC_N",
+      "to": "LED_REC_A",
+      "note": "本侧是 K（阴极 −） 脚"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "reset_requirement": "高阻=灭",
+    "early_init": "设输出高",
+    "runtime": "录音期间必须亮；约 7.5 mA",
+    "power_down": "高或高阻",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "录音灯 D9",
+    "old": {
+     "macro": "BSP_P4_LED_REC_N",
+     "net": "LED_REC_N",
+     "dir": "out",
+     "sleep": "hp_hiz_safe",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 48,
+    "pkg_pin": 90,
+    "kind": "use",
+    "net": "I2S_DOUT_P4",
+    "fw_name": "I2S_DOUT",
+    "use": "功放数据",
+    "dir": "out",
+    "active": "数据",
+    "sleep": "hp_hiz_safe",
+    "ds": {
+     "domain": "VDD_IO_5",
+     "rail": "3V25",
+     "vdd": 3.25,
+     "vih_min": 2.44,
+     "vil_max": 0.81,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R623",
+      "value": "0 Ω",
+      "frm": "I2S_DOUT_P4",
+      "to": "I2S_DOUT"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U30.1(DIN) MAX98357AETE+T"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "I2S1 TX 数据（3.25 V 域）",
+    "power_down": "下拉输入或输出低",
+    "warn": "和 BCLK/WS 不在同一电压域（它们是 1.8 V），功放输入门限 1.3 V，都够",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "功放数据；和 BCLK/WS 不在同一电压域（它们是 1.8 V），功放输入门限 1.3 V，都够",
+    "old": {
+     "macro": "BSP_P4_I2S_DOUT",
+     "net": "I2S_DOUT",
+     "dir": "out",
+     "sleep": "hp_hiz_safe",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 49,
+    "pkg_pin": 92,
+    "kind": "use",
+    "net": "TP_SDA",
+    "fw_name": "TP_SDA",
+    "use": "触摸 I2C 数据（上拉到屏的 1.8 V）",
+    "dir": "io",
+    "active": "开漏",
+    "sleep": "tp_off",
+    "ds": {
+     "domain": "VDD_IO_6",
+     "rail": "1V8_AON（经 R518 0 Ω）",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R807",
+      "value": "4.7 kΩ",
+      "kind": "上拉",
+      "to": "TP_IOVCC",
+      "on_net": "TP_SDA",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "J1.35(CONTACT 35) FH26W-39S-0.3SHW(60)"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "I2C 主机 ≤400 kHz",
+    "power_down": "屏关时改成无上下拉输入",
+    "warn": "屏 1.8 V 关着时总线恒为低，驱动要先判屏是否上电",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "屏断电时倒灌",
+    "download_mode_note": "",
+    "note": "触摸 I2C 数据（上拉到屏的 1.8 V）；屏 1.8 V 关着时总线恒为低，驱动要先判屏是否上电",
+    "old": {
+     "macro": "BSP_P4_TP_SDA",
+     "net": "TP_SDA",
+     "dir": "io",
+     "sleep": "tp_off",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 50,
+    "pkg_pin": 93,
+    "kind": "use",
+    "net": "TP_SCL",
+    "fw_name": "TP_SCL",
+    "use": "触摸 I2C 时钟",
+    "dir": "out",
+    "active": "开漏",
+    "sleep": "tp_off",
+    "ds": {
+     "domain": "VDD_IO_6",
+     "rail": "1V8_AON（经 R518 0 Ω）",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R808",
+      "value": "4.7 kΩ",
+      "kind": "上拉",
+      "to": "TP_IOVCC",
+      "on_net": "TP_SCL",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "J1.37(CONTACT 37) FH26W-39S-0.3SHW(60)"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "同上",
+    "power_down": "同上",
+    "warn": "同上",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "屏断电时倒灌",
+    "download_mode_note": "",
+    "note": "触摸 I2C 时钟；同上",
+    "old": {
+     "macro": "BSP_P4_TP_SCL",
+     "net": "TP_SCL",
+     "dir": "out",
+     "sleep": "tp_off",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 51,
+    "pkg_pin": 94,
+    "kind": "use",
+    "net": "TP_INT",
+    "fw_name": "TP_INT",
+    "use": "触摸中断",
+    "dir": "in",
+    "active": "低（下降沿，极性待触摸规格书确认）",
+    "sleep": "tp_off",
+    "ds": {
+     "domain": "VDD_IO_6",
+     "rail": "1V8_AON（经 R518 0 Ω）",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "up",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "J1.29(CONTACT 29) FH26W-39S-0.3SHW(60)"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "屏 1.8 V 开着时开内部上拉，下降沿中断",
+    "power_down": "先关内部上拉再关屏电源",
+    "warn": "板上没有外部上拉；屏关时开上拉会把电流灌进屏",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "屏断电时倒灌",
+    "download_mode_note": "",
+    "note": "触摸中断；板上没有外部上拉；屏关时开上拉会把电流灌进屏",
+    "old": {
+     "macro": "BSP_P4_TP_INT",
+     "net": "TP_INT",
+     "dir": "in",
+     "sleep": "tp_off",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 52,
+    "pkg_pin": 95,
+    "kind": "use",
+    "net": "TP_RST",
+    "fw_name": "TP_RST",
+    "use": "触摸复位",
+    "dir": "out",
+    "active": "低=复位",
+    "sleep": "hp_hiz_safe",
+    "ds": {
+     "domain": "VDD_IO_6",
+     "rail": "1V8_AON（经 R518 0 Ω）",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R810",
+      "value": "100 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "TP_RST",
+      "effective": true
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "J1.39(CONTACT 39) FH26W-39S-0.3SHW(60)"
+    ],
+    "reset_requirement": "R810 100 kΩ 下拉保证复位态",
+    "early_init": "设输出低",
+    "runtime": "屏电源稳定后拉高，等 ≥50 ms 再访问；拉低期间不发 I2C",
+    "power_down": "屏关前先拉低",
+    "warn": "屏 1.8 V 没开时不得出高",
+    "no_gpio_reset_pin": true,
+    "gpio_reset_pin_effect": "约 1.24 V，屏断电时往复位脚灌电流",
+    "download_mode_note": "",
+    "note": "触摸复位；屏 1.8 V 没开时不得出高",
+    "old": {
+     "macro": "BSP_P4_TP_RST",
+     "net": "TP_RST",
+     "dir": "out",
+     "sleep": "hp_hiz_safe",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 53,
+    "pkg_pin": 97,
+    "kind": "use",
+    "net": "I2S_BCLK_P4",
+    "fw_name": "I2S_BCLK",
+    "use": "功放位时钟",
+    "dir": "out",
+    "active": "时钟",
+    "sleep": "hp_hiz_safe",
+    "ds": {
+     "domain": "VDD_IO_6",
+     "rail": "1V8_AON（经 R518 0 Ω）",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R621",
+      "value": "0 Ω",
+      "frm": "I2S_BCLK_P4",
+      "to": "I2S_BCLK"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U30.16(BCLK) MAX98357AETE+T"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "I2S1，=32/48/64×采样率",
+    "power_down": "和 WS 一起停，不能只停 WS",
+    "warn": "",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "功放位时钟",
+    "old": {
+     "macro": "BSP_P4_I2S_BCLK",
+     "net": "I2S_BCLK",
+     "dir": "out",
+     "sleep": "hp_hiz_safe",
+     "wake": "none",
+     "changed": false
+    }
+   },
+   {
+    "gpio": 54,
+    "pkg_pin": 98,
+    "kind": "use",
+    "net": "I2S_WS_P4",
+    "fw_name": "I2S_WS",
+    "use": "功放左右时钟",
+    "dir": "out",
+    "active": "时钟",
+    "sleep": "hp_hiz_safe",
+    "ds": {
+     "domain": "VDD_IO_6",
+     "rail": "1V8_AON（经 R518 0 Ω）",
+     "vdd": 1.8,
+     "vih_min": 1.35,
+     "vil_max": 0.45,
+     "at_reset": "–",
+     "after_reset": "–",
+     "default_func": "GPIO",
+     "drive": "20 mA",
+     "src": "P4 数据手册 v0.7 p14–17 表 2-1、p20 表 2-3、p89–90 表 5-4"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R622",
+      "value": "0 Ω",
+      "frm": "I2S_WS_P4",
+      "to": "I2S_WS"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U30.14(LRCLK) MAX98357AETE+T"
+    ],
+    "reset_requirement": "高阻",
+    "early_init": "不动",
+    "runtime": "I2S1，只支持 8/16/32/44.1/48/88.2/96 kHz",
+    "power_down": "不能在 BCLK 还在时先停",
+    "warn": "停 WS 留 BCLK 会输出大直流，可能烧喇叭",
+    "no_gpio_reset_pin": false,
+    "gpio_reset_pin_effect": "",
+    "download_mode_note": "",
+    "note": "功放左右时钟；停 WS 留 BCLK 会输出大直流，可能烧喇叭",
+    "old": {
+     "macro": "BSP_P4_I2S_WS",
+     "net": "I2S_WS",
+     "dir": "out",
+     "sleep": "hp_hiz_safe",
+     "wake": "none",
+     "changed": false
+    }
+   }
+  ],
+  "dedicated": [
+   {
+    "pkg_pin": "9",
+    "name": "VDD_LP",
+    "net": "3V25",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "21",
+    "name": "VDD_IO_0",
+    "net": "1V8_AON",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "26",
+    "name": "VDD_HP_0",
+    "net": "1V1_HP",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "27",
+    "name": "FLASH_CS",
+    "net": "FLASH_CS_P4",
+    "ext_pull": [
+     {
+      "ref": "R511",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "VDDO_FLASH",
+      "on_net": "FLASH_CS"
+     }
+    ],
+    "series": [
+     {
+      "ref": "R505",
+      "value": "0 Ω",
+      "frm": "FLASH_CS_P4",
+      "to": "FLASH_CS"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "U2.1(/CS) XT25F128FWOIGT-W"
+    ]
+   },
+   {
+    "pkg_pin": "28",
+    "name": "FLASH_Q",
+    "net": "FLASH_Q_P4",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R506",
+      "value": "0 Ω",
+      "frm": "FLASH_Q_P4",
+      "to": "FLASH_Q"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "U2.2(DO (IO1)) XT25F128FWOIGT-W"
+    ]
+   },
+   {
+    "pkg_pin": "29",
+    "name": "FLASH_WP",
+    "net": "FLASH_WP_P4",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R507",
+      "value": "0 Ω",
+      "frm": "FLASH_WP_P4",
+      "to": "FLASH_WP"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "U2.3(/WP (IO2)) XT25F128FWOIGT-W"
+    ]
+   },
+   {
+    "pkg_pin": "30",
+    "name": "VDD_FLASHIO",
+    "net": "VDDO_FLASH",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "31",
+    "name": "FLASH_HOLD",
+    "net": "FLASH_HOLD_P4",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R508",
+      "value": "0 Ω",
+      "frm": "FLASH_HOLD_P4",
+      "to": "FLASH_HOLD"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "U2.7(/HOLD or /RESET (IO3)) XT25F128FWOIGT-W"
+    ]
+   },
+   {
+    "pkg_pin": "32",
+    "name": "FLASH_CK",
+    "net": "FLASH_CK_P4",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R509",
+      "value": "0 Ω",
+      "frm": "FLASH_CK_P4",
+      "to": "FLASH_CK"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "U2.6(CLK) XT25F128FWOIGT-W"
+    ]
+   },
+   {
+    "pkg_pin": "33",
+    "name": "FLASH_D",
+    "net": "FLASH_D_P4",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R510",
+      "value": "0 Ω",
+      "frm": "FLASH_D_P4",
+      "to": "FLASH_D"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "U2.5(DI (IO0)) XT25F128FWOIGT-W"
+    ]
+   },
+   {
+    "pkg_pin": "34",
+    "name": "DSI_REXT",
+    "net": "DSI_REXT",
+    "ext_pull": [
+     {
+      "ref": "R512",
+      "value": "4.02 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "DSI_REXT"
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "35",
+    "name": "DSI_DATAP1",
+    "net": "DSI_D1P",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "J1.15(CONTACT 15) FH26W-39S-0.3SHW(60)"
+    ]
+   },
+   {
+    "pkg_pin": "36",
+    "name": "DSI_DATAN1",
+    "net": "DSI_D1N",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "J1.17(CONTACT 17) FH26W-39S-0.3SHW(60)"
+    ]
+   },
+   {
+    "pkg_pin": "37",
+    "name": "DSI_CLKN",
+    "net": "DSI_CLKN",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "J1.11(CONTACT 11) FH26W-39S-0.3SHW(60)"
+    ]
+   },
+   {
+    "pkg_pin": "38",
+    "name": "DSI_CLKP",
+    "net": "DSI_CLKP",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "J1.9(CONTACT 9) FH26W-39S-0.3SHW(60)"
+    ]
+   },
+   {
+    "pkg_pin": "39",
+    "name": "DSI_DATAP0",
+    "net": "DSI_D0P",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "J1.3(CONTACT 3) FH26W-39S-0.3SHW(60)"
+    ]
+   },
+   {
+    "pkg_pin": "40",
+    "name": "DSI_DATAN0",
+    "net": "DSI_D0N",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "J1.5(CONTACT 5) FH26W-39S-0.3SHW(60)"
+    ]
+   },
+   {
+    "pkg_pin": "41",
+    "name": "VDD_MIPI_DPHY",
+    "net": "2V5_DPHY",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "42",
+    "name": "CSI_DATAN0",
+    "net": null,
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "43",
+    "name": "CSI_DATAP0",
+    "net": null,
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "44",
+    "name": "CSI_CLKP",
+    "net": null,
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "45",
+    "name": "CSI_CLKN",
+    "net": null,
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "46",
+    "name": "CSI_DATAN1",
+    "net": null,
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "47",
+    "name": "CSI_DATAP1",
+    "net": null,
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "48",
+    "name": "CSI_REXT",
+    "net": "CSI_REXT",
+    "ext_pull": [
+     {
+      "ref": "R528",
+      "value": "4.02 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "CSI_REXT"
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "49",
+    "name": "USB_DM",
+    "net": "USB_DM",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "J2.A7(Dn1) MC-109-C10-EP16",
+     "J2.B7(Dn2) MC-109-C10-EP16",
+     "U14.1(K1) PESD5V0X2UMYL"
+    ]
+   },
+   {
+    "pkg_pin": "50",
+    "name": "USB_DP",
+    "net": "USB_DP",
+    "ext_pull": [
+     {
+      "ref": "R527",
+      "value": "1 MΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "USB_DP"
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "J2.A6(Dp1) MC-109-C10-EP16",
+     "J2.B6(Dp2) MC-109-C10-EP16",
+     "U14.2(K2) PESD5V0X2UMYL"
+    ]
+   },
+   {
+    "pkg_pin": "51",
+    "name": "VDD_USBPHY",
+    "net": "3V25",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "54",
+    "name": "VDD_HP_1",
+    "net": "1V1_HP",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "59",
+    "name": "VDD_PSRAM_0",
+    "net": "VDDO_PSRAM",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "62",
+    "name": "VDD_IO_4",
+    "net": "3V25",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "67",
+    "name": "VDD_PSRAM_1",
+    "net": "VDDO_PSRAM",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "71",
+    "name": "VDDO_FLASH",
+    "net": "VDDO_FLASH",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "72",
+    "name": "VDDO_PSRAM",
+    "net": "VDDO_PSRAM",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "73",
+    "name": "VDDO_3",
+    "net": "2V5_DPHY",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "74",
+    "name": "VDDO_4",
+    "net": "VDDO_4",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "75",
+    "name": "VDD_LDO",
+    "net": "3V25",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "76",
+    "name": "VDD_HP_2",
+    "net": "1V1_HP",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "77",
+    "name": "VDD_DCDCC",
+    "net": "3V25",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "78",
+    "name": "FB_DCDC",
+    "net": "FB_DCDC",
+    "ext_pull": [
+     {
+      "ref": "R501",
+      "value": "499 kΩ",
+      "kind": "上拉",
+      "to": "1V1_HP",
+      "on_net": "FB_DCDC"
+     },
+     {
+      "ref": "R502",
+      "value": "499 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "FB_DCDC"
+     }
+    ],
+    "series": [],
+    "caps": [
+     {
+      "ref": "C535",
+      "value": "22 pF",
+      "to": "1V1_HP",
+      "on_net": "FB_DCDC"
+     }
+    ],
+    "testpoints": [],
+    "peers": [
+     "U7.1(FB) TLV62569DRLR"
+    ]
+   },
+   {
+    "pkg_pin": "79",
+    "name": "EN_DCDC",
+    "net": "EN_DCDC",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": [
+     "U7.5(EN) TLV62569DRLR"
+    ]
+   },
+   {
+    "pkg_pin": "85",
+    "name": "VDD_IO_5",
+    "net": "3V25",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "91",
+    "name": "VDD_HP_3",
+    "net": "1V1_HP",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "96",
+    "name": "VDD_IO_6",
+    "net": "VDD_IO_6",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "99",
+    "name": "XTAL_N",
+    "net": "X1_N",
+    "ext_pull": [],
+    "series": [],
+    "caps": [
+     {
+      "ref": "C501",
+      "value": "12 pF",
+      "to": "GND",
+      "on_net": "X1_N"
+     }
+    ],
+    "testpoints": [],
+    "peers": [
+     "X1.3(XTAL (OUT)) S201640M9PF10PPM"
+    ]
+   },
+   {
+    "pkg_pin": "100",
+    "name": "XTAL_P",
+    "net": "X1_P",
+    "ext_pull": [],
+    "series": [],
+    "caps": [
+     {
+      "ref": "C502",
+      "value": "12 pF",
+      "to": "GND",
+      "on_net": "X1_P"
+     }
+    ],
+    "testpoints": [],
+    "peers": [
+     "X1.1(XTAL (IN)) S201640M9PF10PPM"
+    ]
+   },
+   {
+    "pkg_pin": "101",
+    "name": "VDD_ANA",
+    "net": "3V25",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "102",
+    "name": "VDD_BAT",
+    "net": "3V25",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   },
+   {
+    "pkg_pin": "103",
+    "name": "CHIP_PU",
+    "net": "P4_CHIP_PU",
+    "ext_pull": [
+     {
+      "ref": "R503",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "P4_CHIP_PU"
+     }
+    ],
+    "series": [],
+    "caps": [
+     {
+      "ref": "C536",
+      "value": "1 µF",
+      "to": "GND",
+      "on_net": "P4_CHIP_PU"
+     }
+    ],
+    "testpoints": [
+     {
+      "ref": "TP107",
+      "on_net": "P4_CHIP_PU"
+     }
+    ],
+    "peers": []
+   },
+   {
+    "pkg_pin": "EPAD",
+    "name": "EPAD",
+    "net": "GND",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "peers": []
+   }
+  ]
+ },
+ "c6": {
+  "pins": [
+   {
+    "pin": 1,
+    "name": "ANT",
+    "gpio": null,
+    "net": "RF_ANT",
+    "kind": "rf",
+    "use": "天线馈点（π 形匹配后到 ANT1）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [
+     {
+      "ref": "C713",
+      "value": "1.5 pF",
+      "to": "GND",
+      "on_net": "RF_ANT"
+     }
+    ],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "L3.1(1) LQP03TN2N2B02D"
+    ],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "天线馈点（π 形匹配后到 ANT1）"
+   },
+   {
+    "pin": 2,
+    "name": "VDDA3P3",
+    "gpio": null,
+    "net": "VDDA3P3",
+    "kind": "power",
+    "use": "射频 3.3 V（经 R701 0 Ω）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "射频 3.3 V（经 R701 0 Ω）"
+   },
+   {
+    "pin": 3,
+    "name": "VDDA3P3",
+    "gpio": null,
+    "net": "VDDA3P3",
+    "kind": "power",
+    "use": "射频 3.3 V",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "射频 3.3 V"
+   },
+   {
+    "pin": 4,
+    "name": "CHIP_PU",
+    "gpio": null,
+    "net": "C6_CHIP_PU",
+    "kind": "use",
+    "use": "复位，P4 GPIO15 控制",
+    "dir": "in",
+    "active": "低=复位",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R702",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "C6_CHIP_PU"
+     }
+    ],
+    "series": [],
+    "caps": [
+     {
+      "ref": "C712",
+      "value": "1 µF",
+      "to": "GND",
+      "on_net": "C6_CHIP_PU"
+     }
+    ],
+    "testpoints": [
+     {
+      "ref": "TP207",
+      "on_net": "C6_CHIP_PU"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [
+     "U1.16(GPIO15) ESP32-P4NRW16X"
+    ],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "复位，P4 GPIO15 控制"
+   },
+   {
+    "pin": 5,
+    "name": "VDDPST1",
+    "gpio": null,
+    "net": "3V25",
+    "kind": "power",
+    "use": "数字 IO 电源 1",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "数字 IO 电源 1"
+   },
+   {
+    "pin": 6,
+    "name": "XTAL_32K_P",
+    "gpio": 0,
+    "net": "X3_P",
+    "kind": "xtal",
+    "use": "32.768 kHz 晶振",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [
+     {
+      "ref": "C703",
+      "value": "10 pF",
+      "to": "GND",
+      "on_net": "X3_P"
+     }
+    ],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "X3.1(XTAL 端子A) CM8V-T1A-32.768KHZ-7PF-20PPM-TA-QC"
+    ],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "32.768 kHz 晶振"
+   },
+   {
+    "pin": 7,
+    "name": "XTAL_32K_N",
+    "gpio": 1,
+    "net": "X3_N",
+    "kind": "xtal",
+    "use": "32.768 kHz 晶振",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [
+     {
+      "ref": "C704",
+      "value": "10 pF",
+      "to": "GND",
+      "on_net": "X3_N"
+     }
+    ],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "X3.2(XTAL 端子B) CM8V-T1A-32.768KHZ-7PF-20PPM-TA-QC"
+    ],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "32.768 kHz 晶振"
+   },
+   {
+    "pin": 8,
+    "name": "GPIO2",
+    "gpio": 2,
+    "net": "C6_WAKE_HOST",
+    "kind": "use",
+    "use": "叫醒 P4（P4 GPIO7）",
+    "dir": "out",
+    "active": "高=有事",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "IE",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R607",
+      "value": "100 kΩ",
+      "kind": "下拉",
+      "to": "GND",
+      "on_net": "C6_WAKE_HOST"
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U1.7(GPIO7) ESP32-P4NRW16X"
+    ],
+    "early_init": "先输出低",
+    "runtime": "有事拉高，等 P4 确认后放低",
+    "power_down": "保持低",
+    "warn": "C6 一启动就要先定成低；在那之前靠 P4 侧 R607 100 kΩ 下拉保证低，不会误醒 P4",
+    "note": "叫醒 P4（P4 GPIO7）；C6 一启动就要先定成低；在那之前靠 P4 侧 R607 100 kΩ 下拉保证低，不会误醒 P4"
+   },
+   {
+    "pin": 9,
+    "name": "GPIO3",
+    "gpio": 3,
+    "net": "NFC_FD_N",
+    "kind": "use",
+    "use": "NFC 场检测（NT3H2111 FD，开漏）",
+    "dir": "in",
+    "active": "低=有手机靠近",
+    "sleep": "wake_low",
+    "ds": {
+     "at_reset": "IE",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R1104",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "NFC_FD_N"
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U21.4(FD) NT3H2111W0FHKH"
+    ],
+    "early_init": "输入，不开内部上下拉（外部 R1104 10 kΩ）",
+    "runtime": "下降沿，去抖 5 ms",
+    "power_down": "LP IO 低电平唤醒",
+    "warn": "",
+    "note": "NFC 场检测（NT3H2111 FD，开漏）"
+   },
+   {
+    "pin": 10,
+    "name": "MTMS",
+    "gpio": 4,
+    "net": "NC_C6_MTMS",
+    "kind": "spare",
+    "use": "空脚（SDIO 沿绑带 MTMS，悬空无默认值）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "IE",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "关内部上拉后输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "绑带悬空：SDIO 采样沿必须由固件显式配置",
+    "note": "空脚（SDIO 沿绑带 MTMS，悬空无默认值）；绑带悬空：SDIO 采样沿必须由固件显式配置"
+   },
+   {
+    "pin": 11,
+    "name": "MTDI",
+    "gpio": 5,
+    "net": "NC_C6_MTDI",
+    "kind": "spare",
+    "use": "空脚（SDIO 沿绑带 MTDI，悬空无默认值）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "IE",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "关内部上拉后输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "同 MTMS",
+    "note": "空脚（SDIO 沿绑带 MTDI，悬空无默认值）；同 MTMS"
+   },
+   {
+    "pin": 12,
+    "name": "MTCK",
+    "gpio": 6,
+    "net": "NC_C6_MTCK",
+    "kind": "spare",
+    "use": "空脚（MTCK）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "IE, WPU",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "关内部上拉后输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "",
+    "note": "空脚（MTCK）"
+   },
+   {
+    "pin": 13,
+    "name": "MTDO",
+    "gpio": 7,
+    "net": "NC_C6_MTDO",
+    "kind": "spare",
+    "use": "空脚（MTDO）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "关内部上拉后输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "",
+    "note": "空脚（MTDO）"
+   },
+   {
+    "pin": 14,
+    "name": "GPIO8",
+    "gpio": 8,
+    "net": "C6_STRAP8",
+    "kind": "strap",
+    "use": "启动绑带，必须为 1（下载模式要求）",
+    "dir": "in",
+    "active": "高",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "IE",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R703",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "C6_STRAP8"
+     }
+    ],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "不动",
+    "runtime": "不用",
+    "power_down": "不动",
+    "warn": "GPIO8=0 且 GPIO9=0 是禁止组合",
+    "note": "启动绑带，必须为 1（下载模式要求）；GPIO8=0 且 GPIO9=0 是禁止组合"
+   },
+   {
+    "pin": 15,
+    "name": "GPIO9",
+    "gpio": 9,
+    "net": "C6_BOOT_WAKE",
+    "kind": "strap",
+    "use": "启动绑带：0=下载；运行中兼「P4 叫醒 C6」的输入（P4 GPIO34 控制，TP205）",
+    "dir": "in",
+    "active": "低=下载 / 叫醒",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "IE, WPU",
+     "after_reset": "IE, WPU",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R715",
+      "value": "10 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "C6_BOOT_WAKE"
+     }
+    ],
+    "series": [
+     {
+      "ref": "R616",
+      "value": "1 kΩ",
+      "frm": "C6_BOOT_WAKE",
+      "to": "C6_BOOT_WAKE_P4"
+     }
+    ],
+    "caps": [],
+    "testpoints": [
+     {
+      "ref": "TP205",
+      "on_net": "C6_BOOT_WAKE"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [
+     "U1.65(GPIO34) ESP32-P4NRW16X"
+    ],
+    "early_init": "不动",
+    "runtime": "不要输出；轻睡前设成低电平唤醒（深睡叫不醒：C6 深睡唤醒脚只有 GPIO0–7）",
+    "power_down": "不动",
+    "warn": "",
+    "note": "启动绑带：0=下载；运行中兼「P4 叫醒 C6」的输入（P4 GPIO34 控制，TP205）"
+   },
+   {
+    "pin": 16,
+    "name": "GPIO12",
+    "gpio": 12,
+    "net": "NC_C6_GPIO12",
+    "kind": "spare",
+    "use": "空脚（GPIO12，USB D−）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "关内部上拉后输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "默认是 USB 串口/JTAG 脚",
+    "note": "空脚（GPIO12，USB D−）；默认是 USB 串口/JTAG 脚"
+   },
+   {
+    "pin": 17,
+    "name": "GPIO13",
+    "gpio": 13,
+    "net": "NC_C6_GPIO13",
+    "kind": "spare",
+    "use": "空脚（GPIO13，USB D+，复位后 USB 上拉）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "USB_PU",
+     "after_reset": "IE, USB_PU",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "先关 USB 上拉，再输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "默认是 USB 串口/JTAG 脚",
+    "note": "空脚（GPIO13，USB D+，复位后 USB 上拉）；默认是 USB 串口/JTAG 脚"
+   },
+   {
+    "pin": 18,
+    "name": "GPIO14",
+    "gpio": 14,
+    "net": "NC_C6_GPIO14",
+    "kind": "spare",
+    "use": "空脚（GPIO14）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "关内部上拉后输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "",
+    "note": "空脚（GPIO14）"
+   },
+   {
+    "pin": 19,
+    "name": "GPIO15",
+    "gpio": 15,
+    "net": "NC_C6_GPIO15",
+    "kind": "spare",
+    "use": "空脚（GPIO15，JTAG 来源绑带）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "IE",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "关内部上拉后输出低",
+    "runtime": "不用",
+    "power_down": "保持输出低",
+    "warn": "不许烧 JTAG 来源相关 eFuse",
+    "note": "空脚（GPIO15，JTAG 来源绑带）；不许烧 JTAG 来源相关 eFuse"
+   },
+   {
+    "pin": 20,
+    "name": "VDDPST2",
+    "gpio": null,
+    "net": "3V25",
+    "kind": "power",
+    "use": "数字 IO 电源 2（SDIO、串口）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "数字 IO 电源 2（SDIO、串口）"
+   },
+   {
+    "pin": 21,
+    "name": "U0TXD",
+    "gpio": 16,
+    "net": "C6_U0TXD_C6",
+    "kind": "use",
+    "use": "串口 0 发 → P4 GPIO13（TP203）",
+    "dir": "out",
+    "active": "空闲高",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "WPU（输出使能）",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R716",
+      "value": "499 Ω",
+      "frm": "C6_U0TXD_C6",
+      "to": "C6_U0TXD"
+     }
+    ],
+    "caps": [],
+    "testpoints": [
+     {
+      "ref": "TP203",
+      "on_net": "C6_U0TXD"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [
+     "U1.14(GPIO13) ESP32-P4NRW16X"
+    ],
+    "early_init": "—",
+    "runtime": "控制台 / ROM 下载",
+    "power_down": "—",
+    "warn": "",
+    "note": "串口 0 发 → P4 GPIO13（TP203）"
+   },
+   {
+    "pin": 22,
+    "name": "U0RXD",
+    "gpio": 17,
+    "net": "C6_U0RXD",
+    "kind": "use",
+    "use": "串口 0 收 ← P4 GPIO12（TP204）",
+    "dir": "in",
+    "active": "空闲高",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "IE, WPU",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "up（复位后自带）",
+    "ext_pull": [],
+    "series": [
+     {
+      "ref": "R631",
+      "value": "1 kΩ",
+      "frm": "C6_U0RXD",
+      "to": "C6_U0RXD_P4"
+     }
+    ],
+    "caps": [],
+    "testpoints": [
+     {
+      "ref": "TP204",
+      "on_net": "C6_U0RXD"
+     }
+    ],
+    "not_fitted": [],
+    "peers": [
+     "U1.13(GPIO12) ESP32-P4NRW16X"
+    ],
+    "early_init": "—",
+    "runtime": "控制台 / ROM 下载",
+    "power_down": "—",
+    "warn": "",
+    "note": "串口 0 收 ← P4 GPIO12（TP204）"
+   },
+   {
+    "pin": 23,
+    "name": "SDIO_CMD",
+    "gpio": 18,
+    "net": "SDIO_CMD",
+    "kind": "use",
+    "use": "SDIO 命令（从机）",
+    "dir": "io",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "WPU",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R708",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_CMD"
+     }
+    ],
+    "series": [
+     {
+      "ref": "R611",
+      "value": "0 Ω",
+      "frm": "SDIO_CMD",
+      "to": "SDIO_CMD_P4"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U1.58(GPIO29) ESP32-P4NRW16X"
+    ],
+    "early_init": "—",
+    "runtime": "固定脚",
+    "power_down": "—",
+    "warn": "",
+    "note": "SDIO 命令（从机）"
+   },
+   {
+    "pin": 24,
+    "name": "SDIO_CLK",
+    "gpio": 19,
+    "net": "SDIO_CLK",
+    "kind": "use",
+    "use": "SDIO 时钟（从机）",
+    "dir": "in",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "WPU",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R720",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_CLK"
+     }
+    ],
+    "series": [
+     {
+      "ref": "R610",
+      "value": "0 Ω",
+      "frm": "SDIO_CLK",
+      "to": "SDIO_CLK_P4"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [
+     "C601 22 pF（在 SDIO_CLK 上，不贴）"
+    ],
+    "peers": [
+     "U1.57(GPIO28) ESP32-P4NRW16X"
+    ],
+    "early_init": "—",
+    "runtime": "固定脚",
+    "power_down": "—",
+    "warn": "",
+    "note": "SDIO 时钟（从机）"
+   },
+   {
+    "pin": 25,
+    "name": "SDIO_DATA0",
+    "gpio": 20,
+    "net": "SDIO_D0",
+    "kind": "use",
+    "use": "SDIO 数据 0",
+    "dir": "io",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "WPU",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R709",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_D0"
+     }
+    ],
+    "series": [
+     {
+      "ref": "R612",
+      "value": "0 Ω",
+      "frm": "SDIO_D0",
+      "to": "SDIO_D0_P4"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U1.60(GPIO30) ESP32-P4NRW16X"
+    ],
+    "early_init": "—",
+    "runtime": "固定脚",
+    "power_down": "—",
+    "warn": "",
+    "note": "SDIO 数据 0"
+   },
+   {
+    "pin": 26,
+    "name": "SDIO_DATA1",
+    "gpio": 21,
+    "net": "SDIO_D1",
+    "kind": "use",
+    "use": "SDIO 数据 1",
+    "dir": "io",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "WPU",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R710",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_D1"
+     }
+    ],
+    "series": [
+     {
+      "ref": "R613",
+      "value": "0 Ω",
+      "frm": "SDIO_D1",
+      "to": "SDIO_D1_P4"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U1.61(GPIO31) ESP32-P4NRW16X"
+    ],
+    "early_init": "—",
+    "runtime": "固定脚，兼中断",
+    "power_down": "—",
+    "warn": "",
+    "note": "SDIO 数据 1"
+   },
+   {
+    "pin": 27,
+    "name": "SDIO_DATA2",
+    "gpio": 22,
+    "net": "SDIO_D2",
+    "kind": "use",
+    "use": "SDIO 数据 2",
+    "dir": "io",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "WPU",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R711",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_D2"
+     }
+    ],
+    "series": [
+     {
+      "ref": "R614",
+      "value": "0 Ω",
+      "frm": "SDIO_D2",
+      "to": "SDIO_D2_P4"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U1.63(GPIO32) ESP32-P4NRW16X"
+    ],
+    "early_init": "—",
+    "runtime": "固定脚",
+    "power_down": "—",
+    "warn": "",
+    "note": "SDIO 数据 2"
+   },
+   {
+    "pin": 28,
+    "name": "SDIO_DATA3",
+    "gpio": 23,
+    "net": "SDIO_D3",
+    "kind": "use",
+    "use": "SDIO 数据 3",
+    "dir": "io",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "WPU",
+     "after_reset": "IE",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [
+     {
+      "ref": "R712",
+      "value": "51 kΩ",
+      "kind": "上拉",
+      "to": "3V25",
+      "on_net": "SDIO_D3"
+     }
+    ],
+    "series": [
+     {
+      "ref": "R615",
+      "value": "0 Ω",
+      "frm": "SDIO_D3",
+      "to": "SDIO_D3_P4"
+     }
+    ],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "U1.64(GPIO33) ESP32-P4NRW16X"
+    ],
+    "early_init": "—",
+    "runtime": "固定脚",
+    "power_down": "—",
+    "warn": "",
+    "note": "SDIO 数据 3"
+   },
+   {
+    "pin": 29,
+    "name": "VDDA1",
+    "gpio": null,
+    "net": "3V25",
+    "kind": "power",
+    "use": "模拟电源 1",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "模拟电源 1"
+   },
+   {
+    "pin": 30,
+    "name": "XTAL_N",
+    "gpio": null,
+    "net": "X2_N",
+    "kind": "xtal",
+    "use": "40 MHz 晶振",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [
+     {
+      "ref": "C701",
+      "value": "12 pF",
+      "to": "GND",
+      "on_net": "X2_N"
+     }
+    ],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "X2.3(XTAL (OUT)) S201640M9PF10PPM"
+    ],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "40 MHz 晶振"
+   },
+   {
+    "pin": 31,
+    "name": "XTAL_P",
+    "gpio": null,
+    "net": "X2_P_C6",
+    "kind": "xtal",
+    "use": "40 MHz 晶振（串 L2 24 nH）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [
+     "L2.1(1) LQP03TN24NH02D"
+    ],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "40 MHz 晶振（串 L2 24 nH）"
+   },
+   {
+    "pin": 32,
+    "name": "VDDA2",
+    "gpio": null,
+    "net": "3V25",
+    "kind": "power",
+    "use": "模拟电源 2",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "模拟电源 2"
+   },
+   {
+    "pin": 33,
+    "name": "GND",
+    "gpio": null,
+    "net": "GND",
+    "kind": "power",
+    "use": "地（散热焊盘）",
+    "dir": "none",
+    "active": "—",
+    "sleep": "none",
+    "ds": {
+     "at_reset": "–",
+     "after_reset": "–",
+     "src": "C6 数据手册 v1.6 p17–18 表 2-2"
+    },
+    "internal_pull": "none",
+    "ext_pull": [],
+    "series": [],
+    "caps": [],
+    "testpoints": [],
+    "not_fitted": [],
+    "peers": [],
+    "early_init": "—",
+    "runtime": "—",
+    "power_down": "—",
+    "warn": "",
+    "note": "地（散热焊盘）"
+   }
+  ]
+ },
+ "buses": {
+  "nfc_i2c": {
+   "scl": 25,
+   "sda": 26,
+   "hz_max": 400000,
+   "addr_7bit": "0x55",
+   "pullup": "4.7 kΩ 到 3V25",
+   "power": "3V25 常供",
+   "src": "网表；NT3H2111 Rev3.0 p39、p68"
+  },
+  "touch_i2c": {
+   "scl": 50,
+   "sda": 49,
+   "int_gpio": 51,
+   "rst": 52,
+   "hz_max": 400000,
+   "addr_7bit": "0x58（公开驱动，没有规格书）",
+   "addr_boot": "0x5A",
+   "pullup": "4.7 kΩ 到 TP_IOVCC=1V8_DISP",
+   "power": "屏电源打开后才可用",
+   "src": "网表；viewesmart/waveshare CST3530 驱动"
+  },
+  "pdm_mic": {
+   "i2s_port": 0,
+   "clk": 21,
+   "dins": [
+    22,
+    23
+   ],
+   "slots": "LINE0 左=MK1 右=MK2，LINE1 左=MK3 右=MK4（槽位左右待上板敲麦核）",
+   "slot_mask": "0x0F",
+   "fs16k": "必须 I2S_PDM_DSR_16S → 2.048 MHz",
+   "clk_hz": [
+    1300000,
+    4800000
+   ],
+   "src": "网表；GTD3526BA-1N p2–4、p7；IDF i2s_pdm.h、i2s_types.h"
+  },
+  "amp_i2s": {
+   "i2s_port": "1（建议）",
+   "bclk": 53,
+   "ws": 54,
+   "dout": 48,
+   "sd_mode": 20,
+   "fs_hz": [
+    8000,
+    16000,
+    32000,
+    44100,
+    48000,
+    88200,
+    96000
+   ],
+   "slot": "两槽都要有数据（I2S_STD_SLOT_BOTH）",
+   "gain_db": 3,
+   "src": "网表；MAX98357A p5–7、p16、p28"
+  },
+  "sd_nand": {
+   "sdmmc_slot": 0,
+   "clk": 43,
+   "cmd": 44,
+   "d": [
+    39,
+    40,
+    41,
+    42
+   ],
+   "pwr_en_n": 24,
+   "khz_max": 50000,
+   "width": 4,
+   "uhs": false,
+   "src": "网表；IDF sdmmc_pins.h；FLSD04GHTLT"
+  },
+  "c6_sdio": {
+   "sdmmc_slot": 1,
+   "clk": 28,
+   "cmd": 29,
+   "d": [
+    30,
+    31,
+    32,
+    33
+   ],
+   "khz": "先 20000，再 40000",
+   "width": 4,
+   "reset": 15,
+   "boot": 34,
+   "wake_host": 7,
+   "wake_c6": "GPIO34 拉低约 20 ms → C6 GPIO9 低电平唤醒（只在 C6 轻睡时有效，不能和复位重叠）",
+   "uart_tx": 12,
+   "uart_rx": 13,
+   "c6_pins": {
+    "cmd": 18,
+    "clk": 19,
+    "d": [
+     20,
+     21,
+     22,
+     23
+    ],
+    "wake_out": 2,
+    "nfc_fd": 3,
+    "boot": 9
+   },
+   "src": "网表；IDF sdio_slave_pins.h"
+  },
+  "dsi": {
+   "lanes": 2,
+   "ldo_chan": 3,
+   "ldo_mv": 2500,
+   "map": {
+    "CLKP": "J1.9",
+    "CLKN": "J1.11",
+    "D0P": "J1.3",
+    "D0N": "J1.5",
+    "D1P": "J1.15",
+    "D1N": "J1.17"
+   },
+   "swap": "无交换，P/N 也没反",
+   "reset": 17,
+   "te": "不接",
+   "warn": "IDF 6.1 的 DSI 读寄存器没有超时，屏不回话就永远空转；没确认装了屏不许发 DSI 命令（08 报告 3.5）",
+   "src": "网表；屏规格书 p4–6"
+  },
+  "disp_power": {
+   "v18": 11,
+   "v30": 14,
+   "elv_ctrl": 6,
+   "avdd_en": "屏自己给（J1.28 → U8.8），主控不控制",
+   "elv_pulses": 27,
+   "src": "网表；TPS65632 p4–12"
+  },
+  "bat_adc": {
+   "gpio": 16,
+   "unit": "ADC1",
+   "channel": 0,
+   "atten": "ATTEN2 / ADC_ATTEN_DB_6",
+   "divider": 3.0,
+   "src": "网表；P4 p24、p90"
+  }
+ },
+ "diff_vs_old": {
+  "p4": [
+   {
+    "gpio": 0,
+    "v3_net": "KEY_L_N_P4",
+    "old_net": "KEY_L_N",
+    "macro_keep": "BSP_P4_KEY_L_N",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "行为",
+    "detail": "键的电气接法不变；开机方式变了：旧板由 LTC2950 计满约 2.2 s 才上电，V3 一按就上电，固件自己判长按（两键 2 s 或左键 2.2 s，做成可配），不满就拉高 PWR_KILL"
+   },
+   {
+    "gpio": 1,
+    "v3_net": "KEY_R_N_P4",
+    "old_net": "KEY_R_N",
+    "macro_keep": "BSP_P4_KEY_R_N",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 2,
+    "v3_net": "KEY_AI_N",
+    "old_net": "KEY_AI_N",
+    "macro_keep": "BSP_P4_KEY_AI_N",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 3,
+    "v3_net": "NC_P4_GPIO3",
+    "old_net": "PWR_INT_N",
+    "macro_keep": "BSP_P4_NC_P4_GPIO3",
+    "net_renamed_only": false,
+    "changes": [
+     "名字 PWR_INT_N → NC_P4_GPIO3",
+     "方向 in → none",
+     "深睡类别 wake_low → none"
+    ],
+    "level": "删除",
+    "detail": "PWR_INT_N 取消，改成空脚；旧代码里打开内部上拉、读关机请求、当唤醒源的代码都要删"
+   },
+   {
+    "gpio": 4,
+    "v3_net": "NC_P4_GPIO4",
+    "old_net": "NC_P4_GPIO4",
+    "macro_keep": "BSP_P4_NC_P4_GPIO4",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 5,
+    "v3_net": "NC_P4_GPIO5",
+    "old_net": "NC_P4_GPIO5",
+    "macro_keep": "BSP_P4_NC_P4_GPIO5",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 6,
+    "v3_net": "ELV_CTRL",
+    "old_net": "SGM_CTRL",
+    "macro_keep": "BSP_P4_ELV_CTRL",
+    "net_renamed_only": false,
+    "changes": [
+     "名字 SGM_CTRL → ELV_CTRL",
+     "方向 io → out",
+     "深睡类别 none → off_out"
+    ],
+    "level": "改芯片",
+    "detail": "SGM_CTRL → ELV_CTRL：芯片 SGM3851A → TPS65632；只发 27 个沿，删掉第二组 43 个沿；关断低电平 100 µs → ≥200 µs"
+   },
+   {
+    "gpio": 7,
+    "v3_net": "C6_WAKE_HOST",
+    "old_net": "C6_WAKE_HOST",
+    "macro_keep": "BSP_P4_C6_WAKE_HOST",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 8,
+    "v3_net": "PWR_KILL",
+    "old_net": "PWR_KILL",
+    "macro_keep": "BSP_P4_PWR_KILL",
+    "net_renamed_only": false,
+    "changes": [
+     "方向 od_out → out",
+     "深睡类别 od_hold → off_out"
+    ],
+    "level": "极性反转",
+    "detail": "旧：开漏、输出低=关机；V3：推挽、输出高=关机，平时输出低或高阻。照搬旧代码：平时高阻没问题，但关机时输出低在 V3 上什么都不会发生（关不了机），低电停机那一步同样失效"
+   },
+   {
+    "gpio": 9,
+    "v3_net": "CHG_PGOOD_N",
+    "old_net": "CHG_PGOOD_N",
+    "macro_keep": "BSP_P4_CHG_PGOOD_N",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 10,
+    "v3_net": "MOTOR_EN_P4",
+    "old_net": "MOTOR_EN",
+    "macro_keep": "BSP_P4_MOTOR_EN",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 11,
+    "v3_net": "DISP_EN",
+    "old_net": "DISP_EN",
+    "macro_keep": "BSP_P4_DISP_EN",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 12,
+    "v3_net": "C6_U0RXD_P4",
+    "old_net": "C6_U0RXD",
+    "macro_keep": "BSP_P4_C6_U0RXD",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 13,
+    "v3_net": "C6_U0TXD",
+    "old_net": "C6_U0TXD",
+    "macro_keep": "BSP_P4_C6_U0TXD",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 14,
+    "v3_net": "DISP_VCI_EN",
+    "old_net": "DISP_VCI_EN",
+    "macro_keep": "BSP_P4_DISP_VCI_EN",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 15,
+    "v3_net": "C6_CHIP_PU",
+    "old_net": "C6_CHIP_PU",
+    "macro_keep": "BSP_P4_C6_CHIP_PU",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 16,
+    "v3_net": "BAT_ADC",
+    "old_net": "BAT_ADC",
+    "macro_keep": "BSP_P4_BAT_ADC",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 17,
+    "v3_net": "LCD_RESX",
+    "old_net": "LCD_RESX",
+    "macro_keep": "BSP_P4_LCD_RESX",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 18,
+    "v3_net": "NC_P4_GPIO18",
+    "old_net": "NC_P4_GPIO18",
+    "macro_keep": "BSP_P4_NC_P4_GPIO18",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 19,
+    "v3_net": "NC_P4_GPIO19",
+    "old_net": "NC_P4_GPIO19",
+    "macro_keep": "BSP_P4_NC_P4_GPIO19",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 20,
+    "v3_net": "AMP_SD_P4",
+    "old_net": "AMP_SD",
+    "macro_keep": "BSP_P4_AMP_SD",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 21,
+    "v3_net": "PDM_CLK_P4",
+    "old_net": "PDM_CLK",
+    "macro_keep": "BSP_P4_PDM_CLK",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 22,
+    "v3_net": "PDM_DATA0",
+    "old_net": "PDM_DATA0",
+    "macro_keep": "BSP_P4_PDM_DATA0",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 23,
+    "v3_net": "PDM_DATA1",
+    "old_net": "PDM_DATA1",
+    "macro_keep": "BSP_P4_PDM_DATA1",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 24,
+    "v3_net": "SD_PWR_EN_N_P4",
+    "old_net": "SD_PWR_EN_N",
+    "macro_keep": "BSP_P4_SD_PWR_EN_N",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 25,
+    "v3_net": "NFC_SCL",
+    "old_net": "NFC_SCL",
+    "macro_keep": "BSP_P4_NFC_SCL",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 26,
+    "v3_net": "NFC_SDA",
+    "old_net": "NFC_SDA",
+    "macro_keep": "BSP_P4_NFC_SDA",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 27,
+    "v3_net": "LED_R_N",
+    "old_net": "LED_R_N",
+    "macro_keep": "BSP_P4_LED_R_N",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 28,
+    "v3_net": "SDIO_CLK_P4",
+    "old_net": "SDIO_CLK",
+    "macro_keep": "BSP_P4_SDIO_CLK",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 29,
+    "v3_net": "SDIO_CMD_P4",
+    "old_net": "SDIO_CMD",
+    "macro_keep": "BSP_P4_SDIO_CMD",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 30,
+    "v3_net": "SDIO_D0_P4",
+    "old_net": "SDIO_D0",
+    "macro_keep": "BSP_P4_SDIO_D0",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 31,
+    "v3_net": "SDIO_D1_P4",
+    "old_net": "SDIO_D1",
+    "macro_keep": "BSP_P4_SDIO_D1",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 32,
+    "v3_net": "SDIO_D2_P4",
+    "old_net": "SDIO_D2",
+    "macro_keep": "BSP_P4_SDIO_D2",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 33,
+    "v3_net": "SDIO_D3_P4",
+    "old_net": "SDIO_D3",
+    "macro_keep": "BSP_P4_SDIO_D3",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 34,
+    "v3_net": "C6_BOOT_WAKE_P4",
+    "old_net": "C6_BOOT_WAKE",
+    "macro_keep": "BSP_P4_C6_BOOT_WAKE",
+    "net_renamed_only": false,
+    "changes": [
+     "方向 out → od_out"
+    ],
+    "level": "建议",
+    "detail": "硬件没变；建议改成开漏（只拉低、不推高），免得和 TP205 外接烧录工具打架"
+   },
+   {
+    "gpio": 35,
+    "v3_net": "BOOT_N",
+    "old_net": "BOOT_N",
+    "macro_keep": "BSP_P4_BOOT_N",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 36,
+    "v3_net": "STRAP36",
+    "old_net": "STRAP36",
+    "macro_keep": "BSP_P4_STRAP36",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 37,
+    "v3_net": "U0TXD",
+    "old_net": "U0TXD",
+    "macro_keep": "BSP_P4_U0TXD",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 38,
+    "v3_net": "U0RXD",
+    "old_net": "U0RXD",
+    "macro_keep": "BSP_P4_U0RXD",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 39,
+    "v3_net": "SD_D0_P4",
+    "old_net": "SD_D0",
+    "macro_keep": "BSP_P4_SD_D0",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 40,
+    "v3_net": "SD_D1_P4",
+    "old_net": "SD_D1",
+    "macro_keep": "BSP_P4_SD_D1",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 41,
+    "v3_net": "SD_D2_P4",
+    "old_net": "SD_D2",
+    "macro_keep": "BSP_P4_SD_D2",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 42,
+    "v3_net": "SD_D3_P4",
+    "old_net": "SD_D3",
+    "macro_keep": "BSP_P4_SD_D3",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 43,
+    "v3_net": "SD_CLK_P4",
+    "old_net": "SD_CLK",
+    "macro_keep": "BSP_P4_SD_CLK",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 44,
+    "v3_net": "SD_CMD_P4",
+    "old_net": "SD_CMD",
+    "macro_keep": "BSP_P4_SD_CMD",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 45,
+    "v3_net": "LED_L_N",
+    "old_net": "LED_L_N",
+    "macro_keep": "BSP_P4_LED_L_N",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 46,
+    "v3_net": "NC_P4_GPIO46",
+    "old_net": "NC_P4_GPIO46",
+    "macro_keep": "BSP_P4_NC_P4_GPIO46",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 47,
+    "v3_net": "LED_REC_N",
+    "old_net": "LED_REC_N",
+    "macro_keep": "BSP_P4_LED_REC_N",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 48,
+    "v3_net": "I2S_DOUT_P4",
+    "old_net": "I2S_DOUT",
+    "macro_keep": "BSP_P4_I2S_DOUT",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 49,
+    "v3_net": "TP_SDA",
+    "old_net": "TP_SDA",
+    "macro_keep": "BSP_P4_TP_SDA",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 50,
+    "v3_net": "TP_SCL",
+    "old_net": "TP_SCL",
+    "macro_keep": "BSP_P4_TP_SCL",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 51,
+    "v3_net": "TP_INT",
+    "old_net": "TP_INT",
+    "macro_keep": "BSP_P4_TP_INT",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 52,
+    "v3_net": "TP_RST",
+    "old_net": "TP_RST",
+    "macro_keep": "BSP_P4_TP_RST",
+    "net_renamed_only": false,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 53,
+    "v3_net": "I2S_BCLK_P4",
+    "old_net": "I2S_BCLK",
+    "macro_keep": "BSP_P4_I2S_BCLK",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   },
+   {
+    "gpio": 54,
+    "v3_net": "I2S_WS_P4",
+    "old_net": "I2S_WS",
+    "macro_keep": "BSP_P4_I2S_WS",
+    "net_renamed_only": true,
+    "changes": [],
+    "level": "无",
+    "detail": ""
+   }
+  ],
+  "c6": [
+   {
+    "pin": 1,
+    "name": "ANT",
+    "changes": []
+   },
+   {
+    "pin": 2,
+    "name": "VDDA3P3",
+    "changes": [
+     "网名 3V25 → VDDA3P3"
+    ]
+   },
+   {
+    "pin": 3,
+    "name": "VDDA3P3",
+    "changes": [
+     "网名 3V25 → VDDA3P3"
+    ]
+   },
+   {
+    "pin": 4,
+    "name": "CHIP_PU",
+    "changes": []
+   },
+   {
+    "pin": 5,
+    "name": "VDDPST1",
+    "changes": []
+   },
+   {
+    "pin": 6,
+    "name": "XTAL_32K_P",
+    "changes": []
+   },
+   {
+    "pin": 7,
+    "name": "XTAL_32K_N",
+    "changes": []
+   },
+   {
+    "pin": 8,
+    "name": "GPIO2",
+    "changes": []
+   },
+   {
+    "pin": 9,
+    "name": "GPIO3",
+    "changes": []
+   },
+   {
+    "pin": 10,
+    "name": "MTMS",
+    "changes": []
+   },
+   {
+    "pin": 11,
+    "name": "MTDI",
+    "changes": []
+   },
+   {
+    "pin": 12,
+    "name": "MTCK",
+    "changes": []
+   },
+   {
+    "pin": 13,
+    "name": "MTDO",
+    "changes": []
+   },
+   {
+    "pin": 14,
+    "name": "GPIO8",
+    "changes": []
+   },
+   {
+    "pin": 15,
+    "name": "GPIO9",
+    "changes": []
+   },
+   {
+    "pin": 16,
+    "name": "GPIO12",
+    "changes": []
+   },
+   {
+    "pin": 17,
+    "name": "GPIO13",
+    "changes": []
+   },
+   {
+    "pin": 18,
+    "name": "GPIO14",
+    "changes": []
+   },
+   {
+    "pin": 19,
+    "name": "GPIO15",
+    "changes": []
+   },
+   {
+    "pin": 20,
+    "name": "VDDPST2",
+    "changes": []
+   },
+   {
+    "pin": 21,
+    "name": "U0TXD",
+    "changes": [
+     "网名 C6_U0TXD → C6_U0TXD_C6"
+    ]
+   },
+   {
+    "pin": 22,
+    "name": "U0RXD",
+    "changes": []
+   },
+   {
+    "pin": 23,
+    "name": "SDIO_CMD",
+    "changes": []
+   },
+   {
+    "pin": 24,
+    "name": "SDIO_CLK",
+    "changes": []
+   },
+   {
+    "pin": 25,
+    "name": "SDIO_DATA0",
+    "changes": []
+   },
+   {
+    "pin": 26,
+    "name": "SDIO_DATA1",
+    "changes": []
+   },
+   {
+    "pin": 27,
+    "name": "SDIO_DATA2",
+    "changes": []
+   },
+   {
+    "pin": 28,
+    "name": "SDIO_DATA3",
+    "changes": []
+   },
+   {
+    "pin": 29,
+    "name": "VDDA1",
+    "changes": []
+   },
+   {
+    "pin": 30,
+    "name": "XTAL_N",
+    "changes": []
+   },
+   {
+    "pin": 31,
+    "name": "XTAL_P",
+    "changes": [
+     "网名 X2_P → X2_P_C6"
+    ]
+   },
+   {
+    "pin": 32,
+    "name": "VDDA2",
+    "changes": []
+   },
+   {
+    "pin": 33,
+    "name": "GND",
+    "changes": []
+   }
+  ],
+  "p4_changed": [
+   0,
+   3,
+   6,
+   8,
+   34
+  ],
+  "c6_changed": [
+   2,
+   3,
+   21,
+   31
+  ]
+ }
+}

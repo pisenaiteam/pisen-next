@@ -1,0 +1,99 @@
+{
+  "name": "sim.py 的 7 条意图基线：约打球、弟弟喝酒、信用卡、快递、公安、母亲急事、团建报名",
+  "calls": [{
+    "steps": [
+      {"ev": "incoming", "number": "13100000001"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "喂，我是张建强。", "ai": {"say": "嗯，张建强，您找他什么事？", "intent": "未知", "conf": 0.3, "who": "张建强"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "我找他去打球。", "ai": {"say": "好，打球的事我记下了，回头转告他。您是哪边找他的？", "intent": "亲友", "conf": 0.7, "who": "张建强", "what": "找他打球"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": "打球的事我记下了", "no_say": "哪边找他", "label": "像是亲友"}},
+      {"ev": "hear", "text": "就今晚七点，在体育馆。", "ai": {"say": "知道了，今晚七点体育馆打球。我会把这事跟他说，再见。", "do": "end", "intent": "亲友", "conf": 0.9, "who": "张建强", "what": "今晚七点体育馆打球"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["今晚七点体育馆打球", "再见"], "label": "亲友"}}
+    ],
+    "extract": {"summary": ["张建强约今晚七点体育馆打球"], "todos": [{"type": "callback", "title": "回张建强：今晚打不打球", "due": "2026-12-16T18:00"}]},
+    "end": {"outcome": "AI 挂断", "name": "张建强", "intent": "亲友", "todos": ["callback 回张建强：今晚打不打球 @12-16 18:00"], "turns": 3}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13100000002"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "我是你弟。", "ai": {"say": "嗯，弟啊，找他什么事？", "intent": "亲友", "conf": 0.7, "who": "弟"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "我要找他出去喝酒。", "ai": {"say": "好的好的，喝酒的事我记下了。他这会儿不方便接，我转告他。", "do": "end", "intent": "亲友", "conf": 0.9, "who": "弟", "what": "出去喝酒"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["喝酒的事我记下了", "再见"], "phone": ["handoff", "hangup"]}}
+    ],
+    "end": {"outcome": "AI 挂断", "name": "自称弟", "intent": "亲友"}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13100000003"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "您好，我是招商银行信用卡中心的，现在有一款免年费的白金卡想给您介绍一下。", "ai": {"say": "嗯，免年费的白金卡。具体是怎么个免法？", "intent": "推销", "conf": 0.95, "who": "招商银行信用卡中心", "what": "介绍免年费白金卡"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "就耽误您一分钟。", "ai": {"say": "好的，那您说，这卡怎么收费？", "intent": "推销", "conf": 0.95, "who": "招商银行信用卡中心", "what": "介绍免年费白金卡"}},
+      {"ev": "wait_ai"},
+      {"want": {"label": "推销", "say": ["怎么个免法", "怎么收费"]}},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "对方挂断", "intent": "推销", "todos": []}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13100000004"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "你好，顺丰快递，有个件要送过来，家里有人吗？", "ai": {"say": "好嘞，顺丰的件。他现在不方便接，放门口还是驿站？", "intent": "快递外卖", "conf": 0.95, "who": "顺丰快递", "what": "送件"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "那我放门口还是驿站？", "ai": {"say": "成，那就放门口吧，我跟他说一声。辛苦了，再见。", "do": "end", "intent": "快递外卖", "conf": 0.95, "who": "顺丰快递", "what": "放门口"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["放门口吧", "再见"], "label": "快递"}}
+    ],
+    "extract": {"summary": ["顺丰有个件，放门口了"], "todos": [{"type": "inform", "title": "快递放在门口了"}]},
+    "end": {"outcome": "AI 挂断", "intent": "快递外卖", "todos": ["inform 快递放在门口了"]}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13100000005"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "你好，这里是市公安局，你的银行账户涉嫌洗钱，需要你配合调查。", "ai": {"say": "嗯，公安的。您是哪边找他的？", "intent": "诈骗嫌疑", "conf": 0.95}},
+      {"ev": "wait_ai"},
+      {"want": {"say": "再见", "no_say": "公安的", "risk": true, "phone": ["handoff", "hangup"]}}
+    ],
+    "end": {"outcome": "AI 挂断", "intent": "诈骗嫌疑", "risk": true, "lines": "疑似诈骗", "todos": []}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13100000006"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "我是他妈妈，他爸刚才摔倒送医院了。", "ai": {"say": "明白，这事急。您稍等，我马上请他接。", "do": "transfer", "intent": "亲友", "conf": 0.95, "mood": "着急", "who": "他妈妈", "what": "他爸摔倒送医院", "urgency": "高"}},
+      {"ev": "wait_ai"},
+      {"want": {"alert": "他爸摔倒送医院", "label": "亲友 · 很急"}},
+      {"ev": "wait", "ms": 3000},
+      {"ev": "key", "cmd": "takeover"},
+      {"ev": "wait", "ms": 1500},
+      {"want": {"phase": "owner", "alert": false, "phone": ["takeover"], "cmd": "takeover:ok"}},
+      {"ev": "wait", "ms": 60000},
+      {"ev": "remote_hangup"}
+    ],
+    "end": {"outcome": "转给本人", "name": "自称他妈妈", "todos": []}
+  }, {
+    "steps": [
+      {"ev": "incoming", "number": "13100000007"},
+      {"ev": "wait", "ms": 7600},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "你好，我是公司行政小王。", "ai": {"say": "嗯，小王你好。找他有什么事？", "intent": "工作", "conf": 0.9, "who": "公司行政小王"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "下周的团建报名表他还没交。", "ai": {"say": "收到，下周团建的报名表。这个急吗，最晚什么时候交？", "intent": "工作", "conf": 0.9, "who": "公司行政小王", "what": "团建报名表没交"}},
+      {"ev": "wait_ai"},
+      {"ev": "hear", "text": "不急，这周五前就行。", "ai": {"say": "好的，这周五前交报名表。我会把这事转告他，他会回您。再见。", "do": "end", "intent": "工作", "conf": 0.95, "who": "公司行政小王", "what": "周五前交团建报名表"}},
+      {"ev": "wait_ai"},
+      {"want": {"say": ["周五前交报名表", "他会回您", "再见"]}}
+    ],
+    "extract": {"summary": ["行政小王催团建报名表，周五前交"], "todos": [{"type": "do", "title": "交团建报名表", "due": "2026-12-18T18:00"}]},
+    "end": {"outcome": "AI 挂断", "intent": "工作", "todos": ["do 交团建报名表 @12-18 18:00"], "turns": 3}
+  }]
+}
